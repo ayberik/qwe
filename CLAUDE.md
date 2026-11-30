@@ -78,7 +78,7 @@ The owner chose not to publish a phone number.
   - Expect 200 or 202. This notifies Bing and others; Google does not use IndexNow.
 - **Google Search Console and Bing Webmaster Tools:** they use the owner's Google or Microsoft account.
   - The Domain property's `google-site-verification=…` TXT record is on `@`, next to SPF (added 2026-11-30 with `overwrite:false`). Keep it, or the property loses verification.
-  - Verified 2026-11-30. Search Console still showed the old Builder sitemap (13 pages, last read 28 Nov 2026), so the owner should resubmit `sitemap.xml`, then import the property into Bing Webmaster Tools.
+  - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). Next: import the property into Bing Webmaster Tools.
   - The 6 known old paths (/, /snow-socks, /floor-mats, /bike-rack, /contact-us, /snow-socks-winter) all resolve. Other old URLs are unknown: get the old sitemap from the owner, or watch the 404s in the Pages report.
 - **Review outreach drafts:** `knkcar-migration/marketing/outreach-emails.md` (target sites, email templates, rules).
 
@@ -95,5 +95,5 @@ The owner chose not to publish a phone number.
 - Open: owner to check the TFL numbers against the video, confirm "Kevlar stitching" and "black tread" before they go on the site, and say which videos were paid (for per-video "sponsored" labels);
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  owner to finish Search Console verification and the sitemap (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
+  owner to import the site into Bing Webmaster Tools (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
   delete the old Builder site after a while.
