@@ -108,17 +108,32 @@ AMAZON_SS_AFF = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95
 WALMART_SS_AFF = "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0"
 SIZES = [("m-web-red", "Medium"), ("l-web-red", "Large"), ("xl-web-red", "XLarge"), ("xxl-web-red", "XXLarge"), ("3xl-web-red", "3XLarge"), ("4xl-web-red", "4XLarge")]
 
+# The old site's text list put these under Medium; the size finder and the Medium chart image say Large (owner, 2026-11-30).
+MEDIUM_TO_LARGE = ["165/80R15", "175/75R15", "235/45R17", "265/40R17", "235/40R18"]
+
+def _tire_key(t):
+    w, rest = t.split("/")
+    a, r = rest.split("R")
+    return (float(r), float(w), float(a))
+
 def tire_size_toggles():
     tire = BeautifulSoup(sec("snow-socks", "z_HqpW")["els"][1]["html"], "lxml")
-    out = []
+    lists = []
     for p in tire.find_all("p"):
         st = p.find("strong")
         if not st: continue
         name = st.get_text(strip=True).rstrip(":").strip()
         st.extract()
-        lst = p.get_text(" ", strip=True).lstrip(":").strip()
-        out.append(toggle(name, f"<p>{H.escape(lst)}</p>", cls="knk-toggle"))
-    return out
+        lists.append([name, p.get_text(" ", strip=True).lstrip(":").strip()])
+    for item in lists:
+        sizes = [x.strip() for x in item[1].split(",")]
+        if "for Medium Size" in item[0]:
+            kept = [x for x in sizes if x not in MEDIUM_TO_LARGE]
+            assert len(kept) == len(sizes) - len(MEDIUM_TO_LARGE), "Medium list changed"
+            item[1] = ", ".join(kept)
+        elif "for Large Size" in item[0]:
+            item[1] = ", ".join(sorted(sizes + MEDIUM_TO_LARGE, key=_tire_key))
+    return [toggle(name, f"<p>{H.escape(lst)}</p>", cls="knk-toggle") for name, lst in lists]
 
 # ---------------------------------------------------------------- HOME
 def build_home():
