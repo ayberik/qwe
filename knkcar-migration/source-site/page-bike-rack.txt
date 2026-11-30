@@ -1,0 +1,69 @@
+bike-rack.html  TITLE=K&K Automotive Cross-Country Trunk Bike Rack | K&K Auto Accessories - Snows Socks & Premium Car Mats  DESC=snow sock, snow chain, alternative traction device, snow chain alternative, atd, snow tire, tire sock, car sock, auto sock, automotive sock, sock for tires, car snow sock, snow cable, winter driving, car emergency kit, traction aid, easy tire chain, snow tire chain, snow storm, tire chain for women, snow socks for tires, tire chain for suv, snow chain car, tire chain, snow socks for car tires, install snow socks, remove snow socks, use snow socks, snow chains for tires, traction socks, tire cable,  chain controls
+
+===== section id=zqNTd2 class=block block--desktop-first-visible block--mobile-first-visib
+P: Premium Trunk-Mount Bicycle Carrier K&K Automotive Cross-Country Trunk Bike Rack Carry your bikes with confidence!
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/51a3plen6vl-Y4LOZ8Dn2Lu7vMyO.jpg alt=''
+A[BUY NOW!] -> https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas
+P: LIMITED TIME OFFER
+
+===== section id=zeJHZZ class=block
+H3: Quick & Easy Installation Instructions
+
+===== section id=snowsock class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/3-Yan6kz7XylIyXMkb.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/5-m5Kl3rPBRJTQ8n3W.jpg alt=''
+H3: Universally Compatible: Fits most car types – SUVs, hatchbacks, sedans, and more. One rack for all your needs.
+H6: Universally Compatible rack seamlessly adapts to SUVs, hatchbacks, sedans, and more. Utilizing Innovative Plastic Construction, it provides the strength of metal without the risk of scratches or any damages on your car
+P: Attach and Go: Easy to mount and detach from your car's trunk. Unlike traditional metal bike racks that tend rust over time, no rust, no mess!
+P: Smart Stability Technology: Travel with confidence! Our patented technology ensures that your bikes stay steady on the rack, even at high speeds and on bumpy roads.
+P: Patented Design for Durability & Easy Installation: No tools? No problem! Our user-friendly design allows for quick and effortless installation.
+
+===== section id=z5lCXk class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/6-AR02RVeRa0F3K6X4.jpg alt=''
+H2: Flexible Cradle: Secure Every Ride with Ease!
+H3: Revolutionize your bike transport with K&K's Innovative Zip-Down Design. Whether it's a sleek road bike or a bulky e-bike, our Flexible Construction ensures a secure fit. Just zip down, tighten, and go!
+
+===== section id=zcLpnG class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/7-d95DarMxo3TVQGkd.jpg alt=''
+H2: Innovation Meets Strength: Carry Two Bikes with Confidence!
+H3: Crafted with cutting-edge plastic ribbing technology , our rack offers a solid and rigid construction capable of holding two of the heaviest bikes, all while remaining lightweight. Whether it's sleek road bikes, rugged mountain bikes or e-bikes , K&K’s Bike Rack ensures a safe transportation of your bikes.
+
+===== section id=zxWUui class=block
+H3: Safe and Secure Connections with Vinly-Coated Metal Hooks
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/2-m5Kl3rPXzBuBJKbd.jpg alt=''
+H3: Our Wide Hooks are made of metal for strength and covered with Vinyl-Coat , so they're gentle on your car without scratching or damaging the body panels. We are commited our customers to travel with confidence, we prioritize both your car's safety and the security of your bikes.
+
+===== section id=zqmTQi class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/4-YrD1rX3y0BU8n8Zz.jpg alt=''
+H3: Unmatched Security with Our 6-Point Attachment System
+H3: Experience Unmatched Security with our 6-Point Attachment System. Secure your bikes with Six Attachment Points and Strong Ropes with Metal Cam Buckle Straps. Just Stretch, Lock, and Tie
+H3: (Extended ropes should be tied down to bike for preventing the unwanted swing on bike.Please check user manual for more information.)
+
+===== section id=zaryg6 class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-YD08NvrRr4hKbMJQ.jpg alt=''
+H3: Rotating Rubber Legs: Universal Fit for Every Car
+H3: Introducing Rotating Rubber Legs , a game-changer in bike rack design K&K . Our innovative legs can rotate up to 210 degrees , adapting to any car's unique body panel. Made with durable, high-quality rubber, they provide a perfect fit for every car without scratches or dents.
+H3: K&K Bike Rack fits a variety of makes and models , enhancing stability during fast or bumpy rides. This flexibility guarantees a secure and stable fit on any vehicle , from SUVs to sedans.
+
+===== section id=zDP217 class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/kanca-ismet2-m7V81MX49xsDJPwQ.jpg alt=''
+H3: Integrated Elastic Shock Cord: Maximum Security and Stability
+H3: With our Integrated Elastic Shock Cord system, your bike stays stable during every twist, turn, and sudden stop. Experience unmatched security and stability on the road . Secure your bike, and drive with confidence!
+
+===== section id=contact class=block
+H3: Contact Us
+P: If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.
+P: Address: 506 Shaw Rd Unit 303 Sterling, VA 20166
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png alt=''
+A[] -> https://twitter.com/knk_accessories
+A[] -> https://www.facebook.com/profile.php?id=100090759360831
+A[] -> https://www.instagram.com/knk_accessory
+LABEL: Name
+INPUT: {"placeholder": "Your name", "type": "text"}
+LABEL: Last name
+INPUT: {"placeholder": "Your last name", "type": "text"}
+LABEL: Your email*
+INPUT: {"placeholder": "Your email address", "type": "text"}
+LABEL: Message*
+TEXTAREA: {"placeholder": "Enter your message", "type": "text"}
+BUTTON: Submit

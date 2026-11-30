@@ -1,0 +1,5 @@
+# Short-lived credentials created while running the tools — never commit
+jwt.json
+upl.json
+plugin/knk-setup/config.json
+report*.json

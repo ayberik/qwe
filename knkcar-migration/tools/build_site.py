@@ -1,0 +1,328 @@
+import json, re, sys, os, html as H
+sys.path.insert(0, os.path.dirname(__file__))
+from d5 import *
+from bs4 import BeautifulSoup
+
+S = os.path.join(os.path.dirname(__file__), "..")
+ST = json.load(open(f"{S}/build/structure.json"))
+MEDIA = json.load(open(f"{S}/build/media-map.json"))
+
+def M(part):
+    hits = [v for u, v in MEDIA.items() if u.split("/")[-1].startswith(part)]
+    if len(hits) != 1:
+        raise KeyError(f"{part}: {len(hits)} matches")
+    return hits[0]
+
+def MU(url):
+    return MEDIA[url]
+
+def sec(page, sid):
+    return next(s for s in ST[page] if s["id"] == sid)
+
+def el(page, sid, i):
+    return sec(page, sid)["els"][i]
+
+def strip_h(h):
+    """Turn h1/h3/h6 wrappers used as body text into paragraphs."""
+    return re.sub(r"<(/?)h[1-6]>", r"<\1p>", h)
+
+AMAZON_SS = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_59FE15701F19E3B449ABA3AB97731085_afap_abs&ref_=aa_maas&tag=maas"
+WALMART_SS = "https://www.walmart.com/ip/2207145545"
+AMAZON_STORE = "https://www.amazon.com/stores/page/19B3B61C-95D1-49C5-8EFA-3DAD9DC6160E?ingress=2&visitId=3c04451c-23e8-47cd-8392-fe3690d5826e&ref_=ast_bln"
+SOCIAL = [("twitter", "https://twitter.com/knk_accessories"),
+          ("facebook", "https://www.facebook.com/profile.php?id=100090759360831"),
+          ("instagram", "https://www.instagram.com/knk_accessory")]
+LOGO = M("1-logo-min")
+
+FIELDS = [
+    {"id": "Name", "title": "Name", "type": "input", "full": False},
+    {"id": "Last_Name", "title": "Last name", "type": "input", "full": False},
+    {"id": "Email", "title": "Your email", "type": "email", "required": True},
+    {"id": "Message", "title": "Message", "type": "text", "required": True},
+]
+
+def contact_section(form_id, title="Contact Us"):
+    left = [heading(title, "h2", cls="knk-contact-title"),
+            text("<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p>"
+                 "<p><strong>Address:</strong><br>506 Shaw Rd Unit 303<br>Sterling, VA 20166</p>", cls="knk-contact-text"),
+            image(LOGO, "K&K Auto Accessories logo", link=AMAZON_STORE, cls="knk-contact-logo"),
+            social(SOCIAL, cls="knk-social")]
+    right = [contact_form(form_id, FIELDS, cls="knk-form")]
+    return section([row([col(left, "10_24", cls="knk-contact-left"), col(right, "14_24")])], cls="knk-grey knk-contact", anchor="contact", label="Contact")
+
+def hero_title(pre, title, sub, pre_em=True):
+    pre_h = f"<strong><em>{pre}</em></strong>" if pre_em else pre
+    return text(f'<p class="knk-pre">{pre_h}</p><h1 class="knk-title">{title}</h1><p class="knk-sub"><strong><em>{sub}</em></strong></p>' if pre_em else
+                f'<p class="knk-pre">{pre_h}</p><h1 class="knk-title">{title}</h1><p class="knk-sub">{sub}</p>', cls="knk-hero-title")
+
+def embed_buttons(amazon, walmart):
+    return code(f'<div class="knk-buy">'
+                f'<a class="knk-buy__btn knk-buy__btn--amazon" href="{H.escape(amazon)}" target="_blank" rel="noopener sponsored">Buy on Amazon</a>'
+                f'<a class="knk-buy__btn knk-buy__btn--walmart" href="{H.escape(walmart)}" target="_blank" rel="noopener sponsored">Buy on Walmart</a></div>')
+
+def canva(design):
+    return code(f'<div class="knk-embed"><iframe loading="lazy" src="https://www.canva.com/design/{design}/watch?embed" allowfullscreen allow="fullscreen" title="K&amp;K video"></iframe></div>')
+
+# ---------------------------------------------------------------- HOME
+def build_home():
+    intro = el("home", "zQcQKD", 0)["html"]
+    cards = [
+        ("main-image-3", "/floor-mats", "PREMIUM FLOOR MATS", "Stylish, colorful automotive floor mats to let your car vehicle stand out in the crowd", "Shop Floor Mats"),
+        ("ekran-gapra1-4nta1-4sa1-4-2024-11-13-163512", "/snow-socks", "SNOW SOCKS - SMART ALTERNATIVE TO SNOW CHAINS", "Maximize Traction with Snow Socks for Winter Driving", "Shop Snow Socks"),
+        ("main-ALpngBlXkGIbLoQl", "/bike-rack", "TRUNK-MOUNT BIKE RACKS", "Trunk-mount bike racks. Secure, durable, no rust, no mess!", "Shop Bike Racks"),
+    ]
+    card_cols = [[image(M(img), label.title(), link=link, cls="knk-card-img"),
+                  heading(label, "h6", cls="knk-eyebrow"),
+                  heading(title, "h3", cls="knk-card-title"),
+                  button(btn, link, cls="knk-btn")] for img, link, label, title, btn in cards]
+    return page(
+        section([row([col([image(M("baala--ksa--z-2"), "K&K Auto Accessories - Celebrating 40 years", cls="knk-hero-banner")])], cls="knk-full")], cls="knk-grey knk-banner", label="Hero"),
+        section([row([col([text(intro, cls="knk-intro")])], cls="knk-narrow")] + cols(card_cols, 3, colcls="knk-card"), cls="knk-grey", label="Products"),
+        section([row([col([image(M("autocare-logo"), "Auto Care Association"), heading("Proud member of the<br>Auto Care Association", "h3", cls="knk-caption")], "10_24"),
+                      col([image(M("aapex-expo"), "AAPEX Expo")], "14_24")], cls="knk-partners")], label="Partners"),
+        contact_section("knk_home_form"),
+    )
+
+# ---------------------------------------------------------------- FLOOR MATS
+def build_floor_mats():
+    hero_txt = el("floor-mats", "zffEFW", 0)["html"]
+    gallery = ["81luyw6xz5l", "910kmwihahl", "91q9ipwqajl", "a1tasepalnl"]
+    feats = [("2e214826", "Water, snow, mud and debris are contained and will not leak through into the vehicle’s interior."),
+             ("a23fc63e", "Simply cut through the lines until you find the perfect fitment!"),
+             ("d7577a68", "Specially designed anti-slip back surface and clips catches the ground carpet of your car and gives you non-slip experience")]
+    amazon = "https://www.amazon.com/dp/B08TLMFHQZ?ref=myi_title_dp&th=1"
+    return page(
+        section([row([col([hero_title("Any Model, One Solution:", "K&amp;K Automotive Universal Fit Floor Mats", "Flooring the World, One Car at a Time.", pre_em=False)])]),
+                 row([col([canva("DAFwY8wde04")], "14_24"),
+                      col([image(M("91nx5uovuxs"), "K&K Universal Fit Floor Mats", link=amazon),
+                           text("<p>LIMITED TIME OFFER: $20 OFF</p>", cls="knk-offer"),
+                           button("BUY NOW", amazon, cls="knk-btn knk-btn--red")], "10_24", cls="knk-buybox")])],
+                cls="knk-grey knk-hero", label="Hero"),
+        section(cols([[image(M(g), "K&K Sapphire floor mats", lightbox=True)] for g in gallery], 2, cls="knk-narrow"), label="Gallery"),
+        section(cols([[image(M(img), "", cls="knk-card-img"), text(f"<p>{t}</p>", cls="knk-feature")] for img, t in feats], 3, colcls="knk-card")
+                + [row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2023-10-05"), "K&K floor mat models comparison", lightbox=True)])], cls="knk-narrow")], label="Features"),
+        contact_section("knk_floormats_form"),
+    )
+
+# ---------------------------------------------------------------- BIKE RACK
+def build_bike_rack():
+    P = "bike-rack"
+    hero_txt = el(P, "zqNTd2", 0)["html"]
+    amazon = "https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas"
+    s = sec(P, "snowsock")["els"]
+    feature_sections = []
+    for i, sid in enumerate(["z5lCXk", "zcLpnG", "zxWUui", "zqmTQi", "zaryg6", "zDP217"]):
+        els = sec(P, sid)["els"]
+        img = next(e for e in els if e["t"] == "img")
+        txts = [e["html"] for e in els if e["t"] == "text"]
+        title = BeautifulSoup(txts[0], "lxml").get_text(" ", strip=True)
+        body = "".join(strip_h(t) for t in txts[1:])
+        body = body.replace("<p><strong>(Extended", '<p class="knk-warning"><strong>(Extended')
+        media = MU(img["src"])
+        img_col = col([image(media, title, lightbox=True, cls="knk-round")], "12_24")
+        txt_col = col([heading(title, "h2", cls="knk-feature-title"), text(body, cls="knk-feature")], "12_24", cls="knk-vcenter")
+        feature_sections.append(section([row([img_col, txt_col] if i % 2 == 0 else [txt_col, img_col], cls="knk-feature-row")],
+                                        cls="knk-grey" if i % 2 else None, label=title[:40]))
+    return page(
+        section([row([col([hero_title("Premium Trunk-Mount Bicycle Carrier", "K&amp;K Automotive Cross-Country Trunk Bike Rack", "Carry your bikes with confidence!")])]),
+                 row([col([canva("DAFwcEicA74")], "14_24"),
+                      col([image(M("51a3plen6vl"), "K&K Cross-Country Trunk Bike Rack", link=amazon),
+                           text("<p>LIMITED TIME OFFER</p>", cls="knk-offer"),
+                           button("BUY NOW!", amazon, cls="knk-btn knk-btn--red")], "10_24", cls="knk-buybox")])],
+                cls="knk-grey knk-hero", label="Hero"),
+        section([row([col([heading("Quick &amp; Easy Installation Instructions", "h2", cls="knk-center")])]),
+                 row([col([canva("DAFwb9s7QPk")])], cls="knk-narrow")], label="Installation"),
+        section([row([col([image(M("3-Yan6kz7XylIyXMkb"), "K&K bike rack on a sedan", lightbox=True, cls="knk-round")], "12_24"),
+                      col([image(M("5-m5Kl3rPBRJTQ8n3W"), "K&K bike rack on a car trunk", lightbox=True, cls="knk-round")], "12_24")]),
+                 row([col([heading(BeautifulSoup(s[2]["html"], "lxml").get_text(" ", strip=True), "h3", cls="knk-center"),
+                           text(strip_h(s[3]["html"]), cls="knk-center knk-lead")])], cls="knk-narrow"),
+                 row([col([text(s[4]["html"], cls="knk-feature")], "8_24", cls="knk-card"),
+                      col([text(s[5]["html"], cls="knk-feature")], "8_24", cls="knk-card"),
+                      col([text(s[6]["html"], cls="knk-feature")], "8_24", cls="knk-card")])], label="Compatibility"),
+        *feature_sections,
+        contact_section("knk_bikerack_form"),
+    )
+
+# ---------------------------------------------------------------- SNOW SOCKS
+def parse_reviews():
+    raw = sec("snow-socks", "znVeT6")
+    soup = BeautifulSoup(open(f"{S}/source-site/html/snow-socks.html").read(), "lxml")
+    box = soup.find("section", id="znVeT6").select_one(".text-box")
+    lines = [" ".join(p.get_text(" ", strip=True).split()) for p in box.find_all("p")]
+    lines = [l for l in lines if l]
+    head = lines[:2]
+    reviews, cur = [], None
+    for l in lines[2:]:
+        if l.startswith("👤"):
+            if cur: reviews.append(cur)
+            m = re.match(r"👤\s*(.*?)\s*⭐+\s*(.*)$", l)
+            rest0 = re.sub(r"^on (Amazon|Walmart)\.com$", "", m.group(2)).strip()
+            cur = {"name": m.group(1).replace(" on Amazon.com", ""), "rest": [rest0] if rest0 else []}
+        elif cur is not None:
+            cur["rest"].append(l)
+    reviews.append(cur)
+    out = []
+    for r in reviews:
+        rest = " ".join(r["rest"]) if len(r["rest"]) == 1 else None
+        if rest:  # everything on one line
+            m = re.match(r"(.*?)\s*((?:Size: .*?)?(?:Verified Purchase )?Reviewed in .*? on (?:Amazon|Walmart)\.com)\s*(.*)$", rest)
+            title, meta, body = m.group(1), m.group(2), m.group(3)
+        else:
+            title, meta, body = r["rest"][0], r["rest"][1], " ".join(r["rest"][2:])
+        out.append({"name": r["name"], "title": title, "meta": meta, "body": body})
+    return head, out
+
+def review_card(r):
+    return [text(f'<p class="knk-stars">★★★★★</p><h4>{H.escape(r["title"])}</h4><p class="knk-review-body">{H.escape(r["body"])}</p>'
+                 f'<p class="knk-review-meta"><strong>{H.escape(r["name"])}</strong><br>{H.escape(r["meta"])}</p>', cls="knk-review")]
+
+def parse_pairs(h):
+    """<p><strong>Q</strong></p><p>A</p>... -> [(q, a_html)]"""
+    soup = BeautifulSoup(h, "lxml")
+    out = []
+    for p in soup.find_all("p"):
+        t = p.get_text(" ", strip=True)
+        if not t: continue
+        st = p.find("strong")
+        if st and st.get_text(strip=True) == t.strip():
+            out.append([t, ""])
+        elif out:
+            out[-1][1] += f"<p>{p.decode_contents().strip()}</p>"
+    return out
+
+def build_snow_socks():
+    P = "snow-socks"
+    hero_txt = el(P, "zemdtw", 0)["html"]
+    best = sec(P, "snowsock")["els"]
+    sizes = ["m-web-red", "l-web-red", "xl-web-red", "xxl-web-red", "3xl-web-red", "4xl-web-red"]
+    size_names = ["Medium", "Large", "XLarge", "XXLarge", "3XLarge", "4XLarge"]
+    gallery = ["revizyon-1b", "warnings", "user-reviews", "snow-socks-vs-chains-vs-other-socks", "rwd-information", "intallation",
+               "information-mnl6", "general-information", "fwd-information", "box-content", "4wd-information",
+               "snow-socks-vs-snow-tires", "snow-socks-vs-other-socks-dWx", "snow-socks-vs-chains-YbNZ"]
+    head, reviews = parse_reviews()
+    tire = BeautifulSoup(sec(P, "z_HqpW")["els"][1]["html"], "lxml")
+    tire_toggles = []
+    for p in tire.find_all("p"):
+        st = p.find("strong")
+        if not st: continue
+        name = st.get_text(strip=True).rstrip(":").strip()
+        st.extract()
+        lst = p.get_text(" ", strip=True).lstrip(":").strip()
+        tire_toggles.append(toggle(name, f"<p>{H.escape(lst)}</p>", cls="knk-toggle"))
+    faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
+    return page(
+        section([row([col([hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
+                 row([col([video("sPkM1CL4oGY", cls="knk-video")], "14_24"),
+                      col([image(M("snow-socks-urun-resim-2"), "K&K Snow Socks", link=AMAZON_SS),
+                           text("<p>LIMITED TIME OFFER: SAVE NOW!</p>", cls="knk-offer"),
+                           embed_buttons("https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas",
+                                         "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0")],
+                          "10_24", cls="knk-buybox")])],
+                cls="knk-grey knk-hero", label="Hero"),
+        section([row([col([code('<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>')])])],
+                cls="knk-light", anchor="size-finder", label="Size finder"),
+        section([row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2024-11-13-164625"), "K&K Snow Socks", link=AMAZON_SS)], "9_24"),
+                      col([text(best[0]["html"], cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
+                 row([col([text(best[2]["html"], cls="knk-bullets")])])], label="Best seller"),
+        section([row([col([heading("Find Your Size", "h2", cls="knk-center")])])]
+                + cols([[image(M(sz), f"K&K Snow Socks size {nm}", lightbox=True)] for sz, nm in zip(sizes, size_names)], 3), anchor="find-your-size", label="Find your size"),
+        section([row([col([heading("Turn Your Car into a Snow Beast", "h2", cls="knk-center"),
+                           text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
+                 row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")])],
+                cls="knk-grey", label="Videos"),
+        section(cols([[image(M(g), "K&K Snow Socks information", lightbox=True)] for g in gallery], 2, cls="knk-narrow"), label="Infographics"),
+        section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
+                + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
+        section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_toggles)], cls="knk-narrow")], anchor="tire-sizes", label="Tire sizes"),
+        section([row([col([heading("Frequently Asked Questions", "h2", cls="knk-center")] + [toggle(q, a, cls="knk-toggle") for q, a in faq])], cls="knk-narrow")],
+                cls="knk-grey", anchor="faq", label="FAQ"),
+        contact_section("knk_snowsocks_form"),
+    )
+
+# ---------------------------------------------------------------- SNOW SOCKS WINTER
+def clean_alt(a):
+    a = re.sub(r"^UPLOAD:\s*", "", a)
+    return a.split(" - ")[1] if " - " in a else a
+
+def build_snow_socks_winter():
+    P = "snow-socks-winter"
+    g = lambda sid: sec(P, sid)["els"]
+    hero = g("hero-buy")
+    why = [e for e in g("why-kk") if e["t"] == "text"]
+    vids = g("video-guides")
+    charts = g("size-charts")
+    rev = [e for e in g("reviews") if e["t"] == "text"]
+    faq = [e for e in g("faq") if e["t"] == "text"]
+    sup = [e for e in g("contact-support") if e["t"] == "text"]
+    def card(title, body, lvl="h4"):
+        return [text(f"<{lvl}>{title}</{lvl}>{body}", cls="knk-feature")]
+    why_h = [e["html"] for e in why]
+    # why: eyebrow, h2, intro, 3 titles, 3 bodies, 2 titles, 2 bodies
+    why_cards1 = [card(BeautifulSoup(why_h[3 + i], "lxml").get_text(strip=True), why_h[6 + i]) for i in range(3)]
+    why_cards2 = [card(BeautifulSoup(why_h[9 + i], "lxml").get_text(strip=True), why_h[11 + i]) for i in range(2)]
+    vimgs = [e for e in vids if e["t"] == "img"]
+    vtxt = [e["html"] for e in vids if e["t"] == "text"]
+    vid_cards = [[image(MU(vimgs[i]["src"]), clean_alt(vimgs[i]["alt"]), cls="knk-card-img")] + card(BeautifulSoup(vtxt[3 + i], "lxml").get_text(strip=True), vtxt[6 + i]) for i in range(3)]
+    cimgs = [e for e in charts if e["t"] == "img"]
+    ctit = [BeautifulSoup(e["html"], "lxml").get_text(strip=True) for e in charts if e["t"] == "text" and e["html"].startswith("<h4>")]
+    chart_cards = [[heading(ctit[i], "h4", cls="knk-center"), image(MU(cimgs[i]["src"]), clean_alt(cimgs[i]["alt"]), lightbox=True)] for i in range(6)]
+    rh = [e["html"] for e in rev]
+    rev_cards = []
+    for i in range(3):
+        b = BeautifulSoup(rh[3 + i], "lxml")
+        q = b.find("h4").get_text(strip=True); who = b.find("p").get_text(strip=True) if b.find("p") else ""
+        rev_cards.append([text(f'<p class="knk-stars">★★★★★</p><p class="knk-review-body">“{H.escape(q)}”</p><p class="knk-review-meta"><strong>{H.escape(who)}</strong></p>', cls="knk-review")])
+    fh = [e["html"] for e in faq]  # eyebrow, h2, q1, q2, a1, a2, q3, q4, a3, a4
+    faq_pairs = [(fh[2], fh[4]), (fh[3], fh[5]), (fh[6], fh[8]), (fh[7], fh[9])]
+    faq_t = [toggle(BeautifulSoup(q, "lxml").get_text(strip=True), a, cls="knk-toggle") for q, a in faq_pairs]
+    hero_img = next(e for e in hero if e["t"] == "img")
+    hero_p = [e["html"] for e in hero if e["t"] == "text"]
+    return page(
+        section([row([col([image(M("mqcvhn"), clean_alt(hero_img["alt"]), cls="knk-round")], "11_24"),
+                      col([text(f'<p class="knk-eyebrow-txt">{hero_p[0]}</p>'),
+                           heading("Snow Socks: The Smart Alternative to Snow Chains", "h1"),
+                           text(hero_p[2]),
+                           embed_buttons(AMAZON_SS, WALMART_SS),
+                           button("Find Your Size", "#size-finder", cls="knk-btn knk-btn--outline", align="left")], "13_24", cls="knk-vcenter")])],
+                cls="knk-hero", label="Hero"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Engineering Excellence</p>{why_h[1]}{why_h[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
+                + cols(why_cards1, 3, colcls="knk-card") + cols(why_cards2, 2, colcls="knk-card"), cls="knk-grey", label="Why K&K"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Fitment Tool</p><h2>Find Your Tire Size</h2>{g("size-finder")[3]["html"]}', cls="knk-center knk-section-head"),
+                           code('<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>'),
+                           button("View Size Charts", "#size-charts", cls="knk-btn knk-btn--outline"),
+                           embed_buttons(AMAZON_SS, WALMART_SS)])])], anchor="size-finder", label="Size finder"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Demonstration</p>{vtxt[1]}{vtxt[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
+                + cols(vid_cards, 3, colcls="knk-card"), cls="knk-grey", label="Demonstration"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Official Fitment</p><h2>Complete Size Charts</h2>{[e for e in charts if e["t"] == "text"][2]["html"]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
+                + cols(chart_cards, 3, colcls="knk-card"), anchor="size-charts", label="Size charts"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Verified Feedback</p>{rh[1]}{rh[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
+                + cols(rev_cards, 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Common Questions</p>{fh[1]}', cls="knk-center knk-section-head")] + faq_t)], cls="knk-narrow")], anchor="faq", label="FAQ"),
+        section([row([col([text(f'<p class="knk-eyebrow-txt">Support</p>{sup[1]["html"]}{sup[2]["html"]}'), embed_buttons(AMAZON_SS, WALMART_SS)], "10_24"),
+                      col([contact_form("knk_winter_form", FIELDS, button_text="Send Message", cls="knk-form")], "14_24")])],
+                cls="knk-grey knk-contact", anchor="contact", label="Support"),
+    )
+
+# ---------------------------------------------------------------- CONTACT US
+def build_contact():
+    t = el("contact-us", "zXZD9Q", 1)["html"]
+    return page(section([row([col([image(LOGO, "K&K Auto Accessories logo", cls="knk-contact-logo"),
+                                   text(t, cls="knk-center knk-section-head"),
+                                   contact_form("knk_contact_form", FIELDS, cls="knk-form")])], cls="knk-narrow")],
+                        cls="knk-grey knk-contact", label="Contact"))
+
+PAGES = {
+    "home": ("Home", build_home, "K&K Auto Accessories - Premium Car Accessories, Snow Socks", "Stay Safe on Winter Roads with Snow Socks For Tire. Introducing Our Luxury Car Floor Mat Designed to Elevate the Quality of Your Car. Shop now!"),
+    "floor-mats": ("Floor Mats", build_floor_mats, "K&K Automotive Universal Fit Floor Mats", "K&K Automotive Universal Fit Floor Mats. Any model, one solution: all-weather, trim-to-fit car floor mats with anti-slip backing."),
+    "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction Solutions", "Discover the best alternative traction devices for winter driving with our snow socks. Easy to install and remove, these products ensure safety during snow storms. Perfect for your car"),
+    "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
+    "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
+    "snow-socks-winter": ("Snow Socks Winter", build_snow_socks_winter, "Snow Socks Winter", "Snow Socks: the smart alternative to snow chains. Certified traction, improved steering and smoother braking on snow and ice."),
+}
+
+if __name__ == "__main__":
+    os.makedirs(f"{S}/build", exist_ok=True)
+    for slug, (title, fn, seo_t, seo_d) in PAGES.items():
+        c = fn()
+        json.dump({"slug": slug, "title": title, "content": c, "seo_title": seo_t, "seo_desc": seo_d}, open(f"{S}/build/{slug}.json", "w"), ensure_ascii=False)
+        print(slug, len(c), c.count("wp:divi/") // 2)

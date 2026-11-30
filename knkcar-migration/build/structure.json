@@ -1,0 +1,2016 @@
+{
+ "home": [
+  {
+   "id": "znohw2",
+   "bg": null,
+   "els": []
+  },
+  {
+   "id": "zQcQKD",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 4,
+     "c2": 17,
+     "t": "text",
+     "html": "<p>K&amp;K Auto Accessories<br/><em>Celebrating 40 years of excellence!</em></p><p>Global brand, local service! K&amp;K's high quality products are sold globally in more than 20 countries.</p>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 1,
+     "c2": 5,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/main-image-3-mxBZKjllgDFx4Wa5.jpg",
+     "alt": "",
+     "link": "/floor-mats"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 9,
+     "c2": 14,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ekran-gapra1-4nta1-4sa1-4-2024-11-13-163512-AR0yg246oosJ6yK8.png",
+     "alt": "",
+     "link": "/snow-socks"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 15,
+     "c2": 19,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/main-ALpngBlXkGIbLoQl.png",
+     "alt": "",
+     "link": "/bike-rack"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 1,
+     "c2": 6,
+     "t": "text",
+     "html": "<h6>PREMIUM FLOOR MATS</h6>"
+    },
+    {
+     "r": 6,
+     "r2": 8,
+     "c": 7,
+     "c2": 13,
+     "t": "text",
+     "html": "<h6>SNOW SOCKS - SMART ALTERNATIVE TO SNOW CHAINS</h6>"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 16,
+     "c2": 20,
+     "t": "text",
+     "html": "<h6>TRUNK-MOUNT BIKE RACKS</h6>"
+    },
+    {
+     "r": 9,
+     "r2": 12,
+     "c": 15,
+     "c2": 20,
+     "t": "text",
+     "html": "<h1>Trunk-mount bike racks. Secure, durable, no rust, no mess!</h1>"
+    },
+    {
+     "r": 10,
+     "r2": 14,
+     "c": 1,
+     "c2": 6,
+     "t": "text",
+     "html": "<h1>Stylish, colorful automotive floor mats to let your car vehicle stand out in the crowd</h1>"
+    },
+    {
+     "r": 11,
+     "r2": 13,
+     "c": 8,
+     "c2": 15,
+     "t": "text",
+     "html": "<h1>Maximize Traction with Snow Socks for Winter Driving</h1>"
+    },
+    {
+     "r": 15,
+     "r2": 17,
+     "c": 2,
+     "c2": 11,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/autocare-logo-YKbabDWVZ1FDjn8O.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 15,
+     "r2": 16,
+     "c": 12,
+     "c2": 18,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/aapex-expo-meP1Pw2Wj7f4vgPP.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 18,
+     "r2": 19,
+     "c": 3,
+     "c2": 10,
+     "t": "text",
+     "html": "<h3>Proud member of the<br/>Auto Care Association</h3>"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Contact Us</h3>"
+    },
+    {
+     "r": 3,
+     "r2": 8,
+     "c": 6,
+     "c2": 7,
+     "t": "form"
+    },
+    {
+     "r": 5,
+     "r2": 6,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p><p><strong>Address:</strong><br/>506 Shaw Rd Unit 303<br/>Sterling, VA 20166</p>"
+    },
+    {
+     "r": 7,
+     "r2": 9,
+     "c": 2,
+     "c2": 5,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png",
+     "alt": "",
+     "link": "https://www.amazon.com/stores/page/19B3B61C-95D1-49C5-8EFA-3DAD9DC6160E?ingress=2&visitId=3c04451c-23e8-47cd-8392-fe3690d5826e&ref_=ast_bln"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "btn",
+     "text": "",
+     "href": "https://twitter.com/knk_accessories"
+    }
+   ]
+  }
+ ],
+ "floor-mats": [
+  {
+   "id": "zffEFW",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 3,
+     "c2": 10,
+     "t": "text",
+     "html": "<p>Any Model, One Solution:<br/><strong>K&amp;K Automotive Universal Fit Floor Mats </strong><strong><br/></strong>Flooring the World, One Car at a Time.</p>"
+    },
+    {
+     "r": 3,
+     "r2": 9,
+     "c": 2,
+     "c2": 4,
+     "t": "embed"
+    },
+    {
+     "r": 5,
+     "r2": 6,
+     "c": 5,
+     "c2": 10,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/91nx5uovuxs._ac_sl1500_-A0xe8kXKn8tDL7bv.jpg",
+     "alt": "",
+     "link": "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_59FE15701F19E3B449ABA3AB97731085_afap_abs&ref_=aa_maas&tag=maas"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 6,
+     "c2": 9,
+     "t": "text",
+     "html": "<p>LIMITED TIME OFFER: $20 OFF</p>"
+    },
+    {
+     "r": 8,
+     "r2": 10,
+     "c": 7,
+     "c2": 8,
+     "t": "btn",
+     "text": "BUY NOW",
+     "href": "https://www.amazon.com/dp/B08TLMFHQZ?ref=myi_title_dp&th=1"
+    }
+   ]
+  },
+  {
+   "id": "snowsock",
+   "bg": null,
+   "els": [
+    {
+     "r": 1,
+     "r2": 2,
+     "c": 2,
+     "c2": 3,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/81luyw6xz5l._ac_sl1500_-dOqlK9BEz2t2b4qo.jpg",
+     "alt": "",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "zNsk-c",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 1,
+     "c2": 3,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/2e214826-d557-4160-8f32-99d83cace4f0.__cr0-0-1500-1500_pt0_sx300_v1___-d95DaeXWj6fraGrM.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 6,
+     "c2": 7,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/a23fc63e-84f6-4c61-9861-c990fc89f6ac.__cr0-0-1500-1500_pt0_sx300_v1___-AVL3rnl0k5IML8WY.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 10,
+     "c2": 12,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/d7577a68-9323-495b-9ab6-114fb4520875.__cr0-0-1500-1500_pt0_sx300_v1___-AoPZr03PjlHKW0Qe.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 5,
+     "r2": 8,
+     "c": 9,
+     "c2": 12,
+     "t": "text",
+     "html": "<h3>Specially designed anti-slip back surface and clips catches the ground carpet of your car and gives you non-slip experience</h3>"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 1,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Water, snow, mud and debris are contained and will not leak through into the vehicle’s interior.</h3>"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 5,
+     "c2": 8,
+     "t": "text",
+     "html": "<h3>Simply cut through the lines until you find the perfect fitment!</h3><h3><br/></h3>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 2,
+     "c2": 11,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ekran-gapra1-4nta1-4sa1-4-2023-10-05-153233-AQE8RMXv92fwEWbK.png",
+     "alt": "",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Contact Us</h3>"
+    },
+    {
+     "r": 3,
+     "r2": 8,
+     "c": 6,
+     "c2": 7,
+     "t": "form"
+    },
+    {
+     "r": 5,
+     "r2": 7,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p><p><strong>Address:</strong><br/>506 Shaw Rd Unit 303<br/>Sterling, VA 20166</p>"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 2,
+     "c2": 5,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png",
+     "alt": "",
+     "link": "https://www.amazon.com/stores/page/19B3B61C-95D1-49C5-8EFA-3DAD9DC6160E?ingress=2&visitId=3c04451c-23e8-47cd-8392-fe3690d5826e&ref_=ast_bln"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "btn",
+     "text": "",
+     "href": "https://twitter.com/knk_accessories"
+    }
+   ]
+  }
+ ],
+ "bike-rack": [
+  {
+   "id": "zqNTd2",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 10,
+     "t": "text",
+     "html": "<p><strong><em>Premium Trunk-Mount Bicycle Carrier</em></strong><br/><strong>K&amp;K Automotive Cross-Country Trunk Bike Rack </strong><strong><br/><em>Carry your bikes with confidence!</em></strong></p>"
+    },
+    {
+     "r": 3,
+     "r2": 10,
+     "c": 3,
+     "c2": 4,
+     "t": "embed"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 5,
+     "c2": 9,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/51a3plen6vl-Y4LOZ8Dn2Lu7vMyO.jpg",
+     "alt": "",
+     "link": "https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 5,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>LIMITED TIME OFFER</p>"
+    },
+    {
+     "r": 8,
+     "r2": 9,
+     "c": 6,
+     "c2": 7,
+     "t": "btn",
+     "text": "BUY NOW!",
+     "href": "https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas"
+    }
+   ]
+  },
+  {
+   "id": "zeJHZZ",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3> Quick &amp; Easy Installation Instructions</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 3,
+     "c2": 4,
+     "t": "embed"
+    }
+   ]
+  },
+  {
+   "id": "snowsock",
+   "bg": null,
+   "els": [
+    {
+     "r": 1,
+     "r2": 2,
+     "c": 1,
+     "c2": 7,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/3-Yan6kz7XylIyXMkb.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 1,
+     "r2": 2,
+     "c": 8,
+     "c2": 11,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/5-m5Kl3rPBRJTQ8n3W.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 3,
+     "r2": 4,
+     "c": 4,
+     "c2": 13,
+     "t": "text",
+     "html": "<h3><strong>Universally Compatible: Fits most car types – SUVs, hatchbacks, sedans, and more. One rack for all your needs.</strong></h3>"
+    },
+    {
+     "r": 5,
+     "r2": 6,
+     "c": 3,
+     "c2": 12,
+     "t": "text",
+     "html": "<h6>Universally Compatible rack seamlessly adapts to SUVs, hatchbacks, sedans, and more. Utilizing Innovative Plastic Construction, it provides the strength of metal without the risk of scratches or any damages on your car</h6>"
+    },
+    {
+     "r": 7,
+     "r2": 8,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p><strong>Attach and Go:</strong> Easy to mount and detach from your car's trunk. Unlike traditional metal bike racks that tend rust over time, no rust, no mess!</p>"
+    },
+    {
+     "r": 7,
+     "r2": 9,
+     "c": 6,
+     "c2": 10,
+     "t": "text",
+     "html": "<p><strong>Patented Design for Durability &amp; Easy Installation:</strong> No tools? No problem! Our user-friendly design allows for quick and effortless installation.</p>"
+    },
+    {
+     "r": 7,
+     "r2": 9,
+     "c": 9,
+     "c2": 13,
+     "t": "text",
+     "html": "<p><strong>Smart Stability Technology:</strong> Travel with confidence! Our patented technology ensures that your bikes stay steady on the rack, even at high speeds and on bumpy roads.</p>"
+    }
+   ]
+  },
+  {
+   "id": "z5lCXk",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 6,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/6-AR02RVeRa0F3K6X4.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 6,
+     "t": "text",
+     "html": "<h2><strong>Flexible Cradle: Secure Every Ride with Ease! </strong></h2>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 4,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Revolutionize your bike transport with K&amp;K's Innovative Zip-Down Design. Whether it's a sleek road bike or a bulky e-bike, our Flexible Construction ensures a secure fit. Just zip down, tighten, and go!</h3>"
+    }
+   ]
+  },
+  {
+   "id": "zcLpnG",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 6,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/7-d95DarMxo3TVQGkd.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h2><strong>Innovation Meets Strength: Carry Two Bikes with Confidence!</strong></h2>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 3,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Crafted with <strong>cutting-edge plastic ribbing technology</strong>, our rack offers a solid and rigid construction capable of holding two of the heaviest bikes, all while remaining lightweight. Whether it's sleek road bikes, rugged mountain bikes or e-bikes , <strong>K&amp;K’s Bike Rack</strong> ensures a safe transportation of your bikes.</h3>"
+    }
+   ]
+  },
+  {
+   "id": "zxWUui",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 6,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/2-m5Kl3rPXzBuBJKbd.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Safe and Secure Connections with Vinly-Coated Metal Hooks</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Our <strong>Wide Hooks</strong> are made of metal for strength and covered with <strong>Vinyl-Coat</strong>, so they're gentle on your car without scratching or damaging the body panels. We are commited our customers to travel with confidence, we prioritize both your <strong>car's safety and the security of your bikes.</strong></h3>"
+    }
+   ]
+  },
+  {
+   "id": "zqmTQi",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 5,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/4-YrD1rX3y0BU8n8Zz.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Unmatched Security with Our 6-Point Attachment System</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Experience Unmatched Security with our 6-Point Attachment System. Secure your bikes with Six Attachment Points and Strong Ropes with Metal Cam Buckle Straps. <strong>Just Stretch, Lock, and Tie </strong></h3><h3><strong>(Extended ropes should be tied down to bike for preventing the unwanted swing on bike.Please check user manual for more information.)</strong></h3>"
+    }
+   ]
+  },
+  {
+   "id": "zaryg6",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 8,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-YD08NvrRr4hKbMJQ.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Rotating Rubber Legs: Universal Fit for Every Car</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Introducing <strong>Rotating Rubber Legs</strong>, a game-changer in bike rack design K&amp;K . Our innovative legs can <strong>rotate up to 210 degrees</strong>, adapting to any car's unique body panel. Made with durable, high-quality rubber, they provide a perfect fit for every car <strong>without scratches or dents.</strong></h3>"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3><strong>K&amp;K Bike Rack</strong> <strong>fits a variety of makes and models</strong>, enhancing stability during fast or bumpy rides. This flexibility guarantees a <strong>secure and stable fit on any vehicle</strong>, from SUVs to sedans.</h3>"
+    }
+   ]
+  },
+  {
+   "id": "zDP217",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 7,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/kanca-ismet2-m7V81MX49xsDJPwQ.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 3,
+     "r2": 4,
+     "c": 3,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Integrated Elastic Shock Cord: Maximum Security and Stability</h3>"
+    },
+    {
+     "r": 5,
+     "r2": 6,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>With our Integrated Elastic Shock Cord system, your bike stays stable during every <strong>twist, turn, and sudden stop.</strong> Experience unmatched <strong>security and stability on the road</strong>. <strong>Secure your bike, and drive with confidence!</strong></h3>"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Contact Us</h3>"
+    },
+    {
+     "r": 3,
+     "r2": 8,
+     "c": 6,
+     "c2": 7,
+     "t": "form"
+    },
+    {
+     "r": 5,
+     "r2": 7,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p><p><strong>Address:</strong><br/>506 Shaw Rd Unit 303<br/>Sterling, VA 20166</p>"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 2,
+     "c2": 5,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png",
+     "alt": "",
+     "link": "https://www.amazon.com/stores/page/19B3B61C-95D1-49C5-8EFA-3DAD9DC6160E?ingress=2&visitId=3c04451c-23e8-47cd-8392-fe3690d5826e&ref_=ast_bln"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "btn",
+     "text": "",
+     "href": "https://twitter.com/knk_accessories"
+    }
+   ]
+  }
+ ],
+ "contact-us": [
+  {
+   "id": "zXZD9Q",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 1,
+     "r2": 3,
+     "c": 3,
+     "c2": 4,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 4,
+     "c": 1,
+     "c2": 6,
+     "t": "text",
+     "html": "<h3>Get in touch</h3><h6>Our Support Team Will get back to you in under 2 hours!</h6><p>Thank You for Chosing K&amp;K Auto Accesories!</p>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 2,
+     "c2": 5,
+     "t": "form"
+    }
+   ]
+  }
+ ],
+ "snow-socks-winter": [
+  {
+   "id": "hero-buy",
+   "bg": "#ffffff",
+   "els": [
+    {
+     "r": 2,
+     "r2": 5,
+     "c": 2,
+     "c2": 3,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/mqcvhn-1vVdVwFMaKp3guYk.png",
+     "alt": "UPLOAD: Snow Chains vs K&K Snow Socks comparison image. High-contrast side-by-side automotive graphic showing metal tire chains versus lightweight fabric snow socks mounted on a winter car tire.",
+     "link": null
+    },
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 4,
+     "c2": 5,
+     "t": "text",
+     "html": "— K&amp;K Auto Accessories"
+    },
+    {
+     "r": 4,
+     "r2": 11,
+     "c": 4,
+     "c2": 5,
+     "t": "text",
+     "html": "<h2>Snow Socks: The Smart Alternative to Snow Chains</h2>"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 4,
+     "c2": 5,
+     "t": "btn",
+     "text": "Buy on Amazon",
+     "href": "https://www.amazon.com/"
+    },
+    {
+     "r": 8,
+     "r2": 9,
+     "c": 4,
+     "c2": 5,
+     "t": "btn",
+     "text": "Buy on Walmart",
+     "href": "https://www.walmart.com/"
+    },
+    {
+     "r": 10,
+     "r2": 12,
+     "c": 4,
+     "c2": 5,
+     "t": "btn",
+     "text": "Find Your Size",
+     "href": "/#size-finder"
+    },
+    {
+     "r": 11,
+     "r2": 13,
+     "c": 4,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>A best-seller on Amazon and Walmart for 4 years straight. Enjoy certified traction, improved steering, and smoother braking on snow and ice without damaging rims or vehicle wheel wells.</p>"
+    }
+   ]
+  },
+  {
+   "id": "why-kk",
+   "bg": "#ececec",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 17,
+     "t": "text",
+     "html": "• Engineering Excellence"
+    },
+    {
+     "r": 4,
+     "r2": 7,
+     "c": 2,
+     "c2": 17,
+     "t": "text",
+     "html": "<h2>Why Drivers Choose K&amp;K</h2>"
+    },
+    {
+     "r": 5,
+     "r2": 13,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 13,
+     "c": 6,
+     "c2": 13,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 13,
+     "c": 14,
+     "c2": 17,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 3,
+     "c2": 4,
+     "t": "other",
+     "cls": "grid-shape layout-element__component layout-element__component--GridShape"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 7,
+     "c2": 12,
+     "t": "other",
+     "cls": "grid-shape layout-element__component layout-element__component--GridShape"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 15,
+     "c2": 16,
+     "t": "other",
+     "cls": "grid-shape layout-element__component layout-element__component--GridShape"
+    },
+    {
+     "r": 7,
+     "r2": 8,
+     "c": 2,
+     "c2": 17,
+     "t": "text",
+     "html": "<p>Backed by 40 years of manufacturing experience, K&amp;K Snow Socks provide certified winter safety engineered specifically for modern passenger vehicles, SUVs, and commercial vans.</p>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Quick 2-Minute Mount</h4>"
+    },
+    {
+     "r": 10,
+     "r2": 12,
+     "c": 7,
+     "c2": 12,
+     "t": "text",
+     "html": "<h4>Zero Clearance Issues</h4>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 15,
+     "c2": 16,
+     "t": "text",
+     "html": "<h4>Independently Tested</h4>"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<p>Slip over the drive tires in minutes without jacking up the car or wrestling frozen metal links in subzero temperatures.</p>"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 7,
+     "c2": 12,
+     "t": "text",
+     "html": "<p>Safe for vehicles with limited wheel-well clearance where conventional heavy steel chains strike suspension parts and fenders.</p>"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 15,
+     "c2": 16,
+     "t": "text",
+     "html": "<p>Laboratory certified for emergency snow traction, delivering verified grip on packed snow, steep inclines, and icy roads.</p>"
+    },
+    {
+     "r": 16,
+     "r2": 22,
+     "c": 2,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 16,
+     "r2": 22,
+     "c": 10,
+     "c2": 17,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 17,
+     "r2": 18,
+     "c": 3,
+     "c2": 8,
+     "t": "other",
+     "cls": "grid-shape layout-element__component layout-element__component--GridShape"
+    },
+    {
+     "r": 17,
+     "r2": 18,
+     "c": 11,
+     "c2": 16,
+     "t": "other",
+     "cls": "grid-shape layout-element__component layout-element__component--GridShape"
+    },
+    {
+     "r": 19,
+     "r2": 20,
+     "c": 3,
+     "c2": 8,
+     "t": "text",
+     "html": "<h3>Compact Trunk Storage</h3>"
+    },
+    {
+     "r": 19,
+     "r2": 20,
+     "c": 11,
+     "c2": 16,
+     "t": "text",
+     "html": "<h3>Durable &amp; Reusable</h3>"
+    },
+    {
+     "r": 21,
+     "r2": 23,
+     "c": 3,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>Packs flat into a lightweight zippered bag that tucks effortlessly under the front seat or in the trunk spare wheel well.</p>"
+    },
+    {
+     "r": 21,
+     "r2": 23,
+     "c": 11,
+     "c2": 16,
+     "t": "text",
+     "html": "<p>Constructed from industrial-grade high-tensile technical fabric. Machine washable, dryable, and built for multiple winter seasons.</p>"
+    }
+   ]
+  },
+  {
+   "id": "size-finder",
+   "bg": "#ffffff",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 9,
+     "t": "text",
+     "html": "▸ Fitment Tool"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 2,
+     "c2": 9,
+     "t": "text",
+     "html": "<h2>Find Your Tire Size</h2>"
+    },
+    {
+     "r": 5,
+     "r2": 13,
+     "c": 2,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 2,
+     "c2": 9,
+     "t": "text",
+     "html": "<p>Check your tire sidewall (e.g. 215/55 R17) and enter it below, or consult our complete size charts section below for instant compatibility.</p>"
+    },
+    {
+     "r": 8,
+     "r2": 9,
+     "c": 3,
+     "c2": 8,
+     "t": "text",
+     "html": "<h3>INSERT MY TIRE SIZE FINDER HERE</h3>"
+    },
+    {
+     "r": 9,
+     "r2": 11,
+     "c": 3,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>Responsive iframe and automated lookup tool placeholder. Visitors can enter tire width, profile, and rim diameter to get an exact match instantly.</p>"
+    },
+    {
+     "r": 10,
+     "r2": 12,
+     "c": 4,
+     "c2": 7,
+     "t": "btn",
+     "text": "View Size Charts",
+     "href": "/#size-charts"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 2,
+     "c2": 5,
+     "t": "btn",
+     "text": "Buy on Amazon",
+     "href": "https://www.amazon.com/"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 6,
+     "c2": 9,
+     "t": "btn",
+     "text": "Buy on Walmart",
+     "href": "https://www.walmart.com/"
+    }
+   ]
+  },
+  {
+   "id": "video-guides",
+   "bg": "#ececec",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "+ Demonstration"
+    },
+    {
+     "r": 4,
+     "r2": 7,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<h2>See Them in Action</h2>"
+    },
+    {
+     "r": 5,
+     "r2": 14,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 14,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 14,
+     "c": 10,
+     "c2": 13,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 3,
+     "c2": 4,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/quyywe-3tvYs0XfeiN8aXYs.png",
+     "alt": "UPLOAD: Video Slot 1 Thumbnail - Step-by-step 2-minute installation guide on a sedan tire in snowy driveway.",
+     "link": null
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 7,
+     "c2": 8,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/qz3p6l-lEdZtdJiH5a4uiG0.png",
+     "alt": "UPLOAD: Video Slot 2 Thumbnail - Deep snow and ice hill-climbing test comparison versus bare tires.",
+     "link": null
+    },
+    {
+     "r": 6,
+     "r2": 9,
+     "c": 11,
+     "c2": 12,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/fm4oyi-R1h4uP53EMWIhUq8.png",
+     "alt": "UPLOAD: Video Slot 3 Thumbnail - Highway braking test and snow chain comparison demonstration.",
+     "link": null
+    },
+    {
+     "r": 7,
+     "r2": 8,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<p>Watch real road tests, installation walkthroughs, and deep snow traction demonstrations filmed in authentic winter conditions.</p>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Installation Walkthrough</h4>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>Deep Snow Traction Test</h4>"
+    },
+    {
+     "r": 10,
+     "r2": 12,
+     "c": 11,
+     "c2": 12,
+     "t": "text",
+     "html": "<h4>Braking &amp; Chain Comparison</h4>"
+    },
+    {
+     "r": 13,
+     "r2": 15,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<p>Quick setup tutorial showing simple mounting, self-centering stretch band, and roll-forward completion.</p>"
+    },
+    {
+     "r": 13,
+     "r2": 15,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>Real vehicle climbing steep mountain switchbacks with zero wheel spin on hard-packed snow and ice.</p>"
+    },
+    {
+     "r": 13,
+     "r2": 15,
+     "c": 11,
+     "c2": 12,
+     "t": "text",
+     "html": "<p>Side-by-side stopping distance test showing smooth ABS response without metal chain vibration or noise.</p>"
+    }
+   ]
+  },
+  {
+   "id": "size-charts",
+   "bg": "#ffffff",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "/ Official Fitment"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<h2>Complete Size Charts</h2>"
+    },
+    {
+     "r": 5,
+     "r2": 15,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 15,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 15,
+     "c": 10,
+     "c2": 13,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<p>Find your exact tire specification below across all six universal sizes. Click any chart on mobile to enlarge for readable fitment numbers.</p>"
+    },
+    {
+     "r": 8,
+     "r2": 11,
+     "c": 3,
+     "c2": 4,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ygjlbs-C5CdahHvV0mRhDPk.png",
+     "alt": "UPLOAD: Size Chart Medium - Detailed tire dimension compatibility table for compact cars and sedans.",
+     "link": null
+    },
+    {
+     "r": 8,
+     "r2": 11,
+     "c": 7,
+     "c2": 8,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/5jtjzu-XIHDTReJvRwNDB3y.png",
+     "alt": "UPLOAD: Size Chart Large - Detailed tire dimension compatibility table for midsize sedans and crossovers.",
+     "link": null
+    },
+    {
+     "r": 8,
+     "r2": 11,
+     "c": 11,
+     "c2": 12,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/f1zki6-RK4ClWQKVyuiECse.png",
+     "alt": "UPLOAD: Size Chart XL - Detailed tire dimension compatibility table for standard SUVs and wagons.",
+     "link": null
+    },
+    {
+     "r": 9,
+     "r2": 10,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Size Medium</h4>"
+    },
+    {
+     "r": 9,
+     "r2": 10,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>Size Large</h4>"
+    },
+    {
+     "r": 9,
+     "r2": 10,
+     "c": 11,
+     "c2": 12,
+     "t": "text",
+     "html": "<h4>Size XL</h4>"
+    },
+    {
+     "r": 12,
+     "r2": 18,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 12,
+     "r2": 18,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 12,
+     "r2": 18,
+     "c": 10,
+     "c2": 13,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 13,
+     "r2": 14,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Size 2XL</h4>"
+    },
+    {
+     "r": 13,
+     "r2": 14,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>Size 3XL</h4>"
+    },
+    {
+     "r": 13,
+     "r2": 14,
+     "c": 11,
+     "c2": 12,
+     "t": "text",
+     "html": "<h4>Size 4XL</h4>"
+    },
+    {
+     "r": 16,
+     "r2": 17,
+     "c": 3,
+     "c2": 4,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/nrh1uy-STIL5nSzwx1QuMuP.png",
+     "alt": "UPLOAD: Size Chart 2XL - Detailed tire dimension compatibility table for large SUVs and pickup trucks.",
+     "link": null
+    },
+    {
+     "r": 16,
+     "r2": 17,
+     "c": 7,
+     "c2": 8,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/3ejooe-FgrJ7IR9BFRud0mV.png",
+     "alt": "UPLOAD: Size Chart 3XL - Detailed tire dimension compatibility table for heavy-duty trucks and utility vans.",
+     "link": null
+    },
+    {
+     "r": 16,
+     "r2": 17,
+     "c": 11,
+     "c2": 12,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/rvcpow-66sW7ckSa3vMHpHU.png",
+     "alt": "UPLOAD: Size Chart 4XL - Detailed tire dimension compatibility table for oversized commercial tires.",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "reviews",
+   "bg": "#ececec",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "✱ Verified Feedback"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<h2>Real Customer Reviews</h2>"
+    },
+    {
+     "r": 5,
+     "r2": 10,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 9,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 5,
+     "r2": 9,
+     "c": 10,
+     "c2": 13,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 2,
+     "c2": 13,
+     "t": "text",
+     "html": "<p>Read authentic experiences from verified Amazon and Walmart purchasers who rely on K&amp;K Snow Socks when winter storms hit.</p>"
+    },
+    {
+     "r": 8,
+     "r2": 13,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Saved us on a mountain pass during a sudden blizzard. Took 3 minutes to put on and had better traction than chains without any wheel well banging.</h4><p>Amazon Verified Buyer</p>"
+    },
+    {
+     "r": 8,
+     "r2": 12,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>Best snow socks on the market! Fit perfectly on my crossover and got us safely up our steep, unplowed icy driveway without slipping once.</h4><p>Walmart Customer</p>"
+    },
+    {
+     "r": 8,
+     "r2": 11,
+     "c": 11,
+     "c2": 12,
+     "t": "text",
+     "html": "<h4>So much easier than metal chains. Passed the California chain control checkpoint with no trouble and drove smoothly at 25 mph.</h4><p>Amazon Verified Buyer</p>"
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "bg": "#ffffff",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 9,
+     "t": "text",
+     "html": "— Common Questions"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 2,
+     "c2": 9,
+     "t": "text",
+     "html": "<h2>Frequently Asked Questions</h2>"
+    },
+    {
+     "r": 6,
+     "r2": 10,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 6,
+     "r2": 10,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 7,
+     "r2": 8,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Are snow socks legal where chains are required?</h4>"
+    },
+    {
+     "r": 7,
+     "r2": 9,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>What is the recommended maximum driving speed?</h4>"
+    },
+    {
+     "r": 11,
+     "r2": 12,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<p>Yes, certified textile snow socks are legally recognized as an approved traction control device in all US states and Canadian provinces requiring winter traction devices.</p>"
+    },
+    {
+     "r": 11,
+     "r2": 12,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>The maximum recommended driving speed is 30 mph (50 km/h). Maintaining this speed ensures optimal traction and prolongs the lifespan of the specialized woven fabric.</p>"
+    },
+    {
+     "r": 13,
+     "r2": 18,
+     "c": 2,
+     "c2": 5,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 13,
+     "r2": 18,
+     "c": 6,
+     "c2": 9,
+     "t": "other",
+     "cls": "grid-card layout-element__component layout-element__component--GridCard"
+    },
+    {
+     "r": 14,
+     "r2": 15,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<h4>Can I drive on dry bare asphalt?</h4>"
+    },
+    {
+     "r": 14,
+     "r2": 16,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<h4>Which tires should receive the snow socks?</h4>"
+    },
+    {
+     "r": 17,
+     "r2": 19,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<p>Snow socks are engineered strictly for snow and ice. Driving long distances on bare asphalt causes premature abrasion and reduces product longevity.</p>"
+    },
+    {
+     "r": 17,
+     "r2": 20,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>Install on the drive axle: front wheels for front-wheel drive, rear wheels for rear-wheel drive. For all-wheel drive, consult vehicle manual or mount on front wheels.</p>"
+    }
+   ]
+  },
+  {
+   "id": "contact-support",
+   "bg": "#ececec",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 3,
+     "t": "text",
+     "html": "• K&amp;K Support"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 4,
+     "c2": 5,
+     "t": "form"
+    },
+    {
+     "r": 5,
+     "r2": 7,
+     "c": 2,
+     "c2": 3,
+     "t": "text",
+     "html": "<h2>Questions About Fitment?</h2>"
+    },
+    {
+     "r": 8,
+     "r2": 9,
+     "c": 2,
+     "c2": 3,
+     "t": "text",
+     "html": "<p>Our customer support team is available to confirm tire compatibility, order status, or wholesale inquiries. Reach out directly or complete our quick inquiry form.</p>"
+    },
+    {
+     "r": 10,
+     "r2": 11,
+     "c": 2,
+     "c2": 3,
+     "t": "btn",
+     "text": "Buy on Amazon",
+     "href": "https://www.amazon.com/"
+    },
+    {
+     "r": 12,
+     "r2": 13,
+     "c": 2,
+     "c2": 3,
+     "t": "btn",
+     "text": "Buy on Walmart",
+     "href": "https://www.walmart.com/"
+    }
+   ]
+  }
+ ],
+ "snow-socks": [
+  {
+   "id": "zemdtw",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 3,
+     "c2": 9,
+     "t": "text",
+     "html": "<p><strong><em>Better Traction than Snow Tires or Snow Chains:</em></strong><br/><strong>K&amp;K Auto Accessories -Automotive Snow Socks for Tires </strong><strong><br/></strong><strong><em>Best snow socks on the market! Sold more than 100K units in the USA</em></strong></p>"
+    },
+    {
+     "r": 4,
+     "r2": 8,
+     "c": 2,
+     "c2": 4,
+     "t": "video",
+     "yt": "sPkM1CL4oGY"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 6,
+     "c2": 10,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/snow-socks-urun-resim-2--min-AwvOvEVDLESeBPJk.jpg",
+     "alt": "",
+     "link": "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_59FE15701F19E3B449ABA3AB97731085_afap_abs&ref_=aa_maas&tag=maas"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 7,
+     "c2": 8,
+     "t": "text",
+     "html": "<p>LIMITED TIME OFFER: SAVE NOW!</p>"
+    },
+    {
+     "r": 7,
+     "r2": 9,
+     "c": 5,
+     "c2": 11,
+     "t": "embed"
+    }
+   ]
+  },
+  {
+   "id": "zZXOce",
+   "bg": "rgb(244, 244, 244)",
+   "els": [
+    {
+     "r": 1,
+     "r2": 2,
+     "c": 1,
+     "c2": 2,
+     "t": "embed"
+    }
+   ]
+  },
+  {
+   "id": "snowsock",
+   "bg": null,
+   "els": [
+    {
+     "r": 2,
+     "r2": 5,
+     "c": 3,
+     "c2": 4,
+     "t": "text",
+     "html": "<p><strong>A best-seller on <u><a href=\"https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_59FE15701F19E3B449ABA3AB97731085_afap_abs&amp;ref_=aa_maas&amp;tag=maas\" rel=\"\" target=\"_blank\">Amazon</a></u> and <u><a href=\"https://www.walmart.com/ip/2207145545\" rel=\"\" target=\"_blank\">Walmart</a></u> for 4 years straight!</strong></p><ul><li><p><strong>Smart alternative to tire chains and cables: </strong>Better traction, improved steering and braking performance. Legally accepted tire traction device for long-distance winter travel. <strong>Check the Size Chart</strong> in the description.</p></li><li><p><strong>Heading to mountains or ski resorts?</strong> Ultimate grip, durable, tear-resistant, washable, and reusable. Emergency travel kit for winter, lifesaver during a blizzard. Tire snow socks for cars, SUVs, trucks, and vans.</p></li><li><p><strong>5-minute quick &amp; easy assembly.</strong> Includes a pair of snow socks for tires, a zippered storage bag, a pair of gloves, and a wet carrying bag.</p></li><li><p><strong>Safe &amp; Quiet: </strong>Does not damage tires or rims. Safe for ABS, ASR, ESC, ESP &amp; TCS systems in your vehicle. No vibration, no rust, no mess. Light &amp; compact. </p></li></ul>"
+    },
+    {
+     "r": 3,
+     "r2": 4,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ekran-gapra1-4nta1-4sa1-4-2024-11-13-164625-m2WpXB4RLPUVb759.png",
+     "alt": "",
+     "link": "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_59FE15701F19E3B449ABA3AB97731085_afap_abs&ref_=aa_maas&tag=maas"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 1,
+     "c2": 4,
+     "t": "text",
+     "html": "<ul><li><p><strong>New Technology:</strong> Designed in Canada &amp; Manufactured in Europe: EU EN-16662-1 Certified. Approved Alternate Traction Devices (ATD) per Colorado Department of Transportation (Ref #:5501-22). Our Medium and Large sizes are <strong>GVWR-rated Class 1</strong>, for loads up to 6000 lbs, and XLarge and XXLarge is <strong>GVWR-rated Class 2</strong>, for loads up to 10000 lbs. Our 3XLarge and 4XLarge are <strong>GVWR-rated Class 4</strong>, for loads up to 16000 lbs. <strong>SAE Class S</strong> traction devices and compatible with low/restricted wheel well clearance vehicles such as Subaru, Tesla, and performance vehicles. <u>Accepted as legal alternative to snow chains on mountain passes and chain checkpoints.</u> Safe &amp; environment friendly. Thicker and stronger than competitors. Patented and recommended for passenger cars, SUVs, vans, pickup trucks, and 4x4s.</p></li><li><p><strong>Global brand, local service!</strong> K&amp;K Auto Accessories celebrates 40 years of excellence in design and manufacturing. K&amp;K's high quality products are sold globally in more than 20 countries.</p></li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "zSGx8D",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 1,
+     "r2": 2,
+     "c": 1,
+     "c2": 2,
+     "t": "text",
+     "html": "<h1>Find Your Size</h1>"
+    },
+    {
+     "r": 3,
+     "r2": 4,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/m-web-red-Y4LV5Mb55WiWDnky.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 5,
+     "r2": 6,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/l-web-red-YbNvLzG306faWP3l.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 7,
+     "r2": 8,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/xl-web-red-mk3z6QjnerTqG4Ro.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 9,
+     "r2": 10,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/xxl-web-red-dOqyvPx3n5T3Kv42.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 11,
+     "r2": 12,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/3xl-web-red-mp8vD2Pz7RCJRbap.jpg",
+     "alt": "",
+     "link": null
+    },
+    {
+     "r": 13,
+     "r2": 14,
+     "c": 1,
+     "c2": 2,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/4xl-web-red-mjEvNXyklNUpz6G9.jpg",
+     "alt": "",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "zcerBQ",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 1,
+     "c2": 6,
+     "t": "text",
+     "html": "<h3>Turn Your Car into a Snow Beast</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>Heading to the mountains? Winter storm in the forecast?<br/>Easier Installation, Better Traction<br/>No vibration, no rust, no mess!<br/></p>"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 1,
+     "c2": 3,
+     "t": "video",
+     "yt": "95Z9RQkiif0"
+    },
+    {
+     "r": 6,
+     "r2": 7,
+     "c": 4,
+     "c2": 6,
+     "t": "video",
+     "yt": "-Bo6scp2qR4"
+    }
+   ]
+  },
+  {
+   "id": "snowsock-images",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 3,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/revizyon-1b-Y4LloZyPlPUzgxJY.jpg",
+     "alt": "",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "znVeT6",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 1,
+     "c2": 2,
+     "t": "text",
+     "html": "<p><strong>Our Commitment to 100% Customer Satisfaction: Always Free Returns, Never Paid/Fake Reviews</strong></p><p><strong>A SELECTION FROM THE GENUINE REVIEWS FROM OUR CUSTOMERS</strong></p><p>👤 Michael Harrington ⭐⭐⭐⭐⭐</p><p><strong>Worked great on my Chevy</strong></p><p>Verified Purchase Reviewed in the United States on February 6, 2025 on Amazon.com</p><p>Works great on my Chevy Bolt. I am used to driving in the snow but I found myself at the bottom of a hill and the road has a base coat of ice with about two inches of snow on top of the ice. I couldn't get up the hill, the wheels would spin out on the ice. My tires are brand new, but not snow tires. I pulled out the snow socks for the very first time and was pleasantly surprised at how easy they were to install. Bonus points for the gloves. After they were installed, the car easily made it up the hill. Way, way easier than chains or cables. </p><p>👤 Marc Anthony (Tony) Nisam ⭐⭐⭐⭐⭐</p><p><strong>Snow socks are easy to install and worked great!</strong></p><p>Verified Purchase Reviewed in the United States on December 9, 2024 on Amazon.com</p><p>I bought these for added peace of mind and for travelling in areas where chains are required, like Mount Rainier National Park, for example.<br/>I got stuck trying to drive up a steep forest road today, but once I put the socks on I was able to get past the steep slippery section with relative ease. Even an AWD Jeep Cherokee with chains couldn't get past this section. The socks don't \"bite\" the way chains do, but they really stick to the snow and gave me impressive traction. Putting them on and taking them off is a lot easier and faster than chains too.<br/>Vehicle: 4x4 Sprinter.</p><p>👤 Christpher Bosshardt ⭐⭐⭐⭐⭐</p><p><strong>Great Alternative To Snowchains</strong></p><p>Verified Purchase Reviewed in the United States on December 8, 2023 on Amazon.com</p><p>These are made with a thicker material than the Autosock. They are more durable, higher quality. Easy installation, and removal. Only drawback is maximum speed is 25mph. Great for use on packed snow.</p><p>👤 John F Voris ⭐⭐⭐⭐⭐</p><p><strong>Very functional and useful in a slick surface</strong></p><p>Verified Purchase Reviewed in the United States on January 7, 2024 on Amazon.com</p><p>The snow tire socks are an excellent emergency equipment item. I highly recommend this product as an emergency item, if you do not travel in snowy environments regularly. I used them to a ski trip in Colorado and was surprised how functional the product worked. Our VBRO was located on a packed snow packed single lane road with steep grades (+11%) over short distances - the socks provided a sure footing.</p><p>👤Amazon Customer ⭐⭐⭐⭐⭐</p><p><strong>They just work!</strong></p><p>Verified Purchase Reviewed in the United States on December 30, 2023 on Amazon.com</p><p>We have a 2WD Sprinter van with 265-75R16 tires. These fit like a glove and just plain work. We have a house in the Colorado mountains and our street is not maintained by the county. These go on/off VERY easily and make getting around the neighborhood and out to the highway an absolute breeze. Literally 5 mins to put both socks on. A+++ product.</p><p>👤Tiffany ⭐⭐⭐⭐⭐</p><p><strong>Accepted at chain checkpoints</strong></p><p>Verified Purchase Reviewed in the United States on March 3, 2023 on Walmart.com</p><p>I was skeptical, but having driven through multiple snow storms with multiple vehicles and used chains with much frustration, these snow socks were better than I could have imagined. I have a 1992 F150 FWD and I tested the snow socks with the 4WD on due to the danger of the road I was on. I was not able to test the socks with the 4WD off so I can only speak to how my vehicle worked with them on and in 4WD. I drove though aprox. 12-14 inches of snow. I tried to slide and couldn't, whereas I was sliding with only the 4WD before I used the snow socks. The traction and absolute ease with I had using the snow socks was impressive. it took me maybe 3-5 minutes to put both on and drove at speeds up to 35-40 mph with an average of 25mph and the socks stayed on and was even able to go through patches of semi dry pavement where the trees prevented snow from falling. I don't normally write reviews, but I have been telling everyone I know about these and I highly recommend to anyone who needs better options to the frustration of putting on and using chains. Highly Recommend.</p><p>👤Sunny ⭐⭐⭐⭐⭐</p><p><strong>Accepted at chain checkpoints</strong></p><p>Verified Purchase Reviewed in the United States on February 2, 2023 on Walmart.com</p><p>I was stuck in snow. Towtruck driver said my car was likely too low for chains and told me about snow socks. They really do work just as good as chains- if not better. If there is a chain requirement these are accepted and there is no concern of them damaging your car due to breakage- as chains often do..</p><p>👤Suzie ⭐⭐⭐⭐⭐</p><p><strong>Saved from buying expensive snow tires</strong></p><p>Verified Purchase Reviewed in the United States on December 11, 2023 on Walmart.com</p><p>They absolutely work. Help with braking and get me through the heavy, wet snow.</p><p>👤Edgar Friendly ⭐⭐⭐⭐⭐</p><p><strong>Got me out of a Tahoe blizzard</strong></p><p>Verified Purchase Reviewed in the United States on April 3, 2023 on Amazon.com</p><p>Used this on my Toyota Corolla to leave the Lake Tahoe area in the recent storms. It was easy to install...</p><p>👤Amazon Customer ⭐⭐⭐⭐⭐<br/><strong>Why did I ever use chains?!</strong><br/>Verified Purchase Reviewed in the United States on April 9, 2023 on Amazon.com<br/>These were so incredibly easy that I wasn’t sure if they were real. CHP said they were, and they worked great.</p><p>👤Kayla ⭐⭐⭐⭐⭐</p><p><strong>Great in icy conditions</strong></p><p>Verified Purchase Reviewed in the United States on March 30, 2023 on Amazon.com</p><p>Had a chance to use these in Portland when we got the second largest snow storm on record and the roads froze over with thick ice. While everyone was getting stuck left and right, our car performed great with the socks!</p><p>👤MsBliss802 ⭐⭐⭐⭐⭐</p><p><strong>Easier than chains and effective</strong></p><p>Verified Purchase Reviewed in the United States on March 21, 2023 on Amazon.com</p><p>Easier than chains and effective. These made it so I could get out of a steep long driveway in the snow and ice. Lasted the entire winter season and will be storing them for next year's use.</p><p>👤Juan D. Lopez ⭐⭐⭐⭐⭐ on Amazon.com</p><p><strong>Awesome invention</strong></p><p>Verified Purchase Reviewed in the United States on March 2, 2023 on Amazon.com</p><p>Used these last week in one of the worst snow blizzards we've had in a while and they were excellent! I was amazed at how much traction they have in the snow/ice. We were parked on a slope and was able to reverse right out without any tire spin. *Note: these snow socks require a bit of strength/force to put on &amp; take off. Once these things get wet they grip/shrink to the tire (imagine how jeans become harder to take off when wet :-) ); so get ready for some tug of war. Anyway, I was able to drive in the 30's mph without all the noise that chains tend to make. Tire chains will always be classics, but overall these will be my preference.</p><p>👤nichole ⭐⭐⭐⭐⭐ </p><p><strong>Honestly great!</strong></p><p>Verified Purchase Reviewed in the United States on March 2, 2023 on Amazon.com</p><p>Honestly great! They took a fraction of the time to put on instead of pesky chains (seriously easy), stayed on while driving in a blizzard, and we didnt skid once! Never using traditional chains again.</p><p>👤Michael T. ⭐⭐⭐⭐⭐</p><p><strong>Effective in maintaining traction.</strong> 👍🏻👌😎 </p><p>Verified Purchase Reviewed in the United States on January 7, 2022 on Amazon.com</p><p>Highly recommended. They are just as effective as snow chains or cables, but if the cable breaks it can tear up your fender or worse. These are just like a fitted sheet you slide over your tire. They want you to stay under 30 mph, which isn’t a problem because everybody else will be doing five or 10. I had zero problem climbing steep hills. It was like I was in a four-wheel drive pick up truck. And it only took me 6 minutes to slide both on. 🙂🙂🙂 </p><p>👤Drew Brooks ⭐⭐⭐⭐⭐</p><p><strong>Saaaaaaay whaaaaat?! </strong></p><p>Verified Purchase Reviewed in the United States on February 26, 2022 on Amazon.com</p><p>Put these on for some steep, snowy, mountain roads. Got them on in less than five minutes without a hitch. And they were approved by the local California highway patrol doing inspections. They did great on steep windy roads that were covered in packed snow. Didn’t slide one bit. Left them on after a day of riding and they were a little tough to take off after use, but totally doable and not a complaint. Just threw them in the wash, so I’ll follow my review up if there’s any durability issues. But hoooooly crap these things are amazing and they get nothing short of high praise from me. </p><p>👤Ari C ⭐⭐⭐⭐⭐</p><p><strong>Way better option</strong> </p><p>Verified Purchase Reviewed in the United States on April 10, 2022 on Amazon.com</p><p>Chains are ok but honestly these are amazing. They're easier to use, don't take up a ton of space, and super fast. Absolutely amazing for surprise winter nightmares.</p><p>👤TRUNG NGUYEN ⭐⭐⭐⭐⭐</p><p><strong>Work great! Worth money!</strong></p><p>Verified Purchase Reviewed in the United States on December 28, 2021 on Amazon.com</p><p>I ran at 25 mph on snow and ice, up and down the hill. It worked great. Recommended!</p><p>👤spctrbytz ⭐⭐⭐⭐⭐</p><p><strong>These work great. Don't let them touch pavement and they should last a long time. </strong></p><p>Verified Purchase Reviewed in the United States on February 14, 2023 on Amazon.com</p><p>Took these on a ski trip recently and used them on our FWD SUV. We tested them on a moderate snow hill. The first attempt was without the socks, and we made it about 40 yards with traction control active before we could not climb further. We backed down and installed the socks (took only a couple minutes), then attempted the same hill. The car climbed with ease and the traction control lamp did not light up. Remember to take them off as soon as you get back to pavement, as they will get damaged easily. They weigh very little and are easy to store. 10/10 would recommend.</p><p>👤Gary H ⭐⭐⭐⭐⭐</p><p><strong>Works great for me </strong></p><p>Verified Purchase Reviewed in the United States on January 18, 2023 on Amazon.com</p><p>I got these primary for plowing with my SUV. A particular spot in my driveway is pretty steep. Usually when plowing I avoid plowing this spot, otherwise I need to winch myself back out. I didn't want regular chains because they will chew up the driveway. I finally got to test out these socks. I plowed this troublesome section of my driveway first without the socks, and sure enough I had to winch out. I then put on the socks, and viola, I backed right out, a little bit of slipping on the rear tires, which is expected, but the front tires pushed me right up without even a whimper. Wonderful! Granted, I don't need to make any sharp turns plowing my driveway, so I don't know how well they would hold up for more extreme use. But for me, these seem perfect so far ... well, perfect except for the price. They are a bit pricey, but worth it if they hold up over the long run. Also sad you're not supposed to drive over 25 MPH, but I think that's probably a safety thing since these cover the entire tread of the tire, therefore you lose the primary safety features of rubber at higher speeds. But they do feel extremely well made and durable. It took me about 5 minutes, total, to install these which was the first time I tried to do so. I'll probably be able to do it faster next time. I saw in the photo and video that I didn't do a good job with that passenger side, I put it on like that, it didn't slip like that from driving. I'll be heading out in the wilderness with winch and these socks for more testing, but so far so good. For those that may be wondering like many about \"how\" can these work. I can feel small shards of metal embedded in the material, so these seem to act like studded tires, except the studs per inch is significantly higher than that of studded tires. And they don't protrude so much that they too would chew up a driveway, they are just at the surface of the material. The metal is on the inside too so it can grab onto the rubber as well.</p><p>👤Alan A Arbolado ⭐⭐⭐⭐⭐</p><p><strong>It really works </strong></p><p>Size: XLarge - ProVerified Purchase Reviewed in the United States on January 9, 2023 on Amazon.com</p><p>So easy to install for me. My wife actually beat me to install it on the opposing tire! It really worked on snow and ice. I did however r have a few slips in really deep 1 foot of fresh snow but it regained traction after a few seconds</p><p>👤kim ⭐⭐⭐⭐⭐</p><p><strong>Easy and well made! </strong></p><p>Verified Purchase Reviewed in the United States on December 6, 2022 on Amazon.com</p><p>Bought for my son traveling thru snowy mountains and passes. His Kia has small wheel clearance making traditional chains a nightmare. He was able to put these on easily by himself in about 4 minutes each!! Appreciate the wet bag, dry bag and gloves!! I am so grateful for the peace of mind this product brings both of us. Thank You!!!</p><p>👤RDG ⭐⭐⭐⭐⭐</p><p><strong>as good as cable chains.</strong></p><p>Verified Purchase Reviewed in the United States on December 30, 2021 on Amazon.com</p><p>I am amazed with these snow socks. too me a bit to install them, maybe 10 minutes. took me about the same time to get them off. Never lost traction once even in 6 inches of snow. Stopped on an incline and was able to get moving with no loss of traction. If you have a low clearance tire to fender this is a very good option. No chain rumble great traction.</p><p>👤Chao Meng Meng ⭐⭐⭐⭐⭐</p><p><strong>Excellent product </strong></p><p>Verified Purchase Reviewed in the United States on January 13, 2022 on Amazon.com</p><p>This is good for those who don't know how to use snow chains, easy to put on the wheels, and drive on the snow, highly recommend!</p><p>👤Hubba Bubba ⭐⭐⭐⭐⭐</p><p><strong>Large does fit 245/35 ZR18 tires, seems easy enough to install / remove</strong> </p><p>Reviewed in the United States on April 11, 2022 on Amazon.com </p><p>Was not sure if these would fit the wider rear tires on my BMW 135i but these do! I had found these after I was slipping around with my winter tires. Unfortunately due to a water pump failure &amp; replacement, the foul weather we had to give these a go had come &amp; went. Does not look like I will get to try these out until next winter season. These do fit my tires &amp; are not too difficult to stretch over the tires although low fender clearance does not help. Once you place these over, drive a little forward so you can then finish placing around your tires, you can then adjust a little as needed, roll forward again some &amp; finish adjusting. There is an arrow pointing for forward to help with placement for rotation. This set comes with a storage bag to keep these in your trunk until needed, a plastic bag to hold these after use when wet &amp; a set of gloves. The quality seems decent for the price. Hopefully next winter season I can finally give these a go to se if they outperform the winter tires I already have (and a descent brand &amp; almost new tread depth, though they would perform better). From what I have read about these socks &amp; the other reviews, these should work our well. I will need to update this review in about 8 months.</p><p>👤Maximillian M. ⭐⭐⭐⭐⭐</p><p><strong>Keeping on hand in case of emergencies </strong></p><p>Reviewed in the United States on March 21, 2022 on Amazon.com</p><p>I travel a lot for work and have to cross over the pass in the PNW often. I never know what to expect in the winter and I just feel better knowing that I have these just in case. I have not personally tried them out yet but based on the reviews that I've read; I feel pretty confident that they will bring the added traction that I may need. Will update once I have used them personally. Amazing! Reviewed in the United States 🇺🇸 on March 14, 2022 Had the chance to try these on my tires I don't drive an awd unfortunately it is difficult for me to get on the roading during the winter. I never even knew those types existed (I'm used to the chains) this invention is much lighter much better! </p><p>👤al ⭐⭐⭐⭐⭐</p><p><strong>They grab </strong></p><p>Verified Purchase Reviewed in the United States on February 2, 2022 on Amazon.com</p><p>My son n law bought a huge new luxury Kia Carnival. As well as it is appointed . It is not equipped with AWD. For the 2 months you just have to put up with the snow if we get it . Because of its length and weight. The front wheels were spinning a bit. I seen this item and sent it to him as a gift . If I didn’t see it for myself I wouldn’t Believe it. The fabric was clawing at the snow surface grabbing it. Here are the cons. His vehicle has the optional huge rims which give just about 2 inches to get your hands over the tire and under the fender.especially in the rear. It was hard . They wear fast or tear if on payment. So as soon as the snow is removed take them off . I soaked them in soapy warm water and they are not white anymore but still ready to use . They are a bit pricey.But considering the price of 20 inch black rims. And using chains to scratch them. Made this a priceless worthy item .</p><p>👤TEK ⭐⭐⭐⭐⭐</p><p><strong>Easy to put on. Did the job.</strong></p><p>Verified Purchase Reviewed in the United States on January 19, 2023 on Amazon.com</p><p>Used these twice two weeks apart to go over Donner Pass when chains were required. Nasty roads, worked great!</p>"
+    }
+   ]
+  },
+  {
+   "id": "z_HqpW",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 1,
+     "c2": 2,
+     "t": "text",
+     "html": "<h3>TIRE SIZE COMPATIBILITY LIST</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 1,
+     "c2": 2,
+     "t": "text",
+     "html": "<p><strong>Tire Sizes for Medium Size Snow Socks</strong>: 175/80R13, 185/80R13, 195/70R13, 205/70R13, 225/60R13, 235/60R13, 155/80R14, 165/75R14, 165/80R14, 175/70R14, 175/75R14, 175/80R14, 185/70R14, 185/75R14, 195/65R14, 205/60R14, 205/65R14, 205/70R14, 215/60R14, 215/65R14, 225/55R14, 225/60R14, 235/60R14, 145/80R15, 155/80R15, 165/70R15, 165/80R15, 175/65R15, 175/70R15, 175/75R15, 185/60R15, 185/65R15, 185/70R15, 195/60R15, 195/65R15, 200/60R15, 205/55R15, 205/60R15, 215/55R15, 215/60R15, 225/50R15, 225/55R15, 235/55R15, 245/50R15, 255/45R15, 165/65R16, 175/55R16, 175/60R16, 185/55R16, 185/60R16, 195/50R16, 195/55R16, 195/60R16, 205/50R16, 205/55R16, 215/45R16, 215/50R16, 215/55R16, 225/45R16, 225/50R16, 235/50R16, 245/45R16, 175/55R17, 195/45R17, 205/45R17, 205/50R17, 215/40R17, 215/45R17, 225/40R17, 225/45R17, 235/40R17, 235/45R17, 245/35R17, 245/40R17, 255/40R17, 265/40R17, 275/35R17, 205/40R18, 205/45R18, 215/35R18, 215/40R18, 225/35R18, 225/40R18, 235/35R18, 235/40R18, 245/35R18, 255/30R18, 255/35R18, 265/35R18, 285/30R18, 225/35R19, 245/30R19, 255/30R19, 265/30R19. </p><p><strong>Tire Sizes for Large Size Snow Socks:</strong> 185/80R14, 195/75R14, 195/80R14, 205/75R14, 205/80R14, 215/70R14, 215/75R14, 225/70R14, 235/70R14, 245/60R14, 175/80R15, 185/80R15, 195/70R15, 195/75R15, 205/65R15, 205/70R15, 205/75R15, 215/65R15, 215/70R15, 225/60R15, 225/65R15, 230/60R15, 235/60R15, 245/60R15, 255/55R15, 255/60R15, 275/50R15, 165/75R16, 175/70R16, 175/75R16, 175/80R16, 185/65R16, 185/75R16, 195/65R16, 205/60R16, 205/65R16, 215/60R16, 215/65R16, 225/55R16, 225/60R16, 235/55R16, 235/60R16, 245/50R16, 245/55R16, 175/65R17, 185/60R17, 185/65R17, 195/55R17, 205/55R17, 205/60R17, 215/50R17, 215/55R17, 215/60R17, 225/50R17, 225/55R17, 235/50R17, 235/55R17, 245/45R17, 245/50R17, 255/45R17, 255/50R17, 275/40R17, 215/45R18, 215/50R18, 225/45R18, 225/50R18, 235/45R18, 245/40R18, 245/45R18, 255/40R18, 255/45R18, 265/40R18, 275/35R18, 275/40R18, 285/35R18, 225/40R19, 225/45R19, 235/35R19, 235/40R19, 245/35R19, 245/40R19, 255/35R19, 255/40R19, 265/35R19, 275/30R19, 275/35R19, 285/30R19, 285/35R19, 295/30R19, 305/30R19, 325/30R19, 225/35R20, 235/30R20, 235/35R20, 245/30R20, 245/35R20, 255/30R20, 255/35R20, 265/30R20, 275/30R20, 285/30R20, 295/30R20.</p><p><strong>Tire Sizes for X-Large Size Snow Socks:</strong> 265/70R14, 195/85R15, 205/80R15, 215/75R15, 215/80R15, 225/70R15, 225/75R15, 235/70R15, 235/75R15, 245/70R15, 255/65R15, 255/70R15, 275/60R15, 195/75R16, 195/80R16, 195/85R16, 205/70R16, 205/75R16, 205/80R16, 215/70R16, 215/75R16, 225/65R16, 225/70R16, 235/65R16, 235/70R16, 245/60R16, 255/65R16, 265/60R16, 195/75R17, 205/65R17, 215/65R17, 215/70R17, 225/60R17, 225/65R17, 235/60R17, 235/65R17, 245/55R17, 255/55R17, 255/60R17, 265/55R17, 275/55R17, 225/55R18, 225/60R18, 235/50R18, 235/55R18, 235/60R18, 245/50R18, 245/55R18, 255/50R18, 255/55R18, 265/45R18, 275/45R18, 175/60R19, 205/55R19, 225/55R19, 235/45R19, 235/50R19, 245/45R19, 245/50R19, 255/45R19, 255/50R19, 265/40R19, 275/40R19, 275/45R19, 285/40R19, 285/45R19, 315/40R19, 175/55R20, 195/50R20, 195/55R20, 215/45R20, 235/40R20, 235/45R20, 245/40R20, 245/45R20, 255/40R20, 255/45R20, 265/35R20, 265/40R20, 275/35R20, 275/40R20, 285/35R20, 285/40R20, 295/35R20, 305/30R20, 305/35R20, 315/35R20, 245/40R21, 255/35R21, 255/40R21, 275/30R21, 275/35R21, 285/30R21, 285/35R21, 295/30R21, 305/30R21, 315/30R21, 325/30R21.</p><p><strong>Tire Sizes for XX-Large Size Snow Socks:</strong> 245/75R15, 255/75R15, 265/70R15, 265/75R15, 215/80R16, 215/85R16, 225/75R16, 235/75R16, 235/80R16, 245/70R16, 245/75R16, 255/70R16, 265/65R16, 265/70R16, 285/65R16, 205/75R17, 205/75R17.5, 215/75R17.5, 225/70R17, 225/75R17.5, 235/70R17, 245/65R17, 245/70R17, 255/65R17, 265/65R17, 225/65R18, 235/65R18, 245/60R18, 255/60R18, 265/60R18, 235/55R19, 255/55R19, 265/50R19, 265/55R19, 235/50R20, 235/55R20, 245/50R20, 255/50R20, 265/45R20, 265/50R20, 275/45R20, 275/50R20, 285/45R20, 295/40R20, 295/45R20, 265/40R21, 275/40R21, 275/45R21, 285/40R21, 295/35R21, 295/40R21, 315/35R21, 265/35R22, 265/40R22, 275/35R22, 275/40R22, 285/35R22, 305/35R22, 315/35R22, 275/35R23, 315/30R23.</p><p><strong>Tire Sizes for 3X-Large Size Snow Socks:</strong> 235/85R16, 255/75R16, 265/75R16, 275/70R16, 235/80R17, 245/75R17, 255/75R17, 265/70R17, 275/65R17, 285/65R17, 285/70R17, 235/75R17.5, 245/70R17.5, 245/75R17.5, 265/70R17.5, 245/75R18, 255/65R18, 255/70R18, 265/65R18, 265/70R18, 275/60R18, 275/65R18, 275/70R18, 285/60R18, 285/65R18, 235/65R19, 255/60R19, 275/55R19, 225/70R19.5, 245/70R19.5, 235/60R20, 255/55R20, 255/60R20, 265/55R20, 265/60R20, 275/55R20, 275/60R20, 305/50R20, 305/55R20, 235/55R21, 255/50R21, 275/50R21, 275/55R21, 315/40R21, 265/50R22, 275/50R22, 285/40R22, 285/45R22, 295/40R22, 305/45R22, 325/35R22, 285/40R23, 285/35R24.</p>"
+    }
+   ]
+  },
+  {
+   "id": "zxZwjT",
+   "bg": "rgb(255, 255, 255)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 1,
+     "c2": 4,
+     "t": "text",
+     "html": "<h3>Frequentyl Asked Questions</h3>"
+    },
+    {
+     "r": 4,
+     "r2": 5,
+     "c": 2,
+     "c2": 3,
+     "t": "text",
+     "html": "<p><strong>What are K&amp;K Snow Socks?</strong></p><p>K&amp;K Snow Socks are designed for improved traction on snowy and icy roads. It is an auxiliary winter product that performs better than Snow Chains or Snow Tires in many driving scenarios, allowing your vehicle to move safely in difficult road conditions.</p><p><strong> When should I use K&amp;K Snow Socks?</strong></p><p> These snow socks increase the traction of your tires on snowy and icy roads. Put on K&amp;K Snow Socks before the road conditions get worse. Remove snow socks when the road is free of ice or snow. Do not use on dry roads to avoid damaging the snow socks. </p><p><strong>At what speed should I use Snow Socks? </strong></p><p>It is recommended that you do not exceed 25mp/h to avoid damaging the snow socks. By evaluating all the environmental factors, you should adjust your speed for safety. </p><p><strong>My vehicle is not front-wheel drive. How should I use K&amp;K Snow Socks? </strong></p><p>You must install Snow Socks on the vehicle’s traction tires. If your vehicle is Front Wheel Drive (FWD), install them on the front tires. If your vehicle is Rear Wheel Drive (RWD) install them to the rear tires. Installing snow socks on all four tires gives you the maximum traction and the safest drive.</p><p><strong>My car is 4x4. How should I use Snow Socks? </strong></p><p>K&amp;K Snow Socks work effectively on both front and rear tires. If your vehicle is All-Wheel Drive (AWD), Four Wheel Drive (4WD), or 4x4 you can install snow socks to either front or rear tires depending on the current condition of your vehicle on the road. Installing snow socks on all four tires gives you the maximum traction and the safest drive.</p><p><strong>On which vehicles can I use Snow Socks? </strong></p><p>K&amp;K Snow Socks are designed for all vehicles. It can be used in vehicles such as Passenger Cars, Light Commercial Vehicles, SUVs, MUVs, MPVs, ATVs, Pickup Trucks, Vans, Minivans. Our sizes between Medium and XLarge are <strong>GVWR-rated Class 1</strong>, for loads up to 6000 lbs, and XXLarge is <strong>GVWR-rated Class 2</strong>, for loads up to 10000 lbs. Our 3XLarge and 4XLarge are <strong>GVWR-rated Class 4</strong>, for loads up to 16000 lbs. <strong>SAE Class S</strong> traction devices and compatible with low/restricted wheel well clearance vehicles such as Subaru, Tesla, and performance vehicles.</p><p><strong>I have ESP / ABS in my car. Can I use Snow Socks? </strong></p><p>K&amp;K Snow Socks are compatible with all electronic systems such as ESP, ASC + T, ASR, ABS. K&amp;K Snow Socks do not damage the vehicle's electronic stability and brake systems. </p><p><strong>Are snow socks accepted as legal snow chain alternative or snow traction device?</strong></p><p> Yes. Our snow socks comply with all state regulations and can be used where snow chains are required. K&amp;K snow socks are independently tested in EU labs and are EN-16662-1 and DAkkS certified. Our products also comply with the California Vehicle Code (CVC) Section 605. K&amp;K Snow Socks are Approved Alternate Traction Devices (ATD) per the Colorado Department of Transportation (Ref #:5501-22). Vehicles with snow socks are legal in California and other states. However, these may be restricted at times due to local conditions.</p>"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "bg": "rgb(234, 234, 234)",
+   "els": [
+    {
+     "r": 2,
+     "r2": 3,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<h3>Contact Us</h3>"
+    },
+    {
+     "r": 2,
+     "r2": 7,
+     "c": 6,
+     "c2": 7,
+     "t": "form"
+    },
+    {
+     "r": 4,
+     "r2": 6,
+     "c": 2,
+     "c2": 5,
+     "t": "text",
+     "html": "<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p><p><strong>Address:</strong><br/>506 Shaw Rd Unit 303<br/>Sterling, VA 20166</p>"
+    },
+    {
+     "r": 5,
+     "r2": 8,
+     "c": 2,
+     "c2": 5,
+     "t": "img",
+     "src": "https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png",
+     "alt": "",
+     "link": "https://www.amazon.com/stores/page/19B3B61C-95D1-49C5-8EFA-3DAD9DC6160E?ingress=2&visitId=3c04451c-23e8-47cd-8392-fe3690d5826e&ref_=ast_bln"
+    },
+    {
+     "r": 9,
+     "r2": 10,
+     "c": 3,
+     "c2": 4,
+     "t": "btn",
+     "text": "",
+     "href": "https://twitter.com/knk_accessories"
+    }
+   ]
+  }
+ ]
+}

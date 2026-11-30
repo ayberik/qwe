@@ -1,0 +1,38 @@
+home.html  TITLE=K&K Auto Accessories - Premum Car Accessories, Snow Socks | K&K Auto Accessories - Snows Socks & Premium Car Mats  DESC=Stay Safe on Winter Roads with Snow Socks For Tire. Introducing Our Luxury Car Floor Mat Designed to Elevate the Quality of Your Car. Shop now!
+
+===== section id=znohw2 class=block block--desktop-first-visible block--mobile-first-visib
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/baala--ksa--z-2-m6LwX4DRE1SeMQw3.png alt=''
+
+===== section id=zQcQKD class=block
+P: K&K Auto Accessories Celebrating 40 years of excellence!
+P: Global brand, local service! K&K's high quality products are sold globally in more than 20 countries.
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/main-image-3-mxBZKjllgDFx4Wa5.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ekran-gapra1-4nta1-4sa1-4-2024-11-13-163512-AR0yg246oosJ6yK8.png alt=''
+H6: PREMIUM FLOOR MATS
+H6: SNOW SOCKS - SMART ALTERNATIVE TO SNOW CHAINS
+H1: Maximize Traction with Snow Socks for Winter Driving
+H1: Stylish, colorful automotive floor mats to let your car vehicle stand out in the crowd
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/main-ALpngBlXkGIbLoQl.png alt=''
+H6: TRUNK-MOUNT BIKE RACKS
+H1: Trunk-mount bike racks. Secure, durable, no rust, no mess!
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/autocare-logo-YKbabDWVZ1FDjn8O.jpg alt=''
+H3: Proud member of the Auto Care Association
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/aapex-expo-meP1Pw2Wj7f4vgPP.jpg alt=''
+
+===== section id=contact class=block
+H3: Contact Us
+P: If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.
+P: Address: 506 Shaw Rd Unit 303 Sterling, VA 20166
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png alt=''
+A[] -> https://twitter.com/knk_accessories
+A[] -> https://www.facebook.com/profile.php?id=100090759360831
+A[] -> https://www.instagram.com/knk_accessory
+LABEL: Name
+INPUT: {"placeholder": "Your name", "type": "text"}
+LABEL: Last name
+INPUT: {"placeholder": "Your last name", "type": "text"}
+LABEL: Your email*
+INPUT: {"placeholder": "Your email address", "type": "text"}
+LABEL: Message*
+TEXTAREA: {"placeholder": "Enter your message", "type": "text"}
+BUTTON: Submit
