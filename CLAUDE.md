@@ -109,4 +109,5 @@ The owner chose not to publish a phone number.
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   do not add a second Google Analytics tag (`G-92FV7FDJ3C` is already in Divi's head code); hPanel LLMs.txt "Check validity" + Web2Agent;
-  delete the old Builder site after a while.
+  old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
+  `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.
