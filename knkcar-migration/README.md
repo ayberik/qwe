@@ -28,6 +28,20 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
 - Gizlilik politikası WordPress'in gizlilik sayfası olarak ayarlı, footer'da linki var.
 - Temizlik: Elementor ve kullanılmayan temalar silindi. Twenty Twenty-Five, Divi'de bir sorun çıkarsa yedek tema olarak kalıyor.
 
+## Yayın öncesi düzeltmeler (30 Kasım 2026)
+- **Metin:** Yazım ve dil bilgisi düzeltmeleri `tools/build_site.py` içindeki `COPY_FIXES` ile yapılıyor. Müşteri yorumlarına dokunulmadı.
+- **Başlıklar:** Ana sayfa ve Contact US'e H1 eklendi.
+- **Görseller:** Tüm görsellere açıklayıcı alt metin eklendi. Görseller kullanıldıkları yere uygun boyutta yükleniyor (`build/media-sizes.json`, `M(part, size)`).
+- **All in One SEO:**
+  - Open Graph ve Twitter kartları; varsayılan paylaşım görseli `plugin/knk-setup/og-default.png`; ürün sayfalarında öne çıkan görsel kullanılıyor.
+  - Organization şeması; yazar arşivi kapalı.
+  - Başlık biçimi: `Sayfa #separator_sa #site_title`.
+- **Güvenlik:**
+  - XML-RPC ve uygulama şifreleri kapalı.
+  - Yönetici kullanıcının yazar adresi `knk-team`. Giriş adı değişmedi.
+- **Önbellek:** `.htaccess`'te WordPress bölümünün dışında bir "K&K page cache" bloğu var (`server/htaccess-with-knk-block.txt`). HTML 0 sn, görseller 1 yıl, CSS/JS 1 ay.
+- **404 sayfası** ve footer'daki sosyal ikonlar: Divi → Theme Options → Integration (body) içindeki küçük bir betikle düzenleniyor.
+
 ## Klasörler
 
 - `source-site/`: eski Builder sitesinin yedeği: sayfaların HTML'i, çıkarılan metinler (`page-*.txt`) ve ekran görüntüleri.

@@ -5,16 +5,51 @@ from bs4 import BeautifulSoup
 
 S = os.path.join(os.path.dirname(__file__), "..")
 ST = json.load(open(f"{S}/build/structure.json"))
-MEDIA = json.load(open(f"{S}/build/media-map.json"))
+MEDIA_FILE = f"{S}/build/media-map.json"
+MEDIA = json.load(open(MEDIA_FILE))
 
-def M(part):
+SIZES_DB = json.load(open(os.path.join(os.path.dirname(MEDIA_FILE), "..", "build", "media-sizes.json")))
+
+def _sized(m, size):
+    """Swap the image URL for a smaller WordPress-generated size (srcset still lists every size)."""
+    if not size:
+        return m
+    cand = SIZES_DB.get(str(m["id"]), {}).get("sizes", {}).get(size)
+    return {"id": m["id"], "src": cand["url"]} if cand and cand.get("url") else m
+
+def M(part, size="medium_large"):
     hits = [v for u, v in MEDIA.items() if u.split("/")[-1].startswith(part)]
     if len(hits) != 1:
         raise KeyError(f"{part}: {len(hits)} matches")
-    return hits[0]
+    return _sized(hits[0], size)
 
-def MU(url):
-    return MEDIA[url]
+def MU(url, size="medium_large"):
+    return _sized(MEDIA[url], size)
+
+# Copy fixes for K&K's own text (customer reviews are left exactly as written).
+COPY_FIXES = [
+    ("Thank You for Chosing K&amp;K Auto Accesories!", "Thank you for choosing K&amp;K Auto Accessories!"),
+    ("Our Support Team Will get back to you in under 2 hours!", "Our support team will get back to you in under 2 hours!"),
+    ("<h3>Get in touch</h3>", "<h1>Get in touch</h1>"),
+    ("Vinly-Coated", "Vinyl-Coated"),
+    ("We are commited our customers to travel with confidence, we prioritize",
+     "We are committed to helping our customers travel with confidence, and we prioritize"),
+    ("that tend rust over time", "that tend to rust over time"),
+    ("25mp/h", "25 mph"),
+]
+
+def fix_copy(h):
+    for a, b in COPY_FIXES:
+        h = h.replace(a, b)
+    h = re.sub(r"design K&amp;K\s*\.", "design from K&amp;K.", h)
+    h = re.sub(r"(?<=\S) +,(?=\s)", ",", h)  # stray space before a comma
+    return h
+
+for _page in ST.values():
+    for _sec in _page:
+        for _e in _sec["els"]:
+            if "html" in _e:
+                _e["html"] = fix_copy(_e["html"])
 
 def sec(page, sid):
     return next(s for s in ST[page] if s["id"] == sid)
@@ -33,6 +68,7 @@ SOCIAL = [("twitter", "https://twitter.com/knk_accessories"),
           ("facebook", "https://www.facebook.com/profile.php?id=100090759360831"),
           ("instagram", "https://www.instagram.com/knk_accessory")]
 LOGO = M("1-logo-min")
+LOGO_FULL = M("1-logo-min", None)
 
 FORM_TO = "info@knkcar.com"
 
@@ -85,9 +121,9 @@ def tire_size_toggles():
 
 # ---------------------------------------------------------------- HOME
 def build_home():
-    intro = el("home", "zQcQKD", 0)["html"]
+    intro = el("home", "zQcQKD", 0)["html"].replace("<p>K&amp;K Auto Accessories<br/>", "<h1>K&amp;K Auto Accessories</h1><p>")
     cards = [
-        ("main-image-3", "/floor-mats", "PREMIUM FLOOR MATS", "Stylish, colorful automotive floor mats to let your car vehicle stand out in the crowd", "Shop Floor Mats"),
+        ("main-image-3", "/floor-mats", "PREMIUM FLOOR MATS", "Stylish, colorful automotive floor mats to let your vehicle stand out in the crowd", "Shop Floor Mats"),
         ("ekran-gapra1-4nta1-4sa1-4-2024-11-13-163512", "/snow-socks", "SNOW SOCKS - SMART ALTERNATIVE TO SNOW CHAINS", "Maximize Traction with Snow Socks for Winter Driving", "Shop Snow Socks"),
         ("main-ALpngBlXkGIbLoQl", "/bike-rack", "TRUNK-MOUNT BIKE RACKS", "Trunk-mount bike racks. Secure, durable, no rust, no mess!", "Shop Bike Racks"),
     ]
@@ -96,7 +132,7 @@ def build_home():
                   heading(title, "h3", cls="knk-card-title"),
                   button(btn, link, cls="knk-btn")] for img, link, label, title, btn in cards]
     return page(
-        section([row([col([image(M("baala--ksa--z-2"), "K&K Auto Accessories - Celebrating 40 years", cls="knk-hero-banner")])], cls="knk-full")], cls="knk-grey knk-banner", label="Hero"),
+        section([row([col([image(M("baala--ksa--z-2", None), "K&K Auto Accessories - Celebrating 40 years", cls="knk-hero-banner")])], cls="knk-full")], cls="knk-grey knk-banner", label="Hero"),
         section([row([col([text(intro, cls="knk-intro")])], cls="knk-narrow")] + cols(card_cols, 3, colcls="knk-card"), cls="knk-grey", label="Products"),
         section([row([col([text('<p class="knk-eyebrow-txt">Fitment Tool</p><h2>Find Your Snow Socks Size</h2>' + SIZE_INTRO, cls="knk-center knk-section-head")])], cls="knk-narrow"),
                  row([col([code(SIZE_FINDER)])]),
@@ -111,9 +147,9 @@ def build_home():
 def build_floor_mats():
     hero_txt = el("floor-mats", "zffEFW", 0)["html"]
     gallery = ["81luyw6xz5l", "910kmwihahl", "91q9ipwqajl", "a1tasepalnl"]
-    feats = [("2e214826", "Water, snow, mud and debris are contained and will not leak through into the vehicle’s interior."),
-             ("a23fc63e", "Simply cut through the lines until you find the perfect fitment!"),
-             ("d7577a68", "Specially designed anti-slip back surface and clips catches the ground carpet of your car and gives you non-slip experience")]
+    feats = [("2e214826", "Water, snow, mud and debris are contained and will not leak through into the vehicle’s interior.", "Spilled drink contained on a K&K floor mat"),
+             ("a23fc63e", "Simply cut through the lines until you find the perfect fitment!", "Trimming a K&K floor mat with scissors along the trim lines"),
+             ("d7577a68", "Specially designed anti-slip back surface and clips catches the ground carpet of your car and gives you non-slip experience", "Anti-slip back surface and clips of a K&K floor mat")]
     amazon = "https://www.amazon.com/dp/B08TLMFHQZ?ref=myi_title_dp&th=1"
     return page(
         section([row([col([hero_title("Any Model, One Solution:", "K&amp;K Automotive Universal Fit Floor Mats", "Flooring the World, One Car at a Time.", pre_em=False)])]),
@@ -123,8 +159,8 @@ def build_floor_mats():
                            button("BUY NOW", amazon, cls="knk-btn knk-btn--red")], "10_24", cls="knk-buybox")])],
                 cls="knk-grey knk-hero", label="Hero"),
         section(cols([[image(M(g), "K&K Sapphire floor mats", lightbox=True)] for g in gallery], 2, cls="knk-narrow"), label="Gallery"),
-        section(cols([[image(M(img), "", cls="knk-card-img"), text(f"<p>{t}</p>", cls="knk-feature")] for img, t in feats], 3, colcls="knk-card")
-                + [row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2023-10-05"), "K&K floor mat models comparison", lightbox=True)])], cls="knk-narrow")], label="Features"),
+        section(cols([[image(M(img), alt, cls="knk-card-img"), text(f"<p>{t}</p>", cls="knk-feature")] for img, t, alt in feats], 3, colcls="knk-card")
+                + [row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2023-10-05", "large"), "K&K floor mat models comparison", lightbox=True)])], cls="knk-narrow")], label="Features"),
         contact_section("knk_floormats_form"),
     )
 
@@ -193,7 +229,7 @@ def parse_reviews():
             title, meta, body = m.group(1), m.group(2), m.group(3)
         else:
             title, meta, body = r["rest"][0], r["rest"][1], " ".join(r["rest"][2:])
-        out.append({"name": r["name"], "title": title, "meta": meta, "body": body})
+        out.append({"name": r["name"], "title": title, "meta": meta.replace("ProVerified", "Pro · Verified"), "body": body})
     return head, out
 
 def review_card(r):
@@ -220,9 +256,20 @@ def build_snow_socks():
     best = sec(P, "snowsock")["els"]
     sizes = ["m-web-red", "l-web-red", "xl-web-red", "xxl-web-red", "3xl-web-red", "4xl-web-red"]
     size_names = ["Medium", "Large", "XLarge", "XXLarge", "3XLarge", "4XLarge"]
-    gallery = ["revizyon-1b", "warnings", "user-reviews", "snow-socks-vs-chains-vs-other-socks", "rwd-information", "intallation",
-               "information-mnl6", "general-information", "fwd-information", "box-content", "4wd-information",
-               "snow-socks-vs-snow-tires", "snow-socks-vs-other-socks-dWx", "snow-socks-vs-chains-YbNZ"]
+    gallery = [("revizyon-1b", "K&K Snow Socks vs other snow socks: 2X thicker, 4X stronger, reusable"),
+               ("warnings", "K&K Snow Socks usage warnings"),
+               ("user-reviews", "K&K Snow Socks five-star customer reviews"),
+               ("snow-socks-vs-chains-vs-other-socks", "Snow socks vs snow chains vs other snow socks comparison"),
+               ("rwd-information", "Installing snow socks on a rear-wheel drive vehicle"),
+               ("intallation", "K&K Snow Socks installation instructions"),
+               ("information-mnl6", "K&K Snow Socks key features"),
+               ("general-information", "K&K Snow Socks: ready for snow in 5 minutes"),
+               ("fwd-information", "Installing snow socks on a front-wheel drive vehicle"),
+               ("box-content", "K&K Snow Socks box contents"),
+               ("4wd-information", "Installing snow socks on a 4WD or AWD vehicle"),
+               ("snow-socks-vs-snow-tires", "Snow socks vs snow tires comparison"),
+               ("snow-socks-vs-other-socks-dWx", "K&K Snow Socks vs other snow socks comparison"),
+               ("snow-socks-vs-chains-YbNZ", "Snow socks vs snow chains comparison")]
     head, reviews = parse_reviews()
     tire_toggles = tire_size_toggles()
     faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
@@ -240,12 +287,12 @@ def build_snow_socks():
                       col([text(best[0]["html"], cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
                  row([col([text(best[2]["html"], cls="knk-bullets")])])], label="Best seller"),
         section([row([col([heading("Find Your Size", "h2", cls="knk-center")])])]
-                + cols([[image(M(sz), f"K&K Snow Socks size {nm}", lightbox=True)] for sz, nm in zip(sizes, size_names)], 3), anchor="find-your-size", label="Find your size"),
+                + cols([[image(M(sz, "large"), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in zip(sizes, size_names)], 3), anchor="find-your-size", label="Find your size"),
         section([row([col([heading("Turn Your Car into a Snow Beast", "h2", cls="knk-center"),
                            text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
                  row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")])],
                 cls="knk-grey", label="Videos"),
-        section(cols([[image(M(g), "K&K Snow Socks information", lightbox=True)] for g in gallery], 2, cls="knk-narrow"), label="Infographics"),
+        section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
         section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
                 + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
         section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_toggles)], cls="knk-narrow")], anchor="tire-sizes", label="Tire sizes"),
@@ -262,7 +309,7 @@ def build_find_your_size():
                  row([col([embed_buttons(AMAZON_SS_AFF, WALMART_SS_AFF)])], cls="knk-narrow")],
                 cls="knk-grey knk-hero", anchor="size-finder", label="Size finder"),
         section([row([col([heading("Snow Socks Size Charts", "h2", cls="knk-center")])])]
-                + cols([[heading(nm, "h4", cls="knk-center"), image(M(sz), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in SIZES], 3, colcls="knk-card"),
+                + cols([[heading(nm, "h4", cls="knk-center"), image(M(sz, "large"), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in SIZES], 3, colcls="knk-card"),
                 anchor="size-charts", label="Size charts"),
         section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_size_toggles())], cls="knk-narrow")],
                 cls="knk-grey", anchor="tire-sizes", label="Tire sizes"),
@@ -334,9 +381,15 @@ PAGES = {
     "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
 
+# Featured image per page: All in One SEO uses it as the social-share picture.
+FEATURED = {"floor-mats": "91nx5uovuxs", "snow-socks": "snow-socks-urun-resim-2", "bike-rack": "51a3plen6vl", "find-your-size": "snow-socks-urun-resim-2"}
+
 if __name__ == "__main__":
     os.makedirs(f"{S}/build", exist_ok=True)
     for slug, (title, fn, seo_t, seo_d) in PAGES.items():
         c = fn()
-        json.dump({"slug": slug, "title": title, "content": c, "seo_title": seo_t, "seo_desc": seo_d}, open(f"{S}/build/{slug}.json", "w"), ensure_ascii=False)
+        doc = {"slug": slug, "title": title, "content": c, "seo_title": seo_t, "seo_desc": seo_d}
+        if slug in FEATURED:
+            doc["featured"] = M(FEATURED[slug], None)["id"]
+        json.dump(doc, open(f"{S}/build/{slug}.json", "w"), ensure_ascii=False)
         print(slug, len(c), c.count("wp:divi/") // 2)

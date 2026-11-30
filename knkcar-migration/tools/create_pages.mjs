@@ -4,7 +4,7 @@ const idsF=S+'/build/page-ids.json'; const ids=fs.existsSync(idsF)?JSON.parse(fs
 await m.open();
 for(const slug of process.argv.slice(2)){
   const p=JSON.parse(fs.readFileSync(`${S}/build/${slug}.json`));
-  const params={title:p.title,slug:p.slug,status:'publish',content:p.content,comment_status:'closed'};
+  const params={title:p.title,slug:p.slug,status:'publish',content:p.content,comment_status:'closed'}; if(p.featured) params.featured_media=p.featured;
   const name=ids[slug]?'pages-update':'pages-create'; if(ids[slug]) params.id=ids[slug];
   const r=await m.call('hostinger-ai-execute-ability',{name:'hostinger-ai/'+name,parameters:params});
   const t=r.result?.content?.[0]?.text; let d; try{d=JSON.parse(t).result}catch{console.log('ERR',slug,String(t).slice(0,300));continue}
