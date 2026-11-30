@@ -102,8 +102,10 @@ def embed_buttons(amazon, walmart):
 def canva(design):
     return code(f'<div class="knk-embed"><iframe loading="lazy" src="https://www.canva.com/design/{design}/watch?embed" allowfullscreen allow="fullscreen" title="K&amp;K video"></iframe></div>')
 
-SIZE_FINDER = '<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>'
-SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55 R17) and enter it below, or consult our complete size charts for instant compatibility.</p>"
+# Native size finder, rendered by the mu-plugin (knk_sf_data); it replaced the knksnowsocks.com iframe on 2026-11-30.
+SIZE_FINDER = ('<div class="knk-sf"><noscript><p>Please turn on JavaScript to use the size finder, or see our '
+               '<a href="/find-your-size/">size charts</a>.</p></noscript></div>')
+SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55 R17) and select it below, or consult our complete size charts for instant compatibility.</p>"
 AMAZON_SS_AFF = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas"
 WALMART_SS_AFF = "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0"
 SIZES = [("m-web-red", "Medium"), ("l-web-red", "Large"), ("xl-web-red", "XLarge"), ("xxl-web-red", "XXLarge"), ("3xl-web-red", "3XLarge"), ("4xl-web-red", "4XLarge")]

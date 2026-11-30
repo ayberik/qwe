@@ -13,7 +13,8 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
 - **WordPress install:** live on **https://knkcar.com** since 30 Nov 2026. Hostinger hosting account `u171213837`, WordPress installation id `31823721`.
   - The old id `31819300` and the temporary domain `frank-lightpink-okapi-62.hostingersite.com` are retired.
   - The installation id changes whenever the domain changes. Look it up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
-- **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is already saved in WordPress).
+- **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is saved in WordPress).
+  - 2026-11-30 check: the saved key is 40 hex characters and the membership status (`et_account_status`) is "active", but `et_account_api_key_status` is "invalid", so Elegant Themes rejects the key itself. The owner must check the key in the Elegant Themes members area (enabled, owned by this username). Updates and Divi AI need it; the site itself is unaffected.
 - **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
 - **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
 
@@ -53,7 +54,7 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
 - adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt;
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
 - marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`;
-- renders the native tire size finder wherever a page contains `<div class="knk-sf"></div>` (v1.3.0, `knk_sf_data()`). It uses the same rule as knksnowsocks.com (tire circumference in mm sets the size, XS to 4XL) and the same per-size Amazon and Walmart links (XS and S are Amazon only); it matched knksnowsocks.com on all 162 probed tires (2026-11-30). Private test page: id 191, `/size-finder-test/`.
+- renders the native tire size finder wherever a page contains `<div class="knk-sf"></div>` (v1.3.0, `knk_sf_data()`). It uses the same rule as knksnowsocks.com (tire circumference in mm sets the size, XS to 4XL) and the same per-size Amazon and Walmart links (XS and S are Amazon only); it matched knksnowsocks.com on all 162 probed tires (2026-11-30). Since 2026-11-30 it replaces the knksnowsocks.com iframe on home, snow-socks and find-your-size (`SIZE_FINDER` in `build_site.py`). knksnowsocks.com itself still runs separately; `knksnowsocks.com` is in the network allowlist.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
