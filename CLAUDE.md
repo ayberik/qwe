@@ -54,8 +54,9 @@ The owner chose not to publish a phone number.
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
 - Before re-uploading a page with `create_pages.mjs`, run `knkcar-migration/tools/livecheck.mjs <slug>…`. It reports "unchanged" only if the live page still matches `build/<slug>.json`; on "CHANGED", patch the live content instead.
 
-**YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have an "Independent tests" section built from `TFL_TEXT`, `TFL2_DESC` and `VIDEOS_MORE` in `build_site.py`.
-- Only verified facts go there: TFL's article, Jalopnik's write-up, and video titles and channels from YouTube oEmbed. Keep the sponsorship disclosure.
+**YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have a "Tests and reviews" section built from `TFL_TEXT`, `TFL2_DESC` and `VIDEOS_MORE` in `build_site.py`.
+- Only verified facts go there: TFL's article, and video titles and channels from YouTube oEmbed. Keep the sponsorship disclosure; K&K paid for the videos, so never call them "independent".
+- The owner asked to leave out the Jalopnik results sentence and the Sergiu Gabor video (`NpMmu0AliG0`).
 - YouTube transcripts and the player API are blocked from the cloud container (bot check). Do not try to get around it; ask the owner to paste transcripts instead.
 
 ## Gotchas (learned the hard way)
@@ -75,7 +76,9 @@ The owner chose not to publish a phone number.
 - **IndexNow:** key file `https://knkcar.com/94e0dc506c37f0f3ee7bfc74bf25d3b4.txt` (copy in `knkcar-migration/server/indexnow-key.txt`).
   - After publishing or changing pages, `POST https://api.indexnow.org/indexnow` with `{"host","key","keyLocation","urlList"}`. The host must be in the allowlist.
   - Expect 200 or 202. This notifies Bing and others; Google does not use IndexNow.
-- **Google Search Console and Bing Webmaster Tools:** need the owner's Google or Microsoft account. Plan: a Domain property verified with a DNS TXT record (add it with `overwrite:false`), submit `sitemap.xml`, then import into Bing.
+- **Google Search Console and Bing Webmaster Tools:** they use the owner's Google or Microsoft account.
+  - The Domain property's `google-site-verification=…` TXT record is on `@`, next to SPF (added 2026-11-30 with `overwrite:false`). Keep it, or the property loses verification.
+  - Next (owner): click Verify, submit `https://knkcar.com/sitemap.xml`, then import the property into Bing Webmaster Tools.
 - **Review outreach drafts:** `knkcar-migration/marketing/outreach-emails.md` (target sites, email templates, rules).
 
 ## Status / open items
@@ -91,5 +94,5 @@ The owner chose not to publish a phone number.
 - Open: owner to confirm whether two videos show K&K Snow Socks (`gBQJvzmlYvQ` "product assumptions", `b_ldArlzgNE` CyberTruckOne; left off the list until then);
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
+  owner to finish Search Console verification and the sitemap (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
   delete the old Builder site after a while.

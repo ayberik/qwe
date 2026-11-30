@@ -419,17 +419,13 @@ TFL_TEXT = ("<p>In March 2024, TFL (The Fast Lane) tested K&amp;K Snow Socks aga
             "<p><em>Disclosure: K&amp;K Auto Accessories commissioned this comparison.</em></p>"
             f'<p><a href="{TFL_URL}" target="_blank" rel="noopener">Read TFL&rsquo;s test: &ldquo;Snow Socks EXPOSED: Do These Things Really Work?&rdquo;</a></p>')
 
-JALOPNIK_URL = "https://www.jalopnik.com/2052349/snow-chains-socks-winter-tires-compared/"
 TFL2_VIDEO_URL = "https://www.youtube.com/watch?v=sPkM1CL4oGY"
 TFL2_DESC = ("<p>In a second Colorado test, TFL compared snow tires, all-season tires, K&amp;K Snow Socks on two and on all four wheels, "
-             "and snow chains. "
-             f'As <a href="{JALOPNIK_URL}" target="_blank" rel="noopener">Jalopnik reported</a>, acceleration and stopping on snow were best '
-             "with a snow sock on every wheel, ahead of chains and winter tires.</p>")
+             "and snow chains.</p>")
 TFL2_TEXT = TFL2_DESC + f'<p><a href="{TFL2_VIDEO_URL}" target="_blank" rel="noopener">Watch on YouTube: &ldquo;Snow Tires vs. Chains vs. Snow Socks&rdquo;</a></p>'
 # YouTube videos featuring K&K Snow Socks (titles/channels from YouTube oEmbed; no claims beyond the titles)
 VIDEOS_MORE = [
     ("95Z9RQkiif0", "The Fast Lane Car", "Crazy Result: Here&rsquo;s How I Turned My Toyota 4Runner Into a Snow BEAST For Cheap!"),
-    ("NpMmu0AliG0", "Sergiu Gabor", "Snow Socks vs Snow Chains: traction test &amp; brake test"),
     ("K23-10RxGA8", "Kurt of Trades", "Snow Tires vs Snow Socks"),
     ("-Bo6scp2qR4", "JJ Yosh / Backpacking Kitty", "Car Got Stuck in Snow. Now what?"),
     ("pvUUBo7lzUg", "ATZ Aram Five", "KnK Automotive Snow Socks for tires &ndash; Review 2023"),
