@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, and the tire size finder. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.3.0
+ * Version: 1.3.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -371,3 +371,9 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 </script>
 	<?php
 }, 20 );
+
+/* 6. Tighter vertical spacing on desktop (owner, 2026-11-30). Divi 5's defaults are 54px section padding and
+      60/40/30px gaps between rows, wrapped columns and modules. Phones keep Divi's spacing. */
+add_action( 'wp_head', function () {
+	echo '<style id="knk-spacing">@media (min-width:981px){body{--section-gutter:36px;--module-gutter:20px;--row-gutter-vertical:24px;--section-padding:40px}body .et_pb_section{padding-top:40px;padding-bottom:40px}}</style>' . "\n";
+}, 110 );
