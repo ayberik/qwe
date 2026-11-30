@@ -47,7 +47,7 @@ Menu id 5 is assigned to `primary-menu`. The Snow Socks dropdown (item 117) hold
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does eight things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does nine things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -55,7 +55,8 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
 - marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`;
 - renders the native tire size finder wherever a page contains `<div class="knk-sf"></div>` (v1.3.0, `knk_sf_data()`). It uses the same rule as knksnowsocks.com (tire circumference in mm sets the size, XS to 4XL) and the same per-size Amazon and Walmart links (XS and S are Amazon only); it matched knksnowsocks.com on all 162 probed tires (2026-11-30). Since 2026-11-30 it replaces the knksnowsocks.com iframe on home, snow-socks and find-your-size (`SIZE_FINDER` in `build_site.py`). knksnowsocks.com itself still runs separately; `knksnowsocks.com` is in the network allowlist;
-- tightens vertical spacing on desktop only (≥981px, v1.3.1, `<style id="knk-spacing">`): section padding 40px and gaps of 36/24/20px between rows, wrapped columns and modules, by overriding Divi 5's `:root` variables (`--section-gutter`, `--row-gutter-vertical`, `--module-gutter`, `--section-padding`). Divi's defaults are 54px and 60/40/30px; phones keep them. The owner asked for less empty space (2026-11-30).
+- tightens vertical spacing on desktop only (≥981px, v1.3.1, `<style id="knk-spacing">`): section padding 40px and gaps of 36/24/20px between rows, wrapped columns and modules, by overriding Divi 5's `:root` variables (`--section-gutter`, `--row-gutter-vertical`, `--module-gutter`, `--section-padding`). Divi's defaults are 54px and 60/40/30px; phones keep them. The owner asked for less empty space (2026-11-30);
+- renders YouTube video strips and click-to-play cards wherever content has class `knk-vc` (v1.4.0): local thumbnails, YouTube (youtube-nocookie.com) loads only on click, arrows on desktop and swipe on phones; a card without `data-yt` just opens YouTube.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
@@ -64,12 +65,12 @@ The owner chose not to publish a phone number.
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
 - Before re-uploading a page with `create_pages.mjs`, run `knkcar-migration/tools/livecheck.mjs <slug>…`. It reports "unchanged" only if the live page still matches `build/<slug>.json`; on "CHANGED", patch the live content instead.
 
-**Snow Socks hero (2026-11-30):** the owner's "Snow Socks Versus Traditional Chains" graphic replaced the TFL video at the top of page 109 (`HERO_VS` in `build_site.py`, lightbox on). The owner uploaded a 2.9 MB PNG (media 198); the page uses a JPEG copy (media 199, about 186 KB at 1024px, alt text set). The sideload source `wp-content/uploads/knk-import/snow-socks-vs-chains.jpg` is a leftover and can be deleted. A swipeable YouTube strip under the hero is planned once the owner sends the links.
+**Snow Socks hero (2026-11-30):** the owner's "Snow Socks Versus Traditional Chains" graphic replaced the TFL video at the top of page 109 (`HERO_VS` in `build_site.py`, lightbox on). The owner uploaded a 2.9 MB PNG (media 198); the page uses a JPEG copy (media 199, about 186 KB at 1024px, alt text set). The sideload source `wp-content/uploads/knk-import/snow-socks-vs-chains.jpg` is a leftover and can be deleted. Under the hero, a "Turn Your Car into a Snow Beast" section holds a swipeable strip of 10 videos in the owner's order (`VIDEO_STRIP`, thumbnails media 201-210); it replaced the old two-video section. `lBtg06119XQ` (an installation video) has embedding turned off by its owner, so its card opens YouTube; its title is the thumbnail text. The TFL video in the tests section is a click-to-play card too, so the page loads no YouTube player until a click.
 
 **YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have a "Tests and reviews" section built from `TFL_TEXT`, `tfl_results_html()`, `TFL2_DESC`, `OWNER_VIDEOS` and `VIDEOS_MORE` in `build_site.py`.
 - Sources: TFL's article; video titles and channels from YouTube oEmbed; the TFL numbers and the three owner-video summaries, which the owner supplied (Gemini watched the videos, 2026-11-30). Keep the sponsorship disclosure; K&K paid for the videos, so never call them "independent".
 - The owner asked to leave out the Jalopnik results sentence and the Sergiu Gabor video (`NpMmu0AliG0`).
-- The owner says every video is sponsored by K&K (2026-11-30), so each one is labeled "(sponsored)", except K&K's own channel video ("our own video"). The hero and "Snow Beast" embeds carry a sponsorship note too. Gemini had reported that Gen X Jefferson says the video is not sponsored; the owner's answer was used.
+- The owner says every video is sponsored by K&K (2026-11-30), so each one is labeled "(sponsored)" / "Sponsored", except K&K's own channel videos ("our own video" / "Our video"). The video strip has a sponsorship note under it. Gemini had reported that Gen X Jefferson says the video is not sponsored; the owner's answer was used.
 - Kevlar stitching and the black tread are confirmed by the owner. They are on both pages and in the Product schema (`material`, "Tread color"; mu-plugin 1.2.1).
 - YouTube transcripts and the player API are blocked from the cloud container (bot check). Do not try to get around it; ask the owner to paste transcripts instead.
 
