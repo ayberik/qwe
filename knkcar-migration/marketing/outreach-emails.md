@@ -108,3 +108,25 @@ Hi, I'm [your name] from K&K Auto Accessories. We make K&K Snow Socks: EN 16662-
 - **YouTube:** Video başlıklarında ve açıklamalarında "snow socks for tires", "snow chain alternative" gibi ifadeler kullanın ve knkcar.com'a link verin.
 - **Reddit ve forumlar:** r/skiing, r/Tahoe, r/Colorado, r/subaru, r/TeslaModelY gibi topluluklarda soru soranlara faydalı, reklam olmayan cevaplar verin ve şirketle bağınızı belirtin.
 - **Ölçüm:** 4–8 hafta sonra ChatGPT, Perplexity ve Gemini'ye "best snow socks for tires", "snow socks for Tesla" ve "are snow socks legal in Colorado" sorularını sorup sonuçları kaydedin.
+
+---
+
+## Gönderim kaydı
+
+**30 Kasım 2026.** Sahibin Gmail hesabından gönderildi, "K&K Auto Accessories Team" imzasıyla. Hepsinde info@knkcar.com CC'de. Adresler sitelerin kendi sayfalarında yayımlanmış olanlar (arama sonuçlarından bulundu).
+
+| Yayın | Adres | Konu | Şablon |
+|---|---|---|---|
+| Motorverso | paul.hadley@motorverso.com (editör) | Review sample: K&K Snow Socks (Colorado DOT-approved, EN 16662-1 certified) | 1, kişiselleştirilmiş |
+| The News Wheel | contact@thenewswheel.com | aynı | 1, kişiselleştirilmiş |
+| Traction News | editor@tractionnews.com | aynı | 1, kişiselleştirilmiş |
+| Jerry | press@jerry.ai | aynı | 1, kişiselleştirilmiş |
+| YourMechanic | media@yourmechanic.com | aynı | 1, kişiselleştirilmiş |
+| Men's Gear | Joe@mensgear.net | K&K Snow Socks: winter 2026–27 update | 2 |
+
+**Gönderilmeyenler:**
+- **Ofzen and Computing:** E-posta adresi gizli (Cloudflare). İletişim formu: https://www.ofzenandcomputing.com/contact-us/ (form metni sahibe verildi).
+- **Jalopnik:** tips@ ve pitches@ adresleri 2018–2019'dan, eski sahip G/O Media döneminden; artık okunmuyor olabilir. Sahip ayrıca Jalopnik cümlesini siteden kaldırttı.
+- **TFL:** K&K'nın ücretli test yaptırdığı eski iş ortağı. Şirketin kendi irtibat kişisi üzerinden yazılmalı (info@tflcar.com yayımlanmış).
+
+**Takip:** Cevap gelmezse 7–10 Aralık 2026 arasında **bir kez** Taslak 3 gönderilecek. Mailler TFL rakamlarını içermiyor; sahip rakamları videoyla karşılaştırana kadar öyle kalacak.
