@@ -295,7 +295,7 @@ def build_snow_socks():
     faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
     return page(
         section([row([col([hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
-                 row([col([video("sPkM1CL4oGY", cls="knk-video"), text(SPONSORED_HERO)], "14_24"),
+                 row([col([image(HERO_VS, HERO_VS_ALT, lightbox=True, cls="knk-video")], "14_24", cls="knk-vcenter"),
                       col([image(M("snow-socks-urun-resim-2"), "K&K Snow Socks", link=AMAZON_SS),
                            text("<p>LIMITED TIME OFFER: SAVE NOW!</p>", cls="knk-offer"),
                            embed_buttons("https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas",
@@ -318,8 +318,7 @@ def build_snow_socks():
                  row([col([video("aUuV6Yljcx4", cls="knk-video")], "12_24", cls="knk-vcenter"),
                       col([text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT, cls="knk-feature")], "12_24", cls="knk-vcenter")]),
                  row([col([text(tfl_results_html(), cls="knk-feature"),
-                           text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_DESC
-                                + "<p>Watch this test in the video at the top of this page.</p>", cls="knk-feature"),
+                           text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT, cls="knk-feature"),
                            text(owner_videos_html() + videos_more_html(), cls="knk-bullets"),
                            button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
                 label="Tests and reviews"),
@@ -434,6 +433,10 @@ def build_about():
 # ---------------------------------------------------------------- SNOW SOCKS BUYING GUIDE
 TFL_URL = "https://tflcar.com/2024/03/snow-socks-braking-acceleration-durability-test/"
 NOTE_STYLE = 'style="font-size:14px;margin-top:10px"'
+# Hero image chosen by the owner (2026-11-30); a JPEG copy (media 199) of their PNG (media 198), which is 7x heavier.
+HERO_VS = {"id": 199, "src": "https://knkcar.com/wp-content/uploads/2026/11/snow-socks-vs-traditional-chains-1024x576.jpg"}
+HERO_VS_ALT = ("K&K Snow Socks vs traditional snow chains: chains are complicated, heavy, loud and can damage tires and rims; "
+               "K&K Snow Socks install in about 5 minutes, are lightweight, quiet and safe for tires and rims.")
 SPONSORED_HERO = f'<p {NOTE_STYLE}><em>TFL test video, sponsored by K&amp;K Auto Accessories.</em></p>'
 SPONSORED_TWO = f'<p {NOTE_STYLE}><em>Both videos were sponsored by K&amp;K Auto Accessories.</em></p>'
 MENSGEAR_URL = "https://mensgear.net/kk-auto-accessories-snow-socks-pro-series/"

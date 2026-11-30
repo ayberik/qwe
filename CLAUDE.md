@@ -64,6 +64,8 @@ The owner chose not to publish a phone number.
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
 - Before re-uploading a page with `create_pages.mjs`, run `knkcar-migration/tools/livecheck.mjs <slug>…`. It reports "unchanged" only if the live page still matches `build/<slug>.json`; on "CHANGED", patch the live content instead.
 
+**Snow Socks hero (2026-11-30):** the owner's "Snow Socks Versus Traditional Chains" graphic replaced the TFL video at the top of page 109 (`HERO_VS` in `build_site.py`, lightbox on). The owner uploaded a 2.9 MB PNG (media 198); the page uses a JPEG copy (media 199, about 186 KB at 1024px, alt text set). The sideload source `wp-content/uploads/knk-import/snow-socks-vs-chains.jpg` is a leftover and can be deleted. A swipeable YouTube strip under the hero is planned once the owner sends the links.
+
 **YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have a "Tests and reviews" section built from `TFL_TEXT`, `tfl_results_html()`, `TFL2_DESC`, `OWNER_VIDEOS` and `VIDEOS_MORE` in `build_site.py`.
 - Sources: TFL's article; video titles and channels from YouTube oEmbed; the TFL numbers and the three owner-video summaries, which the owner supplied (Gemini watched the videos, 2026-11-30). Keep the sponsorship disclosure; K&K paid for the videos, so never call them "independent".
 - The owner asked to leave out the Jalopnik results sentence and the Sergiu Gabor video (`NpMmu0AliG0`).
