@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: K&K site tweaks
- * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, and the tire size finder. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.3.1
+ * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, and the YouTube video strip. Source: knkcar-migration kit (GitHub ayberik/qwe).
+ * Version: 1.4.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -377,3 +377,64 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 add_action( 'wp_head', function () {
 	echo '<style id="knk-spacing">@media (min-width:981px){body{--section-gutter:36px;--module-gutter:20px;--row-gutter-vertical:24px;--section-padding:40px}body .et_pb_section{padding-top:40px;padding-bottom:40px}}</style>' . "\n";
 }, 110 );
+
+/* 7. YouTube video strip and click-to-play video cards (any page whose content has class "knk-vc").
+      Cards show a local thumbnail; YouTube loads only when a visitor clicks (privacy-friendly youtube-nocookie.com).
+      A card without data-yt simply opens YouTube in a new tab (for videos whose owner turned embedding off). */
+add_action( 'wp_footer', function () {
+	if ( ! is_singular() ) return;
+	$post = get_queried_object();
+	if ( ! ( $post instanceof WP_Post ) || false === strpos( (string) $post->post_content, 'knk-vc' ) ) return;
+	?>
+<style>
+.knk-vc{position:relative}
+.knk-vc .knk-vc__bar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
+.knk-vc .knk-vc__nav{width:42px;height:42px;border-radius:50%;border:2px solid #101a6e;background:#fff;color:#101a6e;font:700 26px/1 'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+.knk-vc .knk-vc__nav:hover{background:#101a6e;color:#fff}
+.knk-vc .knk-vc__nav:disabled{opacity:.3;cursor:default;background:#fff;color:#101a6e}
+.knk-vc .knk-vc__track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 14px;scrollbar-width:thin}
+.knk-vc .knk-vc__item{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start}
+.knk-vc .knk-vc__media{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#101a6e}
+.knk-vc .knk-vc__play{display:block;width:100%;height:100%}
+.knk-vc .knk-vc__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.knk-vc .knk-vc__play:hover img{transform:scale(1.03)}
+.knk-vc .knk-vc__media iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.knk-vc .knk-vc__btn{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;background:#d7262e;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.knk-vc .knk-vc__btn:after{content:"";position:absolute;left:26px;top:12px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.knk-vc p.knk-vc__title{margin:10px 0 2px;padding:0;font:700 15px/1.35 'DM Sans',sans-serif;color:#1d1e20;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.knk-vc p.knk-vc__meta{margin:0;padding:0;font:500 13px/1.4 'DM Sans',sans-serif;color:#5d6478}
+p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
+@media (max-width:980px){.knk-vc .knk-vc__item{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:600px){.knk-vc .knk-vc__bar{display:none}.knk-vc .knk-vc__item{flex-basis:82%}.knk-vc .knk-vc__track{gap:12px}}
+</style>
+<script>
+(function () {
+	function restore(except) {
+		var playing = document.querySelectorAll('.knk-vc__media.is-playing');
+		for (var i = 0; i < playing.length; i++) if (playing[i] !== except) { playing[i].innerHTML = playing[i].getAttribute('data-html'); playing[i].className = 'knk-vc__media'; }
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target && e.target.closest ? e.target.closest('.knk-vc__play') : null;
+		if (!a) return;
+		var m = a.parentNode, id = m.getAttribute('data-yt');
+		if (!id) return;
+		e.preventDefault();
+		restore(m);
+		m.setAttribute('data-html', m.innerHTML);
+		m.className = 'knk-vc__media is-playing';
+		var t = (a.getAttribute('aria-label') || 'YouTube video').replace(/"/g, '&quot;');
+		m.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="' + t + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+	});
+	var strips = document.querySelectorAll('.knk-vc');
+	for (var i = 0; i < strips.length; i++) (function (vc) {
+		var track = vc.querySelector('.knk-vc__track'), navs = vc.querySelectorAll('.knk-vc__nav');
+		if (!track || navs.length < 2) return;
+		function upd() { var max = track.scrollWidth - track.clientWidth - 2; navs[0].disabled = track.scrollLeft <= 2; navs[1].disabled = track.scrollLeft >= max; }
+		for (var j = 0; j < navs.length; j++) navs[j].addEventListener('click', function () { track.scrollBy({ left: (+this.getAttribute('data-dir')) * track.clientWidth * 0.9, behavior: 'smooth' }); });
+		track.addEventListener('scroll', function () { window.requestAnimationFrame(upd); }, { passive: true });
+		window.addEventListener('resize', upd); upd();
+	})(strips[i]);
+})();
+</script>
+	<?php
+}, 20 );

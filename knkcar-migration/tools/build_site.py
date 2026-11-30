@@ -302,20 +302,18 @@ def build_snow_socks():
                                          "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0")],
                           "10_24", cls="knk-buybox")])],
                 cls="knk-grey knk-hero", label="Hero"),
+        section([row([col([heading("Turn Your Car into a Snow Beast", "h2", cls="knk-center"),
+                           text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
+                 row([col([code(video_strip_html())])])], label="Videos"),
         section([row([col([code(SIZE_FINDER)])])], cls="knk-light", anchor="size-finder", label="Size finder"),
         section([row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2024-11-13-164625"), "K&K Snow Socks", link=AMAZON_SS)], "9_24"),
                       col([text(best[0]["html"], cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
                  row([col([text(best[2]["html"], cls="knk-bullets")])])], label="Best seller"),
         section([row([col([heading("Find Your Size", "h2", cls="knk-center")])])]
                 + cols([[image(M(sz, "large"), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in zip(sizes, size_names)], 3), anchor="find-your-size", label="Find your size"),
-        section([row([col([heading("Turn Your Car into a Snow Beast", "h2", cls="knk-center"),
-                           text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
-                 row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")]),
-                 row([col([text(SPONSORED_TWO, cls="knk-center")])])],
-                cls="knk-grey", label="Videos"),
         section([row([col([text('<p class="knk-eyebrow-txt">Tests and reviews</p><h2>K&amp;K Snow Socks tested on YouTube</h2>',
                                 cls="knk-center knk-section-head")])], cls="knk-narrow"),
-                 row([col([video("aUuV6Yljcx4", cls="knk-video")], "12_24", cls="knk-vcenter"),
+                 row([col([code(single_video_html("aUuV6Yljcx4", VIDEO_STRIP[0][2]))], "12_24", cls="knk-vcenter"),
                       col([text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT, cls="knk-feature")], "12_24", cls="knk-vcenter")]),
                  row([col([text(tfl_results_html(), cls="knk-feature"),
                            text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT, cls="knk-feature"),
@@ -435,6 +433,46 @@ TFL_URL = "https://tflcar.com/2024/03/snow-socks-braking-acceleration-durability
 NOTE_STYLE = 'style="font-size:14px;margin-top:10px"'
 # Hero image chosen by the owner (2026-11-30); a JPEG copy (media 199) of their PNG (media 198), which is 7x heavier.
 HERO_VS = {"id": 199, "src": "https://knkcar.com/wp-content/uploads/2026/11/snow-socks-vs-traditional-chains-1024x576.jpg"}
+# Video strip under the Snow Socks hero, in the owner's order (2026-11-30). Titles and channels from YouTube oEmbed;
+# thumbnails were sideloaded into the media library (media 201-210) so nothing loads from YouTube until a click.
+# lBtg06119XQ has embedding turned off by its owner (oEmbed 401), so its card opens YouTube; its title is the thumbnail text.
+VIDEO_STRIP = [
+    ("aUuV6Yljcx4", "The Fast Lane Car", "Snow Socks EXPOSED! Do These Things Really Work? These Are the Surprising Results!", "sponsored"),
+    ("sPkM1CL4oGY", "The Fast Lane Car", "Snow Tires vs. Chains vs. Snow Socks: One of THESE Provides The Best Snow Traction!", "sponsored"),
+    ("b_ldArlzgNE", "CyberTruckOne", "Tesla Model Y Winter Tires? Do you have AWD? Don't spend the money! Snow Socks!", "sponsored"),
+    ("95Z9RQkiif0", "The Fast Lane Car", "Crazy Result: Here's How I Turned My Toyota 4Runner Into a Snow BEAST For Cheap!", "sponsored"),
+    ("lBtg06119XQ", "", "Learn What Not To Do and How To Install", "sponsored-external"),
+    ("L81e73_m2Co", "Alexandria Amazon Finds", "K&K Automotive Snow Socks Review", "sponsored"),
+    ("R2RPDAlphzc", "K&K Auto Accessories", "K&K Snow Socks", "own"),
+    ("9kwPGfUJPTE", "K&K Auto Accessories", "K&K Automotive Snow Socks: Smart Alternative to Snow Chains", "own"),
+    ("z9aenyjdKbY", "Future Marketing", "K&K Auto Accessories Snow Socks for Tires", "sponsored"),
+    ("K23-10RxGA8", "Kurt of Trades", "Snow Tires VS Snow Socks", "sponsored"),
+]
+def _yt_thumb(v):
+    return f"https://knkcar.com/wp-content/uploads/2026/11/yt-{v}-768x432.jpg"
+
+def _yt_media(v, title, external=False):
+    attr = "" if external else f' data-yt="{v}"'
+    return (f'<div class="knk-vc__media"{attr}><a class="knk-vc__play" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener" '
+            f'aria-label="Play video: {H.escape(title)}"><img src="{_yt_thumb(v)}" alt="" loading="lazy" width="768" height="432">'
+            '<span class="knk-vc__btn" aria-hidden="true"></span></a></div>')
+
+def video_strip_html():
+    cards = ""
+    for v, channel, title, kind in VIDEO_STRIP:
+        ext = kind.endswith("external")
+        meta = " &middot; ".join(x for x in (H.escape(channel), "Our video" if kind == "own" else "Sponsored", "Opens on YouTube" if ext else "") if x)
+        cards += (f'<div class="knk-vc__item">{_yt_media(v, title, ext)}'
+                  f'<p class="knk-vc__title">{H.escape(title)}</p><p class="knk-vc__meta">{meta}</p></div>')
+    return ('<div class="knk-vc" role="region" aria-label="K&amp;K Snow Socks videos"><div class="knk-vc__bar">'
+            '<button type="button" class="knk-vc__nav" data-dir="-1" aria-label="Previous videos">&#8249;</button>'
+            '<button type="button" class="knk-vc__nav" data-dir="1" aria-label="Next videos">&#8250;</button></div>'
+            f'<div class="knk-vc__track">{cards}</div></div>'
+            '<p class="knk-vc__note">Videos marked sponsored were paid for by K&amp;K Auto Accessories.</p>')
+
+def single_video_html(v, title):
+    return f'<div class="knk-vc knk-vc--single">{_yt_media(v, title)}</div>'
+
 HERO_VS_ALT = ("K&K Snow Socks vs traditional snow chains: chains are complicated, heavy, loud and can damage tires and rims; "
                "K&K Snow Socks install in about 5 minutes, are lightweight, quiet and safe for tires and rims.")
 SPONSORED_HERO = f'<p {NOTE_STYLE}><em>TFL test video, sponsored by K&amp;K Auto Accessories.</em></p>'
