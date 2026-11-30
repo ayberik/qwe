@@ -87,7 +87,7 @@ def social(links, cls=None):
         items.append(blk("social-media-follow-network", {"socialNetwork": {"innerContent": dv({"title": net, "link": url, "label": net.title()})}}))
     return blk("social-media-follow", {"button": {"innerContent": dv({"linkTarget": "on"})}}, items, cls=cls)
 
-def contact_form(form_id, fields, button_text="Submit", success="Thank you! Your message has been sent. We will get back to you shortly.", cls=None):
+def contact_form(form_id, fields, button_text="Submit", success="Thank you! Your message has been sent. We will get back to you shortly.", cls=None, receiver=None):
     inner = []
     for f in fields:
         inner.append(blk("contact-field", {"fieldItem": {"innerContent": dv(f["title"]),
@@ -98,4 +98,6 @@ def contact_form(form_id, fields, button_text="Submit", success="Thank you! Your
                                                                                 "phone": {"value": {"flexType": "24_24"}}}}}}))
     a = {"module": {"advanced": {"uniqueId": dv(form_id), "successMessage": dv(success)}},
          "button": {"innerContent": dv({"text": button_text})}}
+    if receiver:
+        a["email"] = {"advanced": {"receiver": dv(receiver)}}
     return blk("contact-form", a, inner, cls=cls)

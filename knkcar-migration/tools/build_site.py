@@ -34,6 +34,8 @@ SOCIAL = [("twitter", "https://twitter.com/knk_accessories"),
           ("instagram", "https://www.instagram.com/knk_accessory")]
 LOGO = M("1-logo-min")
 
+FORM_TO = "info@knkcar.com"
+
 FIELDS = [
     {"id": "Name", "title": "Name", "type": "input", "full": False},
     {"id": "Last_Name", "title": "Last name", "type": "input", "full": False},
@@ -47,7 +49,7 @@ def contact_section(form_id, title="Contact Us"):
                  "<p><strong>Address:</strong><br>506 Shaw Rd Unit 303<br>Sterling, VA 20166</p>", cls="knk-contact-text"),
             image(LOGO, "K&K Auto Accessories logo", link=AMAZON_STORE, cls="knk-contact-logo"),
             social(SOCIAL, cls="knk-social")]
-    right = [contact_form(form_id, FIELDS, cls="knk-form")]
+    right = [contact_form(form_id, FIELDS, cls="knk-form", receiver=FORM_TO)]
     return section([row([col(left, "10_24", cls="knk-contact-left"), col(right, "14_24")])], cls="knk-grey knk-contact", anchor="contact", label="Contact")
 
 def hero_title(pre, title, sub, pre_em=True):
@@ -62,6 +64,24 @@ def embed_buttons(amazon, walmart):
 
 def canva(design):
     return code(f'<div class="knk-embed"><iframe loading="lazy" src="https://www.canva.com/design/{design}/watch?embed" allowfullscreen allow="fullscreen" title="K&amp;K video"></iframe></div>')
+
+SIZE_FINDER = '<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>'
+SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55 R17) and enter it below, or consult our complete size charts for instant compatibility.</p>"
+AMAZON_SS_AFF = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas"
+WALMART_SS_AFF = "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0"
+SIZES = [("m-web-red", "Medium"), ("l-web-red", "Large"), ("xl-web-red", "XLarge"), ("xxl-web-red", "XXLarge"), ("3xl-web-red", "3XLarge"), ("4xl-web-red", "4XLarge")]
+
+def tire_size_toggles():
+    tire = BeautifulSoup(sec("snow-socks", "z_HqpW")["els"][1]["html"], "lxml")
+    out = []
+    for p in tire.find_all("p"):
+        st = p.find("strong")
+        if not st: continue
+        name = st.get_text(strip=True).rstrip(":").strip()
+        st.extract()
+        lst = p.get_text(" ", strip=True).lstrip(":").strip()
+        out.append(toggle(name, f"<p>{H.escape(lst)}</p>", cls="knk-toggle"))
+    return out
 
 # ---------------------------------------------------------------- HOME
 def build_home():
@@ -78,6 +98,10 @@ def build_home():
     return page(
         section([row([col([image(M("baala--ksa--z-2"), "K&K Auto Accessories - Celebrating 40 years", cls="knk-hero-banner")])], cls="knk-full")], cls="knk-grey knk-banner", label="Hero"),
         section([row([col([text(intro, cls="knk-intro")])], cls="knk-narrow")] + cols(card_cols, 3, colcls="knk-card"), cls="knk-grey", label="Products"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Fitment Tool</p><h2>Find Your Snow Socks Size</h2>' + SIZE_INTRO, cls="knk-center knk-section-head")])], cls="knk-narrow"),
+                 row([col([code(SIZE_FINDER)])]),
+                 row([col([button("View All Size Charts", "/find-your-size/", cls="knk-btn knk-btn--red")])])],
+                cls="knk-navy", anchor="find-your-size", label="Find your size"),
         section([row([col([image(M("autocare-logo"), "Auto Care Association"), heading("Proud member of the<br>Auto Care Association", "h3", cls="knk-caption")], "10_24"),
                       col([image(M("aapex-expo"), "AAPEX Expo")], "14_24")], cls="knk-partners")], label="Partners"),
         contact_section("knk_home_form"),
@@ -200,15 +224,7 @@ def build_snow_socks():
                "information-mnl6", "general-information", "fwd-information", "box-content", "4wd-information",
                "snow-socks-vs-snow-tires", "snow-socks-vs-other-socks-dWx", "snow-socks-vs-chains-YbNZ"]
     head, reviews = parse_reviews()
-    tire = BeautifulSoup(sec(P, "z_HqpW")["els"][1]["html"], "lxml")
-    tire_toggles = []
-    for p in tire.find_all("p"):
-        st = p.find("strong")
-        if not st: continue
-        name = st.get_text(strip=True).rstrip(":").strip()
-        st.extract()
-        lst = p.get_text(" ", strip=True).lstrip(":").strip()
-        tire_toggles.append(toggle(name, f"<p>{H.escape(lst)}</p>", cls="knk-toggle"))
+    tire_toggles = tire_size_toggles()
     faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
     return page(
         section([row([col([hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
@@ -219,8 +235,7 @@ def build_snow_socks():
                                          "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0")],
                           "10_24", cls="knk-buybox")])],
                 cls="knk-grey knk-hero", label="Hero"),
-        section([row([col([code('<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>')])])],
-                cls="knk-light", anchor="size-finder", label="Size finder"),
+        section([row([col([code(SIZE_FINDER)])])], cls="knk-light", anchor="size-finder", label="Size finder"),
         section([row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2024-11-13-164625"), "K&K Snow Socks", link=AMAZON_SS)], "9_24"),
                       col([text(best[0]["html"], cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
                  row([col([text(best[2]["html"], cls="knk-bullets")])])], label="Best seller"),
@@ -239,68 +254,19 @@ def build_snow_socks():
         contact_section("knk_snowsocks_form"),
     )
 
-# ---------------------------------------------------------------- SNOW SOCKS WINTER
-def clean_alt(a):
-    a = re.sub(r"^UPLOAD:\s*", "", a)
-    return a.split(" - ")[1] if " - " in a else a
-
-def build_snow_socks_winter():
-    P = "snow-socks-winter"
-    g = lambda sid: sec(P, sid)["els"]
-    hero = g("hero-buy")
-    why = [e for e in g("why-kk") if e["t"] == "text"]
-    vids = g("video-guides")
-    charts = g("size-charts")
-    rev = [e for e in g("reviews") if e["t"] == "text"]
-    faq = [e for e in g("faq") if e["t"] == "text"]
-    sup = [e for e in g("contact-support") if e["t"] == "text"]
-    def card(title, body, lvl="h4"):
-        return [text(f"<{lvl}>{title}</{lvl}>{body}", cls="knk-feature")]
-    why_h = [e["html"] for e in why]
-    # why: eyebrow, h2, intro, 3 titles, 3 bodies, 2 titles, 2 bodies
-    why_cards1 = [card(BeautifulSoup(why_h[3 + i], "lxml").get_text(strip=True), why_h[6 + i]) for i in range(3)]
-    why_cards2 = [card(BeautifulSoup(why_h[9 + i], "lxml").get_text(strip=True), why_h[11 + i]) for i in range(2)]
-    vimgs = [e for e in vids if e["t"] == "img"]
-    vtxt = [e["html"] for e in vids if e["t"] == "text"]
-    vid_cards = [[image(MU(vimgs[i]["src"]), clean_alt(vimgs[i]["alt"]), cls="knk-card-img")] + card(BeautifulSoup(vtxt[3 + i], "lxml").get_text(strip=True), vtxt[6 + i]) for i in range(3)]
-    cimgs = [e for e in charts if e["t"] == "img"]
-    ctit = [BeautifulSoup(e["html"], "lxml").get_text(strip=True) for e in charts if e["t"] == "text" and e["html"].startswith("<h4>")]
-    chart_cards = [[heading(ctit[i], "h4", cls="knk-center"), image(MU(cimgs[i]["src"]), clean_alt(cimgs[i]["alt"]), lightbox=True)] for i in range(6)]
-    rh = [e["html"] for e in rev]
-    rev_cards = []
-    for i in range(3):
-        b = BeautifulSoup(rh[3 + i], "lxml")
-        q = b.find("h4").get_text(strip=True); who = b.find("p").get_text(strip=True) if b.find("p") else ""
-        rev_cards.append([text(f'<p class="knk-stars">★★★★★</p><p class="knk-review-body">“{H.escape(q)}”</p><p class="knk-review-meta"><strong>{H.escape(who)}</strong></p>', cls="knk-review")])
-    fh = [e["html"] for e in faq]  # eyebrow, h2, q1, q2, a1, a2, q3, q4, a3, a4
-    faq_pairs = [(fh[2], fh[4]), (fh[3], fh[5]), (fh[6], fh[8]), (fh[7], fh[9])]
-    faq_t = [toggle(BeautifulSoup(q, "lxml").get_text(strip=True), a, cls="knk-toggle") for q, a in faq_pairs]
-    hero_img = next(e for e in hero if e["t"] == "img")
-    hero_p = [e["html"] for e in hero if e["t"] == "text"]
+# ---------------------------------------------------------------- FIND YOUR SIZE
+def build_find_your_size():
     return page(
-        section([row([col([image(M("mqcvhn"), clean_alt(hero_img["alt"]), cls="knk-round")], "11_24"),
-                      col([text(f'<p class="knk-eyebrow-txt">{hero_p[0]}</p>'),
-                           heading("Snow Socks: The Smart Alternative to Snow Chains", "h1"),
-                           text(hero_p[2]),
-                           embed_buttons(AMAZON_SS, WALMART_SS),
-                           button("Find Your Size", "#size-finder", cls="knk-btn knk-btn--outline", align="left")], "13_24", cls="knk-vcenter")])],
-                cls="knk-hero", label="Hero"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Engineering Excellence</p>{why_h[1]}{why_h[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
-                + cols(why_cards1, 3, colcls="knk-card") + cols(why_cards2, 2, colcls="knk-card"), cls="knk-grey", label="Why K&K"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Fitment Tool</p><h2>Find Your Tire Size</h2>{g("size-finder")[3]["html"]}', cls="knk-center knk-section-head"),
-                           code('<iframe class="knk-sizefinder" src="https://knksnowsocks.com" title="K&amp;K Snow Socks size finder" loading="lazy"></iframe>'),
-                           button("View Size Charts", "#size-charts", cls="knk-btn knk-btn--outline"),
-                           embed_buttons(AMAZON_SS, WALMART_SS)])])], anchor="size-finder", label="Size finder"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Demonstration</p>{vtxt[1]}{vtxt[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
-                + cols(vid_cards, 3, colcls="knk-card"), cls="knk-grey", label="Demonstration"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Official Fitment</p><h2>Complete Size Charts</h2>{[e for e in charts if e["t"] == "text"][2]["html"]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
-                + cols(chart_cards, 3, colcls="knk-card"), anchor="size-charts", label="Size charts"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Verified Feedback</p>{rh[1]}{rh[2]}', cls="knk-center knk-section-head")])], cls="knk-narrow")]
-                + cols(rev_cards, 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Common Questions</p>{fh[1]}', cls="knk-center knk-section-head")] + faq_t)], cls="knk-narrow")], anchor="faq", label="FAQ"),
-        section([row([col([text(f'<p class="knk-eyebrow-txt">Support</p>{sup[1]["html"]}{sup[2]["html"]}'), embed_buttons(AMAZON_SS, WALMART_SS)], "10_24"),
-                      col([contact_form("knk_winter_form", FIELDS, button_text="Send Message", cls="knk-form")], "14_24")])],
-                cls="knk-grey knk-contact", anchor="contact", label="Support"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Fitment Tool</p><h1>Find Your Size</h1>' + SIZE_INTRO, cls="knk-center knk-section-head")])], cls="knk-narrow"),
+                 row([col([code(SIZE_FINDER)])]),
+                 row([col([embed_buttons(AMAZON_SS_AFF, WALMART_SS_AFF)])], cls="knk-narrow")],
+                cls="knk-grey knk-hero", anchor="size-finder", label="Size finder"),
+        section([row([col([heading("Snow Socks Size Charts", "h2", cls="knk-center")])])]
+                + cols([[heading(nm, "h4", cls="knk-center"), image(M(sz), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in SIZES], 3, colcls="knk-card"),
+                anchor="size-charts", label="Size charts"),
+        section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_size_toggles())], cls="knk-narrow")],
+                cls="knk-grey", anchor="tire-sizes", label="Tire sizes"),
+        contact_section("knk_findsize_form"),
     )
 
 # ---------------------------------------------------------------- CONTACT US
@@ -308,7 +274,7 @@ def build_contact():
     t = el("contact-us", "zXZD9Q", 1)["html"]
     return page(section([row([col([image(LOGO, "K&K Auto Accessories logo", cls="knk-contact-logo"),
                                    text(t, cls="knk-center knk-section-head"),
-                                   contact_form("knk_contact_form", FIELDS, cls="knk-form")])], cls="knk-narrow")],
+                                   contact_form("knk_contact_form", FIELDS, cls="knk-form", receiver=FORM_TO)])], cls="knk-narrow")],
                         cls="knk-grey knk-contact", label="Contact"))
 
 PAGES = {
@@ -317,7 +283,7 @@ PAGES = {
     "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction Solutions", "Discover the best alternative traction devices for winter driving with our snow socks. Easy to install and remove, these products ensure safety during snow storms. Perfect for your car"),
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
-    "snow-socks-winter": ("Snow Socks Winter", build_snow_socks_winter, "Snow Socks Winter", "Snow Socks: the smart alternative to snow chains. Certified traction, improved steering and smoother braking on snow and ice."),
+    "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
 
 if __name__ == "__main__":
