@@ -499,11 +499,18 @@ def single_video_html(v, title):
 
 # Phones get a portrait version of the same graphic with larger text (media 213, made 2026-11-30 from the owner's PNG).
 UP = "https://knkcar.com/wp-content/uploads/2026/11/"
+# Phone hero graphic (tools/mobile_hero.py). v4 (media 234) is made from the owner's original PNG; v3 (media 216) from a
+# screenshot of it. The owner asked to keep v3 in case they prefer it (2026-11-30): set PHONE_HERO = PHONE_HERO_V3 to go back.
+PHONE_HERO_V3 = {"name": "snow-socks-vs-traditional-chains-mobile-v3", "h": 2177, "h768": 1548, "h480": 968}
+PHONE_HERO_V4 = {"name": "snow-socks-vs-traditional-chains-mobile-v4", "h": 2176, "h768": 1547, "h480": 967}
+PHONE_HERO = PHONE_HERO_V4
+
 def hero_picture_html():
-    d, m = UP + "snow-socks-vs-traditional-chains-comparison", UP + "snow-socks-vs-traditional-chains-mobile-v3"
+    p = PHONE_HERO
+    d, m = UP + "snow-socks-vs-traditional-chains-comparison", UP + p["name"]
     return (f'<a class="knk-zoom knk-hero-pic" href="{d}.jpg"><picture>'
-            f'<source media="(max-width: 767px)" srcset="{m}-480x968.jpg 480w, {m}-768x1548.jpg 768w, {m}.jpg 1080w" '
-            'sizes="100vw" width="1080" height="2177">'
+            f'<source media="(max-width: 767px)" srcset="{m}-480x{p["h480"]}.jpg 480w, {m}-768x{p["h768"]}.jpg 768w, {m}.jpg 1080w" '
+            f'sizes="100vw" width="1080" height="{p["h"]}">'
             f'<img src="{d}-768x768.jpg" srcset="{d}-768x768.jpg 768w, {d}-1024x1024.jpg 1024w, {d}.jpg 1254w" '
             f'sizes="(min-width: 768px) 760px, 100vw" width="1024" height="1024" fetchpriority="high" alt="{H.escape(HERO_VS_ALT)}">'
             '</picture></a>')
