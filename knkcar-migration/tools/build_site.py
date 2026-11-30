@@ -293,6 +293,10 @@ def build_snow_socks():
                            text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
                  row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")])],
                 cls="knk-grey", label="Videos"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Independent test</p><h2>Tested by TFL (The Fast Lane)</h2>' + TFL_TEXT,
+                                cls="knk-center knk-section-head"),
+                           button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
+                label="Independent test"),
         section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
         section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
                 + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
@@ -401,6 +405,115 @@ def build_about():
         contact_section("knk_about_form"),
     )
 
+# ---------------------------------------------------------------- SNOW SOCKS BUYING GUIDE
+TFL_URL = "https://tflcar.com/2024/03/snow-socks-braking-acceleration-durability-test/"
+MENSGEAR_URL = "https://mensgear.net/kk-auto-accessories-snow-socks-pro-series/"
+TFL_TEXT = ("<p>In March 2024, TFL (The Fast Lane) tested K&amp;K Snow Socks against Goodyear and ISSE textile snow chains "
+            "and AutoSock snow socks on snow, ice and pavement in the Colorado Rockies, including a durability run on a mountain road. "
+            "TFL rated K&amp;K Snow Socks the best performers of the group.</p>"
+            "<p><em>Disclosure: K&amp;K Auto Accessories commissioned this comparison.</em></p>"
+            f'<p><a href="{TFL_URL}" target="_blank" rel="noopener">Read TFL&rsquo;s test: &ldquo;Snow Socks EXPOSED: Do These Things Really Work?&rdquo;</a></p>')
+
+TD = 'style="border:1px solid #d9d9d9;padding:10px 12px;vertical-align:top"'
+TH = 'style="border:1px solid #d9d9d9;padding:10px 12px;background:#101a6e;color:#fff;text-align:left"'
+
+def _table(headers, rows):
+    h = "".join(f"<th {TH}>{x}</th>" for x in headers)
+    b = "".join("<tr>" + "".join(f"<td {TD}>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return (f'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px">'
+            f'<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
+
+def build_buying_guide():
+    criteria = [
+        ("Certification and legal acceptance",
+         "<p>Look for snow socks that are certified and accepted where traction devices are required. K&amp;K Snow Socks are "
+         "<strong>EN 16662-1</strong> and <strong>DAkkS certified</strong> (independently tested in EU labs), comply with "
+         "<strong>California Vehicle Code (CVC) Section 605</strong> and are <strong>Approved Alternate Traction Devices (ATD)</strong> per the "
+         "Colorado Department of Transportation (Ref #5501-22). They are accepted as a legal alternative to snow chains on mountain passes "
+         "and at chain checkpoints. Rules can change, so always check the requirements where you drive.</p>"),
+        ("The right size for your tires",
+         "<p>Snow socks must fit your tire snugly. Read your tire size on the sidewall (for example 215/55 R17) and check the size charts. "
+         'K&amp;K Snow Socks come in six sizes, from Medium to 4XLarge. <a href="/find-your-size/">Find your size</a>.</p>'),
+        ("Your vehicle type and load rating",
+         "<p>K&amp;K Snow Socks are made for passenger cars, SUVs, vans, minivans, pickup trucks, light commercial vehicles and 4x4s. "
+         "The Medium and Large sizes are GVWR-rated Class 1 (loads up to 6,000 lbs), XXLarge is Class 2 (up to 10,000 lbs) and "
+         "3XLarge and 4XLarge are Class 4 (up to 16,000 lbs).</p>"),
+        ("Low wheel-well clearance",
+         "<p>Many modern cars, such as some Subaru and Tesla models and performance vehicles, leave little room between the tire and the "
+         "wheel well, so metal chains may not fit. K&amp;K Snow Socks are <strong>SAE Class S</strong> traction devices, compatible with "
+         "low or restricted wheel-well clearance vehicles.</p>"),
+        ("Safe for your car&rsquo;s electronics",
+         "<p>K&amp;K Snow Socks are safe for ABS, ASR, ESC, ESP and TCS systems and do not damage tires or rims. No vibration, no rust, no mess.</p>"),
+        ("Quick installation and storage",
+         "<p>A pair goes on in about 5 minutes. The kit includes a pair of snow socks, a zippered storage bag, a pair of gloves and a wet "
+         "carrying bag, so it packs flat in the trunk. The socks are durable, tear-resistant, washable and reusable.</p>"),
+    ]
+    compare = _table(
+        ["", "Snow socks (K&amp;K)", "Snow chains", "Winter tires"],
+        [["Best for", "Occasional snow and ice, emergencies, chain-control checkpoints", "Heavy snow and ice", "Regular winter driving all season"],
+         ["Fitting", "About 5 minutes, slip over the drive tires", "Longer: metal links to fit and tension", "Mounted for the whole season"],
+         ["Low-clearance vehicles", "Compatible (SAE Class S)", "Often not suitable &ndash; check your owner&rsquo;s manual", "Yes"],
+         ["Speed", "Up to 25 mph", "Low speeds only", "Normal driving"],
+         ["Dry pavement", "Remove when the road is clear", "Remove when the road is clear", "Fine"],
+         ["Storage", "Packs flat in a zippered bag", "Heavy metal kit", "A second set of tires to store"]])
+    usage = ("<ul>"
+             "<li><strong>Front-wheel drive:</strong> install on the front tires.</li>"
+             "<li><strong>Rear-wheel drive:</strong> install on the rear tires.</li>"
+             "<li><strong>AWD, 4WD or 4x4:</strong> install on the front or rear tires depending on conditions; all four tires give maximum traction.</li>"
+             "<li>Put them on <strong>before</strong> road conditions get worse and remove them when the road is free of ice and snow.</li>"
+             "<li>Do not exceed <strong>25 mph</strong>, and adjust your speed to the conditions.</li>"
+             "</ul>")
+    why = ("<ul>"
+           "<li>A best-seller on Amazon and Walmart for 4 years straight, with more than 100K units sold in the USA.</li>"
+           "<li>Designed in Canada and manufactured in Europe.</li>"
+           "<li>100% customer satisfaction: always free returns, never paid or fake reviews.</li>"
+           "<li>40 years of excellence in design and manufacturing; sold in more than 20 countries.</li>"
+           "</ul>")
+    faqs = [
+        ("Are snow socks legal where snow chains are required?",
+         "<p>K&amp;K Snow Socks comply with state regulations and can be used where snow chains are required. They are EN 16662-1 and DAkkS "
+         "certified, comply with California Vehicle Code (CVC) Section 605 and are Approved Alternate Traction Devices (ATD) per the Colorado "
+         "Department of Transportation (Ref #5501-22). Always check the current rules where you drive.</p>"),
+        ("How fast can I drive with snow socks?",
+         "<p>Do not exceed 25 mph, to avoid damaging the snow socks, and adjust your speed to the road conditions.</p>"),
+        ("Can I drive on dry roads with snow socks?",
+         "<p>No. Snow socks are made for snow and ice. Remove them when the road is clear; driving on dry pavement damages them.</p>"),
+        ("Which tires should get the snow socks?",
+         "<p>The drive tires: front tires on front-wheel drive vehicles, rear tires on rear-wheel drive vehicles. On AWD, 4WD or 4x4 vehicles "
+         "you can use either axle; installing snow socks on all four tires gives the most traction.</p>"),
+        ("Do snow socks fit low-clearance cars like Subaru or Tesla?",
+         "<p>Yes. K&amp;K Snow Socks are SAE Class S traction devices, compatible with low or restricted wheel-well clearance vehicles such as "
+         "Subaru, Tesla and performance vehicles.</p>"),
+        ("Are snow socks safe with ABS and stability control?",
+         "<p>Yes. K&amp;K Snow Socks are compatible with ABS, ASR, ESC, ESP and TCS and do not damage the vehicle&rsquo;s electronic stability "
+         "and brake systems.</p>"),
+    ]
+    return page(
+        section([row([col([text('<p class="knk-eyebrow-txt">Buying Guide</p><h1>Snow Socks Buying Guide: How to Choose the Best Snow Socks for Your Tires</h1>'
+                                "<p>Snow socks are textile covers that slip over your drive tires to add grip on snow and ice. They are a lighter, quicker "
+                                "alternative to snow chains for winter trips and emergencies. Here is what to look for when you choose a pair, and how "
+                                "K&amp;K Snow Socks measure up.</p>", cls="knk-center knk-section-head")])], cls="knk-narrow"),
+                 row([col([button("Find Your Size", "/find-your-size/", cls="knk-btn knk-btn--red"),
+                           embed_buttons(AMAZON_SS, WALMART_SS)])], cls="knk-narrow")],
+                cls="knk-grey knk-hero", label="Intro"),
+        section([row([col([heading("What to look for in snow socks", "h2")] +
+                          [text(f"<h3>{i}. {t}</h3>{b}", cls="knk-legal") for i, (t, b) in enumerate(criteria, 1)])], cls="knk-narrow")],
+                label="Criteria"),
+        section([row([col([heading("Snow socks vs. snow chains vs. winter tires", "h2", cls="knk-center"), text(compare)])], cls="knk-narrow")],
+                cls="knk-grey", label="Comparison"),
+        section([row([col([heading("How to use snow socks", "h2"), text(usage, cls="knk-bullets")])], cls="knk-narrow")], label="Usage"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Independent test</p><h2>Tested by TFL (The Fast Lane)</h2>' + TFL_TEXT
+                                + f'<p>Also reviewed by <a href="{MENSGEAR_URL}" target="_blank" rel="noopener">Men&rsquo;s Gear</a>.</p>',
+                                cls="knk-center knk-section-head")])], cls="knk-narrow")],
+                cls="knk-grey", label="Independent test"),
+        section([row([col([heading("Why drivers choose K&amp;K Snow Socks", "h2"), text(why, cls="knk-bullets"),
+                           button("See K&amp;K Snow Socks", "/snow-socks/", cls="knk-btn", align="left")])], cls="knk-narrow")],
+                label="Why K&K"),
+        section([row([col([heading("Snow socks FAQ", "h2", cls="knk-center")] + [toggle(q, a, cls="knk-toggle") for q, a in faqs])], cls="knk-narrow")],
+                cls="knk-grey", anchor="faq", label="FAQ"),
+        contact_section("knk_guide_form"),
+    )
+
 # ---------------------------------------------------------------- CONTACT US
 def build_contact():
     t = el("contact-us", "zXZD9Q", 1)["html"] + '<p><strong>Email:</strong> <a href="mailto:info@knkcar.com">info@knkcar.com</a></p>'
@@ -416,12 +529,13 @@ PAGES = {
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
     "about-us": ("About Us", build_about, "About Us", "K&K Auto Accessories: 40 years of excellence in design and manufacturing. Snow socks, floor mats and bike racks sold in more than 20 countries."),
+    "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Snow Socks Buying Guide: How to Choose the Best Snow Socks for Your Tires", "How to choose snow socks for your tires: certification and legal acceptance, sizing, low-clearance cars, snow socks vs. chains vs. winter tires, and an independent test."),
     "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),
     "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
 
 # Featured image per page: All in One SEO uses it as the social-share picture.
-FEATURED = {"floor-mats": "91nx5uovuxs", "snow-socks": "snow-socks-urun-resim-2", "bike-rack": "51a3plen6vl", "find-your-size": "snow-socks-urun-resim-2"}
+FEATURED = {"snow-socks-buying-guide": "snow-socks-urun-resim-2", "floor-mats": "91nx5uovuxs", "snow-socks": "snow-socks-urun-resim-2", "bike-rack": "51a3plen6vl", "find-your-size": "snow-socks-urun-resim-2"}
 
 if __name__ == "__main__":
     os.makedirs(f"{S}/build", exist_ok=True)

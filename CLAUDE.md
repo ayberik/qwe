@@ -33,12 +33,15 @@ The owner talks in Turkish; answer in Turkish. The site content is in English.
 | find-your-size | 112 |
 | privacy-policy | 3 |
 | about-us | 162 |
+| snow-socks-buying-guide | 171 |
 
-Menu id 5 is assigned to `primary-menu`. About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
+Menu id 5 is assigned to `primary-menu`; "Buying Guide" (item 173) sits under Snow Socks (item 117). About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does four things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does six things:
+- when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
+- adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email and a customer-service ContactPoint to the AIOSEO Organization schema;
 - adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt;
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
@@ -62,6 +65,13 @@ The owner chose not to publish a phone number.
   - WP Mail SMTP sends through Titan: `smtp.titan.email:465` SSL, user and forced From `info@knkcar.com`. The password is stored only in WordPress.
   - knkcar.com DNS: MX, SPF and DKIM are Titan's, plus `_dmarc` `p=none`. Never overwrite them; use `overwrite:false`.
 - **Caching:** the Hostinger CDN (`hcdn`) is in front of the site. Purge it with `hosting_cdn_purge-cache` if changes do not show.
+
+## Search engines and outreach
+- **IndexNow:** key file `https://knkcar.com/94e0dc506c37f0f3ee7bfc74bf25d3b4.txt` (copy in `knkcar-migration/server/indexnow-key.txt`).
+  - After publishing or changing pages, `POST https://api.indexnow.org/indexnow` with `{"host","key","keyLocation","urlList"}`. The host must be in the allowlist.
+  - Expect 200 or 202. This notifies Bing and others; Google does not use IndexNow.
+- **Google Search Console and Bing Webmaster Tools:** need the owner's Google or Microsoft account. Plan: a Domain property verified with a DNS TXT record (add it with `overwrite:false`), submit `sitemap.xml`, then import into Bing.
+- **Review outreach drafts:** `knkcar-migration/marketing/outreach-emails.md` (target sites, email templates, rules).
 
 ## Status / open items
 - Done at go-live: knkcar.com moved from the old Website Builder site (now kept at

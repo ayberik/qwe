@@ -2,9 +2,69 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+/* 0. Pages built with Divi 5 block markup (created through the API) get Divi's builder settings automatically. */
+add_action( 'save_post_page', function ( $post_id, $post ) {
+	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) return;
+	if ( false === strpos( (string) $post->post_content, 'wp:divi/placeholder' ) ) return;
+	if ( 'on' === get_post_meta( $post_id, '_et_pb_use_builder', true ) ) return;
+	update_post_meta( $post_id, '_et_pb_use_builder', 'on' );
+	update_post_meta( $post_id, '_et_pb_page_layout', 'et_full_width_page' );
+	update_post_meta( $post_id, '_et_pb_show_title', 'off' );
+	update_post_meta( $post_id, '_et_pb_side_nav', 'off' );
+	update_post_meta( $post_id, '_et_pb_built_for_post_type', 'page' );
+}, 10, 2 );
+
+/* Product facts for the three product pages (only facts published on the site). */
+function knk_products() {
+	$brand = array( '@type' => 'Brand', 'name' => 'K&K Auto Accessories' );
+	return array(
+		109 => array(
+			'name'               => 'K&K Snow Socks Pro Series',
+			'image'              => 'https://knkcar.com/wp-content/uploads/2026/11/knk-snow-socks-urun-resim-2-min.jpg',
+			'category'           => 'Tire snow socks (textile traction devices)',
+			'brand'              => $brand,
+			'additionalProperty' => array(
+				array( '@type' => 'PropertyValue', 'name' => 'Certification', 'value' => 'EN 16662-1, DAkkS certified' ),
+				array( '@type' => 'PropertyValue', 'name' => 'Colorado DOT Approved Alternate Traction Device', 'value' => 'Ref #5501-22' ),
+				array( '@type' => 'PropertyValue', 'name' => 'California Vehicle Code', 'value' => 'Complies with CVC Section 605' ),
+				array( '@type' => 'PropertyValue', 'name' => 'SAE class', 'value' => 'Class S (low wheel-well clearance vehicles)' ),
+				array( '@type' => 'PropertyValue', 'name' => 'Sizes', 'value' => 'Medium, Large, XLarge, XXLarge, 3XLarge, 4XLarge' ),
+				array( '@type' => 'PropertyValue', 'name' => 'Maximum speed', 'value' => '25 mph' ),
+			),
+		),
+		108 => array(
+			'name'     => 'K&K Automotive Universal Fit Floor Mats',
+			'image'    => 'https://knkcar.com/wp-content/uploads/2026/11/knk-91nx5uovuxs._ac_sl1500_.jpg',
+			'category' => 'Car floor mats',
+			'brand'    => $brand,
+		),
+		110 => array(
+			'name'     => 'K&K Automotive Cross-Country Trunk Bike Rack',
+			'image'    => 'https://knkcar.com/wp-content/uploads/2026/11/knk-51a3plen6vl.jpg',
+			'category' => 'Trunk-mount bike racks',
+			'brand'    => $brand,
+		),
+	);
+}
+
+add_filter( 'aioseo_schema_output', function ( $graphs ) {
+	if ( ! is_array( $graphs ) || ! is_page() ) return $graphs;
+	$products = knk_products();
+	$id       = get_queried_object_id();
+	if ( empty( $products[ $id ] ) ) return $graphs;
+	$p                 = $products[ $id ];
+	$p['@type']        = 'Product';
+	$p['@id']          = get_permalink( $id ) . '#product';
+	$p['url']          = get_permalink( $id );
+	$p['description']  = wp_strip_all_tags( get_the_excerpt( $id ) );
+	$p['manufacturer'] = array( '@id' => home_url( '/#organization' ) );
+	$graphs[]          = $p;
+	return $graphs;
+}, 20 );
 
 /* 1. Organization schema: postal address + customer-service contact (no phone, by owner's choice). */
 add_filter( 'aioseo_schema_output', function ( $graphs ) {
