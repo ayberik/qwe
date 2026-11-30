@@ -1,6 +1,6 @@
 const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY||process.env.https_proxy}});
-const out=process.argv[2], login=process.argv[3], base='https://frank-lightpink-okapi-62.hostingersite.com';
+const out=process.argv[2], login=process.argv[3], base='https://knkcar.com';
 // mobile
 const m=await b.newContext({...devices['iPhone 13']}); const mp=await m.newPage();
 for(const p of ['/','/snow-socks/']){await mp.goto(base+p,{waitUntil:'networkidle',timeout:60000}).catch(()=>{}); await mp.waitForTimeout(1500); await mp.screenshot({path:`${out}/m-${p.replace(/\W/g,'')||'home'}.png`,fullPage:false}); await mp.evaluate(()=>window.scrollTo(0,900)); await mp.waitForTimeout(800); await mp.screenshot({path:`${out}/m2-${p.replace(/\W/g,'')||'home'}.png`});}

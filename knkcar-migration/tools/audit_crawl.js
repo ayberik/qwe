@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY||process.env.https_proxy}});
-const base='https://frank-lightpink-okapi-62.hostingersite.com'; const out=process.argv[2];
+const base='https://knkcar.com'; const out=process.argv[2];
 const pages=['/','/floor-mats/','/snow-socks/','/bike-rack/','/contact-us/','/find-your-size/','/privacy-policy/','/this-page-does-not-exist-xyz/'];
 const ctx=await b.newContext({viewport:{width:1366,height:900}}); const res={};
 for(const p of pages){const pg=await ctx.newPage(); const reqs=[];

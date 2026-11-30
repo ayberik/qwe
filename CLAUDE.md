@@ -15,7 +15,7 @@ The owner talks in Turkish; answer in Turkish. The site content is in English.
    - Covers plugins, themes, files (read, list, TUS upload), DNS, PHP and one-click login links.
    - Operation catalogue: `npm pack @hostinger/mcp` → `src/core/tools/*.ts`, and the bundled `skills/`.
 2. **Site MCP (Hostinger AI Assistant):** pages, media, menus, SEO, settings, users.
-   - Mint a JWT with `GET /api/hosting/v1/accounts/u171213837/wordpress/31819300/jwt-token`. It returns `token` and `mcp_url`.
+   - Mint a JWT with `GET /api/hosting/v1/accounts/u171213837/wordpress/31823721/jwt-token`. It returns `token` and `mcp_url`.
    - Send the token as `X-Hostinger-JWT-Token` on every MCP request. Tools: `hostinger-ai-discover-abilities`, `-get-ability-info`, `-execute-ability`.
    - Client: `knkcar-migration/tools/wpmcp.mjs`, `ex.mjs`, `exf.mjs`. Run them with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`.
 3. **Settings the MCP cannot write** (post meta, theme options, other options, custom CSS, site icon): use the one-shot plugin in `knkcar-migration/plugin/knk-setup/`.
@@ -50,12 +50,13 @@ Menu id 5 is assigned to `primary-menu`. All contact forms deliver to `info@knkc
   - knkcar.com DNS: MX, SPF and DKIM are Titan's, plus `_dmarc` `p=none`. Never overwrite them; use `overwrite:false`.
 - **Caching:** the Hostinger CDN (`hcdn`) is in front of the site. Purge it with `hosting_cdn_purge-cache` if changes do not show.
 
-## Open items / go-live checklist
-- Connect knkcar.com in hPanel (release it from the old Website Builder site first). Then:
-  - SSL, then Force HTTPS.
-  - Check robots.txt no longer blocks Googlebot.
-  - Scan page content for the old temporary domain.
-  - Add a 301 redirect `/snow-socks-winter` → `/find-your-size/`.
-  - Check www → apex.
-  - Re-test the forms.
-- After go-live: Google Site Kit (Search Console, without a second GA tag); LLMs.txt and Web2Agent in hPanel.
+## Status / open items
+- Done at go-live: knkcar.com moved from the old Website Builder site (now kept at
+  `rotary-powderblue-emu-builder-41.hostingersite.com`) to WordPress; Hostinger lifetime SSL + HTTP→HTTPS redirect on;
+  www → apex; robots.txt allows Google; 301 `/snow-socks-winter(/)` → `/find-your-size/` (Hostinger redirects API);
+  CDN purged. NOTE: disconnecting the domain from the Builder site deleted the `@` SPF and `_dmarc` TXT records —
+  they were restored from `knkcar-migration/server/knkcar-dns-before-golive.json`. Always diff DNS after domain changes.
+- Open: owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
+  Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
+  Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
+  delete the old Builder site after a while.
