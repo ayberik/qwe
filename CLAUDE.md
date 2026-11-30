@@ -52,6 +52,11 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
 The owner chose not to publish a phone number.
 
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
+- Before re-uploading a page with `create_pages.mjs`, run `knkcar-migration/tools/livecheck.mjs <slug>…`. It reports "unchanged" only if the live page still matches `build/<slug>.json`; on "CHANGED", patch the live content instead.
+
+**YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have an "Independent tests" section built from `TFL_TEXT`, `TFL2_DESC` and `VIDEOS_MORE` in `build_site.py`.
+- Only verified facts go there: TFL's article, Jalopnik's write-up, and video titles and channels from YouTube oEmbed. Keep the sponsorship disclosure.
+- YouTube transcripts and the player API are blocked from the cloud container (bot check). Do not try to get around it; ask the owner to paste transcripts instead.
 
 ## Gotchas (learned the hard way)
 - **Divi 5 attributes:** use `{"desktop":{"value":...}}`.
@@ -83,7 +88,8 @@ The owner chose not to publish a phone number.
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
   - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
   - The only missing point is the telephone, which the owner chose not to publish.
-- Open: owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
+- Open: owner to confirm whether two videos show K&K Snow Socks (`gBQJvzmlYvQ` "product assumptions", `b_ldArlzgNE` CyberTruckOne; left off the list until then);
+  owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
   delete the old Builder site after a while.

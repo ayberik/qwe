@@ -293,10 +293,15 @@ def build_snow_socks():
                            text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
                  row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")])],
                 cls="knk-grey", label="Videos"),
-        section([row([col([text('<p class="knk-eyebrow-txt">Independent test</p><h2>Tested by TFL (The Fast Lane)</h2>' + TFL_TEXT,
-                                cls="knk-center knk-section-head"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Independent tests</p><h2>K&amp;K Snow Socks tested on YouTube</h2>',
+                                cls="knk-center knk-section-head")])], cls="knk-narrow"),
+                 row([col([video("aUuV6Yljcx4", cls="knk-video")], "12_24", cls="knk-vcenter"),
+                      col([text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT, cls="knk-feature")], "12_24", cls="knk-vcenter")]),
+                 row([col([text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_DESC
+                                + "<p>Watch this test in the video at the top of this page.</p>", cls="knk-feature"),
+                           text(videos_more_html(), cls="knk-bullets"),
                            button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
-                label="Independent test"),
+                label="Independent tests"),
         section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
         section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
                 + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
@@ -414,6 +419,29 @@ TFL_TEXT = ("<p>In March 2024, TFL (The Fast Lane) tested K&amp;K Snow Socks aga
             "<p><em>Disclosure: K&amp;K Auto Accessories commissioned this comparison.</em></p>"
             f'<p><a href="{TFL_URL}" target="_blank" rel="noopener">Read TFL&rsquo;s test: &ldquo;Snow Socks EXPOSED: Do These Things Really Work?&rdquo;</a></p>')
 
+JALOPNIK_URL = "https://www.jalopnik.com/2052349/snow-chains-socks-winter-tires-compared/"
+TFL2_VIDEO_URL = "https://www.youtube.com/watch?v=sPkM1CL4oGY"
+TFL2_DESC = ("<p>In a second Colorado test, TFL compared snow tires, all-season tires, K&amp;K Snow Socks on two and on all four wheels, "
+             "and snow chains. "
+             f'As <a href="{JALOPNIK_URL}" target="_blank" rel="noopener">Jalopnik reported</a>, acceleration and stopping on snow were best '
+             "with a snow sock on every wheel, ahead of chains and winter tires.</p>")
+TFL2_TEXT = TFL2_DESC + f'<p><a href="{TFL2_VIDEO_URL}" target="_blank" rel="noopener">Watch on YouTube: &ldquo;Snow Tires vs. Chains vs. Snow Socks&rdquo;</a></p>'
+# YouTube videos featuring K&K Snow Socks (titles/channels from YouTube oEmbed; no claims beyond the titles)
+VIDEOS_MORE = [
+    ("95Z9RQkiif0", "The Fast Lane Car", "Crazy Result: Here&rsquo;s How I Turned My Toyota 4Runner Into a Snow BEAST For Cheap!"),
+    ("NpMmu0AliG0", "Sergiu Gabor", "Snow Socks vs Snow Chains: traction test &amp; brake test"),
+    ("K23-10RxGA8", "Kurt of Trades", "Snow Tires vs Snow Socks"),
+    ("-Bo6scp2qR4", "JJ Yosh / Backpacking Kitty", "Car Got Stuck in Snow. Now what?"),
+    ("pvUUBo7lzUg", "ATZ Aram Five", "KnK Automotive Snow Socks for tires &ndash; Review 2023"),
+    ("L81e73_m2Co", "Alexandria Amazon Finds", "K&amp;K Automotive Snow Socks Review"),
+    ("z42jsyleHxw", "Home Cool Gadgets", "K&amp;K Automotive Snow Socks for Tires"),
+    ("IJBmllB0ou4", "K&amp;K Auto Accessories", "K&amp;K Automotive Snow Socks &ndash; Smart Alternative to Snow Chains"),
+]
+def videos_more_html():
+    items = "".join(f'<li><a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{t}</a> &ndash; {c}</li>'
+                    for v, c, t in VIDEOS_MORE)
+    return f"<h3>More videos</h3><ul>{items}</ul><p><em>Some of these videos were sponsored by K&amp;K Auto Accessories.</em></p>"
+
 TD = 'style="border:1px solid #d9d9d9;padding:10px 12px;vertical-align:top"'
 TH = 'style="border:1px solid #d9d9d9;padding:10px 12px;background:#101a6e;color:#fff;text-align:left"'
 
@@ -502,10 +530,12 @@ def build_buying_guide():
         section([row([col([heading("Snow socks vs. snow chains vs. winter tires", "h2", cls="knk-center"), text(compare)])], cls="knk-narrow")],
                 cls="knk-grey", label="Comparison"),
         section([row([col([heading("How to use snow socks", "h2"), text(usage, cls="knk-bullets")])], cls="knk-narrow")], label="Usage"),
-        section([row([col([text('<p class="knk-eyebrow-txt">Independent test</p><h2>Tested by TFL (The Fast Lane)</h2>' + TFL_TEXT
-                                + f'<p>Also reviewed by <a href="{MENSGEAR_URL}" target="_blank" rel="noopener">Men&rsquo;s Gear</a>.</p>',
-                                cls="knk-center knk-section-head")])], cls="knk-narrow")],
-                cls="knk-grey", label="Independent test"),
+        section([row([col([text('<p class="knk-eyebrow-txt">Independent tests</p><h2>Tested by TFL and reviewed on YouTube</h2>',
+                                cls="knk-center knk-section-head"),
+                           text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT + "<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT
+                                + f'<p>K&amp;K Snow Socks were also reviewed by <a href="{MENSGEAR_URL}" target="_blank" rel="noopener">Men&rsquo;s Gear</a>.</p>'
+                                + videos_more_html(), cls="knk-bullets")])], cls="knk-narrow")],
+                cls="knk-grey", label="Independent tests"),
         section([row([col([heading("Why drivers choose K&amp;K Snow Socks", "h2"), text(why, cls="knk-bullets"),
                            button("See K&amp;K Snow Socks", "/snow-socks/", cls="knk-btn", align="left")])], cls="knk-narrow")],
                 label="Why K&K"),

@@ -55,6 +55,7 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
   - `build_site.py`: sayfaları üretir.
   - `wpmcp.mjs`: sitenin Hostinger AI Assistant MCP uç noktası istemcisi.
   - `create_pages.mjs`: sayfaları oluşturur ya da günceller.
+  - `livecheck.mjs`: canlı sayfanın son yüklemeden sonra değişip değişmediğini söyler (ör. Divi'de elle düzenleme).
   - `shot.js` / `mshot.js`: masaüstü ve mobil ekran görüntüsü alır.
 - `plugin/knk-setup/`: Divi sayfa ayarlarını ve tema seçeneklerini bir kez uygulayan geçici eklenti. Çalıştırıldı ve siteden kaldırıldı.
 
@@ -65,11 +66,21 @@ python3 tools/build_site.py
 ```
 
 ```bash
-curl -s https://developers.hostinger.com/api/hosting/v1/accounts/u171213837/wordpress/31819300/jwt-token > jwt.json
+curl -s https://developers.hostinger.com/api/hosting/v1/accounts/u171213837/wordpress/31823721/jwt-token > jwt.json
 ```
+
+Önce canlı sayfaların son yüklemeden beri değişmediğini kontrol edin:
 
 ```bash
-NODE_USE_ENV_PROXY=1 node tools/create_pages.mjs home floor-mats snow-socks bike-rack contact-us snow-socks-winter
+NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node tools/livecheck.mjs snow-socks snow-socks-buying-guide
 ```
 
-Not: Divi Visual Builder'da yapılan elle düzenlemeler, sayfa bu betikle yeniden yüklenirse silinir. Siteyi artık Divi içinden düzenlemek daha doğru olur.
+Hepsi "unchanged" ise yükleyin:
+
+```bash
+NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node tools/create_pages.mjs snow-socks snow-socks-buying-guide
+```
+
+Tüm sayfalar: `home floor-mats snow-socks bike-rack contact-us find-your-size privacy-policy about-us snow-socks-buying-guide`.
+
+Not: Divi Visual Builder'da yapılan elle düzenlemeler, sayfa bu betikle yeniden yüklenirse silinir. `livecheck.mjs` "CHANGED" derse sayfayı yeniden yüklemeyin; canlı içeriği (`pages-get`) değiştirin.
