@@ -1,0 +1,72 @@
+[
+    {
+        "name": "titan1._domainkey",
+        "records": [
+            {
+                "content": "\"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCwJQ27BqIu8hVGQzeWr1GmuSppDxSHWnivEla2YA+M4nbILhjxGJzDjyTGoST07AcDBXKlSR4y5LfO+6U+cfBXFORziAfre/6XO4tZkHExiFlBmN5mHY8ACdxRALtEVO2/4j1MdR0ltuw5RHqDtXEw6P0GDyHd+NcplchnVgBC8wIDAQAB\"",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 300,
+        "type": "TXT"
+    },
+    {
+        "name": "www",
+        "records": [
+            {
+                "content": "www.knkcar.com.cdn.hstgr.net.",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 300,
+        "type": "CNAME"
+    },
+    {
+        "name": "_dmarc",
+        "records": [
+            {
+                "content": "\"v=DMARC1; p=none;\"",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 3600,
+        "type": "TXT"
+    },
+    {
+        "name": "@",
+        "records": [
+            {
+                "content": "knkcar.com.cdn.hstgr.net.",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 300,
+        "type": "ALIAS"
+    },
+    {
+        "name": "@",
+        "records": [
+            {
+                "content": "\"v=spf1 include:spf.titan.email ~all\"",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 3600,
+        "type": "TXT"
+    },
+    {
+        "name": "@",
+        "records": [
+            {
+                "content": "10 mx1.titan.email.",
+                "is_disabled": false
+            },
+            {
+                "content": "20 mx2.titan.email.",
+                "is_disabled": false
+            }
+        ],
+        "ttl": 3600,
+        "type": "MX"
+    }
+]
