@@ -1,0 +1,61 @@
+# knkcar.com: K&K Auto Accessories website (WordPress + Divi 5 on Hostinger)
+
+The owner talks in Turkish; answer in Turkish. The site content is in English.
+
+## Where things are
+- **WordPress install:** Hostinger hosting account `u171213837`, WordPress installation id `31819300`.
+  - Temporary domain: `frank-lightpink-okapi-62.hostingersite.com`. Once knkcar.com is connected, use `knkcar.com`.
+  - Look the installation up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
+- **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is already saved in WordPress).
+- **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
+- **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
+
+## How to reach the site
+1. **Hostinger API:** `https://developers.hostinger.com/...`. The proxy injects the API token, so no key is needed.
+   - Covers plugins, themes, files (read, list, TUS upload), DNS, PHP and one-click login links.
+   - Operation catalogue: `npm pack @hostinger/mcp` → `src/core/tools/*.ts`, and the bundled `skills/`.
+2. **Site MCP (Hostinger AI Assistant):** pages, media, menus, SEO, settings, users.
+   - Mint a JWT with `GET /api/hosting/v1/accounts/u171213837/wordpress/31819300/jwt-token`. It returns `token` and `mcp_url`.
+   - Send the token as `X-Hostinger-JWT-Token` on every MCP request. Tools: `hostinger-ai-discover-abilities`, `-get-ability-info`, `-execute-ability`.
+   - Client: `knkcar-migration/tools/wpmcp.mjs`, `ex.mjs`, `exf.mjs`. Run them with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`.
+3. **Settings the MCP cannot write** (post meta, theme options, other options, custom CSS, site icon): use the one-shot plugin in `knkcar-migration/plugin/knk-setup/`.
+   - Write a `config.json`, upload it with `tools/upload_plugin.sh` (TUS upload; host `srv1281-files.hstgr.io` must be allowed), then deploy with `POST .../websites/{domain}/wordpress/plugins/deploy`.
+   - The plugin deletes its own config after it runs. Deactivate and uninstall it afterwards.
+
+## Pages (Divi 5 block markup, `wp:divi/placeholder` wrapper)
+| Page | WP ID |
+| --- | --- |
+| home | 107 |
+| floor-mats | 108 |
+| snow-socks | 109 |
+| bike-rack | 110 |
+| contact-us | 111 |
+| find-your-size | 112 |
+| privacy-policy | 3 |
+
+Menu id 5 is assigned to `primary-menu`. All contact forms deliver to `info@knkcar.com`.
+
+**Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
+
+## Gotchas (learned the hard way)
+- **Divi 5 attributes:** use `{"desktop":{"value":...}}`.
+  - Columns need `phone` flexType `24_24` and rows need layout `flexWrap: wrap`, or they will not stack on phones.
+  - An empty `{}` is saved as `[]`.
+  - Module schemas are served at `/wp-content/themes/Divi/includes/builder-5/visual-builder/packages/module-library/src/components/<module>/{module.json,conversion-outline.json}`.
+- **Divi CSS cache:** after changing global CSS or theme options, re-save the pages (`pages-update` with the same content) to clear the per-page cache. Otherwise stale CSS is served.
+- **`themes-activate` ability:** it lowercases the stylesheet, so use the Hostinger API `themes/activate` with `{"theme":"Divi"}`.
+- **Responses:** `pages-search` responses are huge; pass `_fields`.
+- **Email:**
+  - WP Mail SMTP sends through Titan: `smtp.titan.email:465` SSL, user and forced From `info@knkcar.com`. The password is stored only in WordPress.
+  - knkcar.com DNS: MX, SPF and DKIM are Titan's, plus `_dmarc` `p=none`. Never overwrite them; use `overwrite:false`.
+- **Caching:** the Hostinger CDN (`hcdn`) is in front of the site. Purge it with `hosting_cdn_purge-cache` if changes do not show.
+
+## Open items / go-live checklist
+- Connect knkcar.com in hPanel (release it from the old Website Builder site first). Then:
+  - SSL, then Force HTTPS.
+  - Check robots.txt no longer blocks Googlebot.
+  - Scan page content for the old temporary domain.
+  - Add a 301 redirect `/snow-socks-winter` → `/find-your-size/`.
+  - Check www → apex.
+  - Re-test the forms.
+- After go-live: Google Site Kit (Search Console, without a second GA tag); LLMs.txt and Web2Agent in hPanel.
