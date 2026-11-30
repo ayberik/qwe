@@ -132,7 +132,7 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
   - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
   - The only missing point is the telephone, which the owner chose not to publish.
-- Open: merge `claude/compassionate-goodall-bubotn` into the repo's default branch (`claude/hostinger-plugin-install-jtsf3y`, which holds only `.claude/`), so new sessions see this runbook and the kit;
+- Open: merge PR https://github.com/ayberik/qwe/pull/1 (`claude/compassionate-goodall-bubotn` into the default branch `claude/hostinger-plugin-install-jtsf3y`, which holds only `.claude/`), so new sessions see this runbook and the kit;
   owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
