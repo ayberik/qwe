@@ -2,6 +2,13 @@
 
 The owner talks in Turkish; answer in Turkish. The site content is in English.
 
+## Working with the owner's boss (not technical)
+The company's boss may give instructions directly, by text or voice, in Turkish.
+- Answer in plain Turkish, without technical terms.
+- Before publishing, say in one or two lines what will change: the page, the old text and the new text. A small text fix can go ahead at once. Removing content, or changing prices, product claims, DNS, email, plugins or security, needs a clear "evet" first.
+- After publishing, send a phone and a desktop screenshot of the changed part.
+- If a request is unclear, ask one short question instead of guessing.
+
 ## Where things are
 - **WordPress install:** live on **https://knkcar.com** since 30 Nov 2026. Hostinger hosting account `u171213837`, WordPress installation id `31823721`.
   - The old id `31819300` and the temporary domain `frank-lightpink-okapi-62.hostingersite.com` are retired.
@@ -97,7 +104,8 @@ The owner chose not to publish a phone number.
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
   - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
   - The only missing point is the telephone, which the owner chose not to publish.
-- Open: owner to check the TFL numbers against the video;
+- Open: merge `claude/compassionate-goodall-bubotn` into the repo's default branch (`claude/hostinger-plugin-install-jtsf3y`, which holds only `.claude/`), so new sessions see this runbook and the kit;
+  owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   do not add a second Google Analytics tag (`G-92FV7FDJ3C` is already in Divi's head code); hPanel LLMs.txt "Check validity" + Web2Agent;
