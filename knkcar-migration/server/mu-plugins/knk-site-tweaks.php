@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, and the YouTube video strip. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.5.0
+ * Version: 1.6.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -385,7 +385,8 @@ add_action( 'wp_head', function () {
 		. '</style>' . "\n";
 }, 110 );
 
-/* 7. YouTube video strip and click-to-play video cards (any page whose content has class "knk-vc").
+/* 7. Sliders (class "knk-vc"): the YouTube video strip, the infographics slider (knk-vc--2, images open in a
+      lightbox) and the customer review slider (knk-vc--reviews); plus click-to-play video cards.
       Cards show a local thumbnail; YouTube loads only when a visitor clicks (privacy-friendly youtube-nocookie.com).
       A card without data-yt simply opens YouTube in a new tab (for videos whose owner turned embedding off). */
 add_action( 'wp_footer', function () {
@@ -411,8 +412,16 @@ add_action( 'wp_footer', function () {
 .knk-vc p.knk-vc__title{margin:10px 0 2px;padding:0;font:700 15px/1.35 'DM Sans',sans-serif;color:#1d1e20;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .knk-vc p.knk-vc__meta{margin:0;padding:0;font:500 13px/1.4 'DM Sans',sans-serif;color:#5d6478}
 p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
+.knk-vc.knk-vc--2 .knk-vc__item{flex-basis:calc((100% - 18px)/2)}
+.knk-vc .knk-zoom{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.knk-vc .knk-zoom img{width:100%;height:100%;object-fit:contain;display:block}
+.knk-vc.knk-vc--reviews .knk-vc__track{align-items:flex-start}
+.knk-vc .knk-review-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.knk-lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(10,14,40,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.knk-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.knk-lb .knk-lb__x{position:absolute;top:10px;right:16px;font:400 40px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 @media (max-width:980px){.knk-vc .knk-vc__item{flex-basis:calc((100% - 18px)/2)}}
-@media (max-width:600px){.knk-vc .knk-vc__bar{display:none}.knk-vc .knk-vc__item{flex-basis:82%}.knk-vc .knk-vc__track{gap:12px}}
+@media (max-width:600px){.knk-vc .knk-vc__bar{display:none}.knk-vc .knk-vc__item,.knk-vc.knk-vc--2 .knk-vc__item{flex-basis:86%}.knk-vc .knk-vc__track{gap:12px}}
 </style>
 <script>
 (function () {
@@ -431,6 +440,22 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 		m.className = 'knk-vc__media is-playing';
 		var t = (a.getAttribute('aria-label') || 'YouTube video').replace(/"/g, '&quot;');
 		m.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" title="' + t + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+	});
+	document.addEventListener('click', function (e) {
+		var z = e.target && e.target.closest ? e.target.closest('.knk-zoom') : null;
+		if (!z) return;
+		e.preventDefault();
+		var o = document.createElement('div'), small = z.querySelector('img');
+		o.className = 'knk-lb'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+		o.innerHTML = '<img alt=""><button type="button" class="knk-lb__x" aria-label="Close">&times;</button>';
+		o.querySelector('img').src = z.getAttribute('href');
+		o.querySelector('img').alt = small ? small.alt : '';
+		function key(ev) { if (ev.key === 'Escape') close(); }
+		function close() { if (o.parentNode) o.parentNode.removeChild(o); document.removeEventListener('keydown', key); z.focus(); }
+		o.addEventListener('click', close);
+		document.addEventListener('keydown', key);
+		document.body.appendChild(o);
+		o.querySelector('.knk-lb__x').focus();
 	});
 	var strips = document.querySelectorAll('.knk-vc');
 	for (var i = 0; i < strips.length; i++) (function (vc) {

@@ -320,12 +320,12 @@ def build_snow_socks():
                            text(owner_videos_html() + videos_more_html(), cls="knk-bullets"),
                            button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
                 label="Tests and reviews"),
-        section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
-        section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
-                + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
-        section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_toggles)], cls="knk-narrow")], anchor="tire-sizes", label="Tire sizes"),
+        section([row([col([code(gallery_slider_html(gallery))])])], cls="knk-grey", label="Infographics"),
         section([row([col([heading("Frequently Asked Questions", "h2", cls="knk-center")] + [toggle(q, a, cls="knk-toggle") for q, a in faq])], cls="knk-narrow")],
-                cls="knk-grey", anchor="faq", label="FAQ"),
+                anchor="faq", label="FAQ"),
+        section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
+                + [row([col([code(review_slider_html(reviews))])])], cls="knk-grey", anchor="reviews", label="Reviews"),
+        section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_toggles)], cls="knk-narrow")], anchor="tire-sizes", label="Tire sizes"),
         contact_section("knk_snowsocks_form"),
     )
 
@@ -469,6 +469,29 @@ def video_strip_html():
             '<button type="button" class="knk-vc__nav" data-dir="1" aria-label="Next videos">&#8250;</button></div>'
             f'<div class="knk-vc__track">{cards}</div></div>'
             '<p class="knk-vc__note">Videos marked sponsored were paid for by K&amp;K Auto Accessories.</p>')
+
+def _strip(label, items_html, mod=""):
+    """Horizontal slider shell shared by the image and review sliders (CSS/JS in the mu-plugin, class knk-vc)."""
+    return (f'<div class="knk-vc {mod}" role="region" aria-label="{label}"><div class="knk-vc__bar">'
+            '<button type="button" class="knk-vc__nav" data-dir="-1" aria-label="Previous">&#8249;</button>'
+            '<button type="button" class="knk-vc__nav" data-dir="1" aria-label="Next">&#8250;</button></div>'
+            f'<div class="knk-vc__track">{items_html}</div></div>')
+
+def gallery_slider_html(gallery):
+    items = ""
+    for g, alt in gallery:
+        big, full = M(g, "large"), M(g, None)
+        items += (f'<div class="knk-vc__item"><a class="knk-zoom" href="{full["src"]}">'
+                  f'<img src="{big["src"]}" alt="{H.escape(alt)}" loading="lazy"></a></div>')
+    return _strip("K&amp;K Snow Socks infographics", items, "knk-vc--2")
+
+def review_slider_html(reviews):
+    items = "".join(
+        f'<div class="knk-vc__item"><div class="knk-review knk-review-card"><p class="knk-stars">★★★★★</p><h4>{H.escape(r["title"])}</h4>'
+        f'<p class="knk-review-body">{H.escape(r["body"])}</p>'
+        f'<p class="knk-review-meta"><strong>{H.escape(r["name"])}</strong><br>{H.escape(r["meta"])}</p></div></div>'
+        for r in reviews)
+    return _strip("Customer reviews", items, "knk-vc--reviews")
 
 def single_video_html(v, title):
     return f'<div class="knk-vc knk-vc--single">{_yt_media(v, title)}</div>'
