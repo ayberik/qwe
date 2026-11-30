@@ -35,7 +35,7 @@ The owner talks in Turkish; answer in Turkish. The site content is in English.
 | about-us | 162 |
 | snow-socks-buying-guide | 171 |
 
-Menu id 5 is assigned to `primary-menu`; "Buying Guide" (item 173) sits under Snow Socks (item 117). About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
+Menu id 5 is assigned to `primary-menu`. The Snow Socks dropdown (item 117) holds "K&K Snow Socks" (item 189, the product page) and "Snow Socks Buying Guide" (item 173); the owner found a dropdown with only the guide confusing. About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
