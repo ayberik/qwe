@@ -297,9 +297,10 @@ def build_snow_socks():
                                 cls="knk-center knk-section-head")])], cls="knk-narrow"),
                  row([col([video("aUuV6Yljcx4", cls="knk-video")], "12_24", cls="knk-vcenter"),
                       col([text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT, cls="knk-feature")], "12_24", cls="knk-vcenter")]),
-                 row([col([text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_DESC
+                 row([col([text(tfl_results_html(), cls="knk-feature"),
+                           text("<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_DESC
                                 + "<p>Watch this test in the video at the top of this page.</p>", cls="knk-feature"),
-                           text(videos_more_html(), cls="knk-bullets"),
+                           text(owner_videos_html() + videos_more_html(), cls="knk-bullets"),
                            button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
                 label="Tests and reviews"),
         section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
@@ -413,9 +414,11 @@ def build_about():
 # ---------------------------------------------------------------- SNOW SOCKS BUYING GUIDE
 TFL_URL = "https://tflcar.com/2024/03/snow-socks-braking-acceleration-durability-test/"
 MENSGEAR_URL = "https://mensgear.net/kk-auto-accessories-snow-socks-pro-series/"
-TFL_TEXT = ("<p>In March 2024, TFL (The Fast Lane) tested K&amp;K Snow Socks against Goodyear and ISSE textile snow chains "
-            "and AutoSock snow socks on snow, ice and pavement in the Colorado Rockies, including a durability run on a mountain road. "
-            "TFL rated K&amp;K Snow Socks the best performers of the group.</p>"
+TFL_TEXT = ("<p>In March 2024, TFL (The Fast Lane) tested K&amp;K Snow Socks against AutoSock snow socks and ISSE and Goodyear textile snow chains. "
+            "The test car was a Ford Bronco Sport (AWD) on severe-snow (3PMSF) rated Falken Wildpeak A/T3W all-terrain tires, on hard-packed snow "
+            "in the Colorado mountains at about 10,000 ft.</p>"
+            "<p>TFL measured braking from 25 mph on a downhill slope, acceleration uphill, and durability on a 15-minute round trip over a winding "
+            "mountain road with snow, slush and pavement. TFL rated K&amp;K Snow Socks the best performers of the group.</p>"
             "<p><em>Disclosure: K&amp;K Auto Accessories commissioned this comparison.</em></p>"
             f'<p><a href="{TFL_URL}" target="_blank" rel="noopener">Read TFL&rsquo;s test: &ldquo;Snow Socks EXPOSED: Do These Things Really Work?&rdquo;</a></p>')
 
@@ -423,10 +426,38 @@ TFL2_VIDEO_URL = "https://www.youtube.com/watch?v=sPkM1CL4oGY"
 TFL2_DESC = ("<p>In a second Colorado test, TFL compared snow tires, all-season tires, K&amp;K Snow Socks on two and on all four wheels, "
              "and snow chains.</p>")
 TFL2_TEXT = TFL2_DESC + f'<p><a href="{TFL2_VIDEO_URL}" target="_blank" rel="noopener">Watch on YouTube: &ldquo;Snow Tires vs. Chains vs. Snow Socks&rdquo;</a></p>'
-# YouTube videos featuring K&K Snow Socks (titles/channels from YouTube oEmbed; no claims beyond the titles)
+# TFL results and owner-video summaries: supplied by the owner (Gemini summary of the videos, 2026-11-30); titles/channels checked with oEmbed.
+def tfl_results_html():
+    rows = [["<strong>K&amp;K Snow Socks Pro Series</strong>", "<strong>77.3 ft</strong>", "10.28 s", "<strong>Good</strong>"],
+            ["AutoSock", "92.1 ft", "<strong>10.05 s</strong>", "OK"],
+            ["ISSE Classic", "101.2 ft", "11.55 s", "OK"],
+            ["Tires only", "168.7 ft", "12.33 s", "&ndash;"],
+            ["Goodyear Textile Snow Chains", "229.0 ft", "13.72 s", "Poor"]]
+    return ("<h3>TFL test results</h3>"
+            + _table_compact(["", "Braking from 25 mph", "Uphill acceleration", "Durability"], rows)
+            + "<p>Shorter distances and times are better. K&amp;K Snow Socks stopped in the shortest distance: 14.8 ft shorter than AutoSock "
+              "and 91.4 ft shorter than the tires alone. AutoSock accelerated 0.23 s quicker. K&amp;K was the only set rated Good for durability.</p>")
+
+OWNER_VIDEOS = [
+    ("b_ldArlzgNE", "CyberTruckOne", "Tesla Model Y", "",
+     "On a steep, snow-packed hill in Eldorado Canyon near Boulder, Colorado, an AWD Tesla Model Y on all-season tires could not pull away "
+     "from a stop, even in Slip Start mode. With K&amp;K Snow Socks on all four wheels, it pulled away and climbed easily, even from a stop "
+     "on the steepest part of the hill. Each sock took under two minutes to fit."),
+    ("K23-10RxGA8", "Kurt of Trades", "Subaru Impreza on Blizzak winter tires", "",
+     "K&amp;K Snow Socks went over Bridgestone Blizzak winter tires on an AWD Subaru Impreza. The host expected little difference, but braking "
+     "downhill on a steep, icy driveway was better with the socks than on the winter tires alone. All four took about five minutes to fit, "
+     "and the socks showed no tears or wear afterwards."),
+    ("3GXuwGxZDaI", "Gen X Jefferson", "Rear-wheel-drive Toyota 4Runner", " (not sponsored)",
+     "The owner bought K&amp;K Snow Socks (3XLarge) for the rear wheels on a truck-driver friend&rsquo;s advice and reports great grip on snowy roads."),
+]
+def owner_videos_html():
+    items = "".join(f'<li><strong>{car}</strong> &ndash; <a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{ch}</a>{note}: {body}</li>'
+                    for v, ch, car, note, body in OWNER_VIDEOS)
+    return f"<h3>Real-world videos</h3><ul>{items}</ul>"
+
+# More YouTube videos featuring K&K Snow Socks (titles/channels from YouTube oEmbed; no claims beyond the titles)
 VIDEOS_MORE = [
     ("95Z9RQkiif0", "The Fast Lane Car", "Crazy Result: Here&rsquo;s How I Turned My Toyota 4Runner Into a Snow BEAST For Cheap!"),
-    ("K23-10RxGA8", "Kurt of Trades", "Snow Tires vs Snow Socks"),
     ("-Bo6scp2qR4", "JJ Yosh / Backpacking Kitty", "Car Got Stuck in Snow. Now what?"),
     ("pvUUBo7lzUg", "ATZ Aram Five", "KnK Automotive Snow Socks for tires &ndash; Review 2023"),
     ("L81e73_m2Co", "Alexandria Amazon Finds", "K&amp;K Automotive Snow Socks Review"),
@@ -445,6 +476,15 @@ def _table(headers, rows):
     h = "".join(f"<th {TH}>{x}</th>" for x in headers)
     b = "".join("<tr>" + "".join(f"<td {TD}>{c}</td>" for c in r) + "</tr>" for r in rows)
     return (f'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px">'
+            f'<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
+
+def _table_compact(headers, rows):
+    """Small table that fits a phone: no minimum width, tighter cells."""
+    td = 'style="border:1px solid #d9d9d9;padding:8px 6px;vertical-align:top"'
+    th = 'style="border:1px solid #d9d9d9;padding:8px 6px;background:#101a6e;color:#fff;text-align:left"'
+    h = "".join(f"<th {th}>{x}</th>" for x in headers)
+    b = "".join("<tr>" + "".join(f"<td {td}>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return (f'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.35">'
             f'<thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
 
 def build_buying_guide():
@@ -507,7 +547,9 @@ def build_buying_guide():
          "you can use either axle; installing snow socks on all four tires gives the most traction.</p>"),
         ("Do snow socks fit low-clearance cars like Subaru or Tesla?",
          "<p>Yes. K&amp;K Snow Socks are SAE Class S traction devices, compatible with low or restricted wheel-well clearance vehicles such as "
-         "Subaru, Tesla and performance vehicles.</p>"),
+         "Subaru, Tesla and performance vehicles.</p>"
+         "<p>In a CyberTruckOne video, an AWD Tesla Model Y on all-season tires could not pull away on a steep, snow-packed hill; "
+         "with K&amp;K Snow Socks on all four wheels it climbed easily.</p>"),
         ("Are snow socks safe with ABS and stability control?",
          "<p>Yes. K&amp;K Snow Socks are compatible with ABS, ASR, ESC, ESP and TCS and do not damage the vehicle&rsquo;s electronic stability "
          "and brake systems.</p>"),
@@ -528,9 +570,10 @@ def build_buying_guide():
         section([row([col([heading("How to use snow socks", "h2"), text(usage, cls="knk-bullets")])], cls="knk-narrow")], label="Usage"),
         section([row([col([text('<p class="knk-eyebrow-txt">Tests and reviews</p><h2>Tested by TFL and reviewed on YouTube</h2>',
                                 cls="knk-center knk-section-head"),
-                           text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT + "<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT
+                           text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT + tfl_results_html()
+                                + "<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT
                                 + f'<p>K&amp;K Snow Socks were also reviewed by <a href="{MENSGEAR_URL}" target="_blank" rel="noopener">Men&rsquo;s Gear</a>.</p>'
-                                + videos_more_html(), cls="knk-bullets")])], cls="knk-narrow")],
+                                + owner_videos_html() + videos_more_html(), cls="knk-bullets")])], cls="knk-narrow")],
                 cls="knk-grey", label="Tests and reviews"),
         section([row([col([heading("Why drivers choose K&amp;K Snow Socks", "h2"), text(why, cls="knk-bullets"),
                            button("See K&amp;K Snow Socks", "/snow-socks/", cls="knk-btn", align="left")])], cls="knk-narrow")],
