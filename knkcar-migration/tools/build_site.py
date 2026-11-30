@@ -137,7 +137,9 @@ def build_home():
         section([row([col([text(intro, cls="knk-intro")])], cls="knk-narrow")] + cols(card_cols, 3, colcls="knk-card"), cls="knk-grey", label="Products"),
         section([row([col([text('<p class="knk-eyebrow-txt">Fitment Tool</p><h2>Find Your Snow Socks Size</h2>' + SIZE_INTRO, cls="knk-center knk-section-head")])], cls="knk-narrow"),
                  row([col([code(SIZE_FINDER)])]),
-                 row([col([button("View All Size Charts", "/find-your-size/", cls="knk-btn knk-btn--red")])])],
+                 row([col([button("View All Size Charts", "/find-your-size/", cls="knk-btn knk-btn--red")])]),
+                 row([col([text('<p style="text-align:center;margin-top:6px">New to snow socks? <a href="/snow-socks-buying-guide/" '
+                                'style="color:#fff;text-decoration:underline;font-weight:700">Read the Snow Socks Buying Guide</a></p>')])])],
                 cls="knk-navy", anchor="find-your-size", label="Find your size"),
         section([row([col([image(M("autocare-logo"), "Auto Care Association"), heading("Proud member of the<br>Auto Care Association", "h3", cls="knk-caption")], "10_24"),
                       col([image(M("aapex-expo"), "AAPEX Expo")], "14_24")], cls="knk-partners")], label="Partners"),
@@ -604,13 +606,13 @@ def build_contact():
 PAGES = {
     "home": ("Home", build_home, "K&K Auto Accessories - Premium Car Accessories, Snow Socks", "Stay Safe on Winter Roads with Snow Socks For Tire. Introducing Our Luxury Car Floor Mat Designed to Elevate the Quality of Your Car. Shop now!"),
     "floor-mats": ("Floor Mats", build_floor_mats, "K&K Automotive Universal Fit Floor Mats", "K&K Automotive Universal Fit Floor Mats. Any model, one solution: all-weather, trim-to-fit car floor mats with anti-slip backing."),
-    "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction Solutions", "Discover the best alternative traction devices for winter driving with our snow socks. Easy to install and remove, these products ensure safety during snow storms. Perfect for your car"),
+    "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction", "K&K Snow Socks: an EN 16662-1 certified, Colorado DOT-approved alternative to snow chains. Fits low-clearance cars and goes on in about 5 minutes."),
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
     "about-us": ("About Us", build_about, "About Us", "K&K Auto Accessories: 40 years of excellence in design and manufacturing. Snow socks, floor mats and bike racks sold in more than 20 countries."),
-    "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Snow Socks Buying Guide: How to Choose the Best Snow Socks for Your Tires", "How to choose snow socks for your tires: certification and legal acceptance, sizing, low-clearance cars, snow socks vs. chains vs. winter tires, and real-world snow tests."),
+    "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Best Snow Socks for Tires: Buying Guide", "How to choose snow socks for your tires: certification, sizing, low-clearance cars, socks vs. chains vs. winter tires, and TFL test results."),
     "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),
-    "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
+    "find-your-size": ("Find Your Size", build_find_your_size, "Snow Socks Size Chart & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
 
 # Featured image per page: All in One SEO uses it as the social-share picture.

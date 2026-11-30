@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.2.1
+ * Version: 1.2.2
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -82,6 +82,14 @@ add_filter( 'aioseo_schema_output', function ( $graphs ) {
 			'addressCountry'  => 'US',
 		);
 		if ( empty( $node['email'] ) ) $node['email'] = 'info@knkcar.com';
+		// Official profiles, so search engines and AI tools connect the brand across sites.
+		$profiles        = array(
+			'https://www.facebook.com/profile.php?id=100090759360831',
+			'https://twitter.com/knk_accessories',
+			'https://www.instagram.com/knk_accessory',
+			'https://www.youtube.com/@knkautoaccessories',
+		);
+		$node['sameAs'] = array_values( array_unique( array_merge( isset( $node['sameAs'] ) ? (array) $node['sameAs'] : array(), $profiles ) ) );
 		$node['contactPoint'] = array(
 			'@type'       => 'ContactPoint',
 			'contactType' => 'customer service',

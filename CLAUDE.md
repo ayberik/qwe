@@ -42,7 +42,7 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
 **Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does six things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
-- adds the postal address, email and a customer-service ContactPoint to the AIOSEO Organization schema;
+- adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
 - adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt;
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
 - marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`.
@@ -81,6 +81,8 @@ The owner chose not to publish a phone number.
 - **Google Search Console and Bing Webmaster Tools:** they use the owner's Google or Microsoft account.
   - The Domain property's `google-site-verification=…` TXT record is on `@`, next to SPF (added 2026-11-30 with `overwrite:false`). Keep it, or the property loses verification.
   - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). The site was imported into Bing Webmaster Tools the same day.
+  - Bing URL Inspection (2026-11-30): the buying guide is indexed. A spoofed `bingbot` user agent gets 403 and a spoofed `GPTBot` gets 429 from hcdn; that is the CDN's fake-bot filter, not a block on the real crawlers. OAI-SearchBot, ChatGPT-User, PerplexityBot and ClaudeBot get 200.
+  - Bing limits: titles at most 70 characters including " - K&K Auto Accessories" (23), meta descriptions 25–160. All pages were checked on 2026-11-30.
   - Neither account is reachable from here. Work from the owner's screenshots or exports (Performance queries, Pages report, Enhancements, Bing Site Scan).
   - The 6 known old paths (/, /snow-socks, /floor-mats, /bike-rack, /contact-us, /snow-socks-winter) all resolve. Other old URLs are unknown: get the old sitemap from the owner, or watch the 404s in the Pages report.
 - **Review outreach drafts:** `knkcar-migration/marketing/outreach-emails.md` (target sites, email templates, rules).
