@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: K&K site tweaks
- * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.2.2
+ * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, and the tire size finder. Source: knkcar-migration kit (GitHub ayberik/qwe).
+ * Version: 1.3.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -233,3 +233,141 @@ add_action( 'wp_footer', function () {
 </script>
 	<?php
 }, 99 );
+
+/* 5. Tire size finder (replaces the knksnowsocks.com iframe). A page shows it wherever its content has <div class="knk-sf"></div>.
+      Same rule as knksnowsocks.com: the tire's circumference in mm decides the size (checked against it on 2026-11-30). */
+function knk_sf_data() {
+	return array(
+		'metric' => array( 'width' => array( 155, 165, 175, 185, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335, 345, 355, 375, 385, 405 ), 'aspect' => array( 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95 ), 'rim' => array( 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 ) ),
+		'inch' => array( 'diameter' => array( 21, 22, 23, 24, 24.5, 25, 26, 27, 27.5, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42 ), 'width' => array( 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5 ), 'rim' => array( 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 ) ),
+		'max' => 2859.95,
+		'contact' => '/contact-us/',
+		'sizes' => array(
+			array( 'code' => 'XS', 'name' => 'X-Small', 'min' => 1619.3, 'amazon' => 'https://www.amazon.com/dp/B0CTLTDJTT?th=1', 'walmart' => '', 'chart' => '' ),
+			array( 'code' => 'S', 'name' => 'Small', 'min' => 1719.85, 'amazon' => 'https://www.amazon.com/dp/B0CTLPWDVT?maas=maas_adg_ECBFFF96A99FB27116B49D1D793F3CCB_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => '', 'chart' => '' ),
+			array( 'code' => 'M', 'name' => 'Medium', 'min' => 1880.1, 'amazon' => 'https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0', 'chart' => '/wp-content/uploads/2026/11/knk-m-web-red-scaled.jpg' ),
+			array( 'code' => 'L', 'name' => 'Large', 'min' => 2019.85, 'amazon' => 'https://www.amazon.com/dp/B0BH8CKBZS?maas=maas_adg_4B2D88173D860C0B4A7631B30790EA1B_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_zsyu4_u0vc9gi_DF8373C1DFDC4791A01A9766EC195F84&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F1144748728%3FselectedSellerId%3D101114559%26selectedOfferId%3DDF8373C1DFDC4791A01A9766EC195F84', 'chart' => '/wp-content/uploads/2026/11/knk-l-web-red-scaled.jpg' ),
+			array( 'code' => 'XL', 'name' => 'X-Large', 'min' => 2169.9, 'amazon' => 'https://www.amazon.com/dp/B0BH87DFPJ?maas=maas_adg_B1E95DB59B465A8BB1CFE435BB0669C2_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_9tkk8_dvbvz1z_5BF0CBE273594021A028D2BBB99A6358&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2065134182%3FselectedSellerId%3D101114559%26selectedOfferId%3D5BF0CBE273594021A028D2BBB99A6358', 'chart' => '/wp-content/uploads/2026/11/knk-xl-web-red-scaled.jpg' ),
+			array( 'code' => 'XXL', 'name' => 'XX-Large', 'min' => 2322.45, 'amazon' => 'https://www.amazon.com/dp/B0BH8Q2BJ2?maas=maas_adg_D9933EDAFA35D3E0E8AAC26E22CF2043_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_3bud7_1zif9l7_B2AE915B4E60496280F8211D82EA8A30&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2400084369%3FselectedSellerId%3D101114559%26selectedOfferId%3DB2AE915B4E60496280F8211D82EA8A30', 'chart' => '/wp-content/uploads/2026/11/knk-xxl-web-red-scaled.jpg' ),
+			array( 'code' => '3XL', 'name' => '3X-Large', 'min' => 2460.05, 'amazon' => 'https://www.amazon.com/dp/B0CJ9W89GC?maas=maas_adg_F145A75C0D56C342C59D91EFAAB98666_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_e0txz_l9elmp9_A95285AFF0643C35B1C4A2BF91DC7FEC&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5116640957%3FselectedSellerId%3D101114559%26selectedOfferId%3DA95285AFF0643C35B1C4A2BF91DC7FEC', 'chart' => '/wp-content/uploads/2026/11/knk-3xl-web-red-scaled.jpg' ),
+			array( 'code' => '4XL', 'name' => '4X-Large', 'min' => 2669.9, 'amazon' => 'https://www.amazon.com/dp/B0DGTJJXS8?maas=maas_adg_F49E62853E14F47A61AE7BEA08195856_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_28mig_kjheud0_D651161AB9DB37709507700819A82ACF&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F11804120854%3FselectedSellerId%3D101114559%26selectedOfferId%3DD651161AB9DB37709507700819A82ACF', 'chart' => '/wp-content/uploads/2026/11/knk-4xl-web-red-scaled.jpg' ),
+		),
+	);
+}
+add_action( 'wp_footer', function () {
+	if ( ! is_singular() ) return;
+	$post = get_queried_object();
+	if ( ! ( $post instanceof WP_Post ) || false === strpos( (string) $post->post_content, 'knk-sf' ) ) return;
+	?>
+<style>
+.knk-sf{max-width:760px;margin:0 auto;text-align:left}
+.knk-sf .knk-sf__card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 8px 28px rgba(0,0,0,.18);color:#1d1e20;font-family:'DM Sans',sans-serif}
+.knk-sf .knk-sf__card p{color:#1d1e20;margin:0;padding:0}
+.knk-sf .knk-sf__modes{display:flex;gap:8px;margin-bottom:16px}
+.knk-sf .knk-sf__mode{flex:1;border:2px solid #dfe3ee;background:#f4f6fb;border-radius:10px;padding:10px 6px;font:700 15px 'DM Sans',sans-serif;color:#101a6e;cursor:pointer;line-height:1.3}
+.knk-sf .knk-sf__mode small{display:block;font-weight:500;color:#5d6478;font-size:12px}
+.knk-sf .knk-sf__mode.is-on{border-color:#101a6e;background:#101a6e;color:#fff}
+.knk-sf .knk-sf__mode.is-on small{color:#cfd5ff}
+.knk-sf .knk-sf__fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.knk-sf .knk-sf__fields[hidden]{display:none}
+.knk-sf .knk-sf__fields label{display:flex;flex-direction:column;gap:6px;font:600 13px 'DM Sans',sans-serif;color:#5d6478}
+.knk-sf .knk-sf__fields select{height:48px;border:2px solid #dfe3ee;border-radius:10px;padding:0 10px;font:700 17px 'DM Sans',sans-serif;color:#1d1e20;background:#fff;width:100%}
+.knk-sf .knk-sf__fields select:focus{border-color:#101a6e;outline:none}
+.knk-sf .knk-sf__card p.knk-sf__tire{margin:14px 0 12px;font-size:15px;color:#5d6478}
+.knk-sf .knk-sf__tire b{color:#101a6e;font-size:20px;letter-spacing:.5px}
+.knk-sf .knk-sf__tire b.is-example{color:#9aa3b8}
+.knk-sf .knk-sf__go{width:100%;height:54px;border:0;border-radius:10px;background:#d7262e;color:#fff;font:700 18px 'DM Sans',sans-serif;cursor:pointer}
+.knk-sf .knk-sf__go:hover{opacity:.92}
+.knk-sf .knk-sf__card p.knk-sf__msg{color:#d7262e;font-weight:600;margin-top:8px}
+.knk-sf .knk-sf__result{margin-top:20px;border-top:1px solid #dfe3ee;padding-top:16px}
+.knk-sf .knk-sf__result:empty{display:none}
+.knk-sf .knk-sf__card p.knk-sf__label{color:#5d6478;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.knk-sf .knk-sf__card p.knk-sf__size{margin:4px 0 12px;font:400 32px 'Krona One','DM Sans',sans-serif;color:#101a6e;line-height:1.2}
+.knk-sf .knk-sf__card p.knk-sf__size--none{font-size:20px}
+.knk-sf .knk-sf__scale{display:flex;gap:4px;margin:0 0 14px}
+.knk-sf .knk-sf__scale span{flex:1;text-align:center;padding:6px 0;border-radius:6px;background:#eef1f7;font:700 13px 'DM Sans',sans-serif;color:#5d6478}
+.knk-sf .knk-sf__scale span.is-on{background:#d7262e;color:#fff}
+.knk-sf .knk-sf__card p.knk-sf__more{margin-top:6px;font-size:15px}
+.knk-sf .knk-sf__card a{color:#d7262e;text-decoration:underline;font-weight:600}
+.knk-sf .knk-sf__card .knk-buy a{text-decoration:none;color:#fff}
+@media (max-width:600px){.knk-sf .knk-sf__card{padding:16px}.knk-sf .knk-sf__fields{gap:6px}.knk-sf .knk-sf__fields select{font-size:16px;padding:0 6px}.knk-sf .knk-sf__card p.knk-sf__size{font-size:26px}.knk-sf .knk-sf__scale span{font-size:11px}}
+</style>
+<script>
+window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES ); ?>;
+(function () {
+	var D = window.KNK_SF; if (!D) return;
+	function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+	function field(id, label, list) {
+		var h = '<label for="' + id + '">' + label + '<select id="' + id + '"><option value="">Select</option>';
+		for (var i = 0; i < list.length; i++) h += '<option value="' + list[i] + '">' + list[i] + '</option>';
+		return h + '</select></label>';
+	}
+	function sizeFor(c) {
+		if (c < D.sizes[0].min || c >= D.max) return null;
+		var hit = null;
+		for (var i = 0; i < D.sizes.length; i++) if (c >= D.sizes[i].min) hit = D.sizes[i];
+		return hit;
+	}
+	function resultHtml(s, t) {
+		var scale = '';
+		for (var i = 0; i < D.sizes.length; i++) scale += '<span' + (D.sizes[i].code === s.code ? ' class="is-on"' : '') + '>' + D.sizes[i].code + '</span>';
+		return '<p class="knk-sf__label">Your K&amp;K Snow Socks size for ' + esc(t) + '</p>' +
+			'<p class="knk-sf__size">' + esc(s.name) + '</p>' +
+			'<div class="knk-sf__scale" aria-hidden="true">' + scale + '</div>' +
+			'<div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon" href="' + esc(s.amazon) + '" target="_blank" rel="noopener sponsored">Buy on Amazon</a>' +
+			(s.walmart ? '<a class="knk-buy__btn knk-buy__btn--walmart" href="' + esc(s.walmart) + '" target="_blank" rel="noopener sponsored">Buy on Walmart</a>' : '') + '</div>' +
+			(s.chart ? '<p class="knk-sf__more"><a href="' + esc(s.chart) + '" target="_blank" rel="noopener">See all tire sizes that fit ' + esc(s.name) + '</a></p>'
+				: '<p class="knk-sf__more">' + esc(s.name) + ' is sold on Amazon.</p>');
+	}
+	function noneHtml(t) {
+		return '<p class="knk-sf__size knk-sf__size--none">We couldn&rsquo;t find a size for this tire</p>' +
+			'<p>' + esc(t) + ' is outside the range of our snow sock sizes. Please double-check your tire size, or <a href="' + esc(D.contact) + '">contact us</a> and we&rsquo;ll help you choose.</p>';
+	}
+	function build(root, n) {
+		var p = 'knk-sf-' + n + '-', mode = 'metric', examples = { metric: ['205', '55', '16'], inch: ['33', '12.5', '15'] };
+		root.innerHTML = '<div class="knk-sf__card">' +
+			'<div class="knk-sf__modes" role="group" aria-label="Tire size format">' +
+			'<button type="button" class="knk-sf__mode is-on" data-mode="metric" aria-pressed="true">Metric<small>205/55 R16</small></button>' +
+			'<button type="button" class="knk-sf__mode" data-mode="inch" aria-pressed="false">Inch<small>33x12.5 R15</small></button></div>' +
+			'<div class="knk-sf__fields" data-fields="metric">' + field(p + 'mw', 'Width (mm)', D.metric.width) + field(p + 'mar', 'Aspect ratio', D.metric.aspect) + field(p + 'mrim', 'Rim (inch)', D.metric.rim) + '</div>' +
+			'<div class="knk-sf__fields" data-fields="inch" hidden>' + field(p + 'iw', 'Diameter (in)', D.inch.diameter) + field(p + 'iar', 'Width (in)', D.inch.width) + field(p + 'irim', 'Rim (inch)', D.inch.rim) + '</div>' +
+			'<p class="knk-sf__tire">Your tire: <b data-tire class="is-example">205/55 R16</b></p>' +
+			'<button type="button" class="knk-sf__go">Find my size</button>' +
+			'<p class="knk-sf__msg" hidden>Please select all three values.</p>' +
+			'<div class="knk-sf__result" aria-live="polite"></div></div>';
+		var sets = { metric: root.querySelector('[data-fields="metric"]'), inch: root.querySelector('[data-fields="inch"]') };
+		var tireEl = root.querySelector('[data-tire]'), msg = root.querySelector('.knk-sf__msg'), out = root.querySelector('.knk-sf__result');
+		var modes = root.querySelectorAll('.knk-sf__mode'), selects = root.querySelectorAll('select');
+		function vals() { var s = sets[mode].querySelectorAll('select'), v = []; for (var i = 0; i < s.length; i++) v.push(s[i].value); return v; }
+		function tire(v) {
+			var e = examples[mode], w = [];
+			for (var i = 0; i < 3; i++) w.push(v[i] || e[i]);
+			return mode === 'metric' ? w[0] + '/' + w[1] + ' R' + w[2] : w[0] + 'x' + w[1] + ' R' + w[2];
+		}
+		function update() { var v = vals(); tireEl.textContent = tire(v); tireEl.className = v.indexOf('') === -1 ? '' : 'is-example'; }
+		for (var i = 0; i < modes.length; i++) modes[i].addEventListener('click', function () {
+			mode = this.getAttribute('data-mode');
+			for (var j = 0; j < modes.length; j++) { var on = modes[j] === this; modes[j].className = 'knk-sf__mode' + (on ? ' is-on' : ''); modes[j].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+			sets.metric.hidden = mode !== 'metric'; sets.inch.hidden = mode !== 'inch';
+			msg.hidden = true; out.innerHTML = ''; update();
+		});
+		for (var k = 0; k < selects.length; k++) selects[k].addEventListener('change', function () { msg.hidden = true; update(); });
+		root.querySelector('.knk-sf__go').addEventListener('click', function () {
+			var v = vals();
+			if (v.indexOf('') !== -1) { msg.hidden = false; return; }
+			msg.hidden = true;
+			var x = []; for (var i = 0; i < 3; i++) x.push(parseFloat(v[i]));
+			var c = mode === 'metric' ? Math.PI * (x[2] * 25.4 + 2 * x[0] * x[1] / 100) : Math.PI * x[0] * 25.4;
+			var s = sizeFor(c), t = tire(v);
+			out.innerHTML = s ? resultHtml(s, t) : noneHtml(t);
+			if (typeof window.gtag === 'function') window.gtag('event', 'size_finder', { tire_size: t, sock_size: s ? s.code : 'none' });
+			var r = out.getBoundingClientRect();
+			if (r.top > window.innerHeight - 140 && out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		});
+	}
+	var roots = document.querySelectorAll('.knk-sf');
+	for (var i = 0; i < roots.length; i++) build(roots[i], i);
+})();
+</script>
+	<?php
+}, 20 );

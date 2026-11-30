@@ -46,13 +46,14 @@ Menu id 5 is assigned to `primary-menu`. The Snow Socks dropdown (item 117) hold
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does six things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does seven things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
 - adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt;
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
-- marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`.
+- marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`;
+- renders the native tire size finder wherever a page contains `<div class="knk-sf"></div>` (v1.3.0, `knk_sf_data()`). It uses the same rule as knksnowsocks.com (tire circumference in mm sets the size, XS to 4XL) and the same per-size Amazon and Walmart links (XS and S are Amazon only); it matched knksnowsocks.com on all 162 probed tires (2026-11-30). Private test page: id 191, `/size-finder-test/`.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
