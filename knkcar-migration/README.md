@@ -16,12 +16,16 @@ knkcar.com (Hostinger Website Builder) sitesinin WordPress + Divi 5'e taşınmas
 | Bike Racks | `/bike-rack/` | 110 |
 | Contact US | `/contact-us/` | 111 |
 | Find Your Size (eski Snow Socks Winter yerine) | `/find-your-size/` | 112 |
+| Privacy Policy | `/privacy-policy/` | 3 |
 
 Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sıralaması korunur. Tek istisna eski `/snow-socks-winter/` sayfası: kaldırıldı, yerine `/find-your-size/` geldi. Alan adı bağlanınca `/snow-socks-winter` → `/find-your-size/` için 301 yönlendirmesi kurulacak.
 
 - Tüm iletişim formları **info@knkcar.com** adresine gönderiyor (Divi form ayarı: `email.advanced.receiver`).
 - Ana sayfada, ürün kartlarının altında beden bulucu bölümü (`#find-your-size`) var.
-- Elementor eklentisi devre dışı.
+- E-posta: WP Mail SMTP, Titan üzerinden gönderiyor. Sunucu `smtp.titan.email:465` (SSL), kullanıcı ve zorunlu gönderen `info@knkcar.com`. Şifre yalnızca WordPress'teki eklenti ekranına girilir, bu depoda yoktur.
+- Favicon: `plugin/knk-setup/site-icon.png` (K&K logosundan kare kırpım).
+- Gizlilik politikası WordPress'in gizlilik sayfası olarak ayarlı, footer'da linki var.
+- Temizlik: Elementor ve kullanılmayan temalar silindi. Twenty Twenty-Five, Divi'de bir sorun çıkarsa yedek tema olarak kalıyor.
 
 ## Klasörler
 

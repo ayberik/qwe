@@ -269,6 +269,53 @@ def build_find_your_size():
         contact_section("knk_findsize_form"),
     )
 
+# ---------------------------------------------------------------- PRIVACY POLICY
+PRIVACY_HTML = """<p><em>Last updated: November 30, 2026</em></p>
+<p>This Privacy Policy explains how K&amp;K Auto Accessories (“K&amp;K”, “we”, “us”) collects, uses and protects information when you visit knkcar.com (the “Website”).</p>
+<h2>1. Who we are</h2>
+<p>K&amp;K Auto Accessories<br>506 Shaw Rd Unit 303<br>Sterling, VA 20166, USA<br>Email: <a href="mailto:info@knkcar.com">info@knkcar.com</a></p>
+<h2>2. Information we collect</h2>
+<h3>Information you give us</h3>
+<p>When you use a contact form on the Website, we collect your name, last name (optional), email address and the content of your message.</p>
+<h3>Information collected automatically</h3>
+<ul><li><strong>Analytics:</strong> We use Google Analytics to understand how visitors use the Website. Google Analytics uses cookies to collect information such as the pages you visit, how long you stay, the website that referred you, your browser and device type, and your approximate location (city or country).</li>
+<li><strong>Server logs:</strong> Our hosting provider automatically records technical information such as your IP address, browser type and the date and time of your visit, for security and troubleshooting.</li></ul>
+<h3>Embedded content from other websites</h3>
+<p>Some pages include embedded content, such as YouTube videos, Canva presentations and our tire size finder. Embedded content behaves in the same way as if you had visited the other website, and those websites may collect data about you, use cookies and track your interaction with the embedded content.</p>
+<h2>3. How we use your information</h2>
+<ul><li>To answer your questions and requests, including product support, orders, and business or wholesale inquiries.</li>
+<li>To understand how the Website is used and to improve it.</li>
+<li>To keep the Website secure and working properly.</li></ul>
+<p>We do not sell your personal information.</p>
+<h2>4. Who we share information with</h2>
+<p>We share information only with service providers that help us run the Website and our business:</p>
+<ul><li><strong>Hostinger</strong> – website hosting</li>
+<li><strong>Titan</strong> – the email service we use to receive and answer contact form messages</li>
+<li><strong>Google</strong> – Google Analytics</li></ul>
+<p>We may also disclose information if required by law.</p>
+<h2>5. Purchases and links to other websites</h2>
+<p>Our products are sold through retailers such as Amazon and Walmart. When you click a “Buy” link, you leave our Website, and the retailer’s own privacy policy applies to your visit and purchase. Some of these links include tracking or affiliate parameters that let the retailer know you came from our Website.</p>
+<h2>6. Cookies and your choices</h2>
+<p>You can block or delete cookies in your browser settings. You can also opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
+<h2>7. How long we keep information</h2>
+<p>We keep contact form messages for as long as needed to answer your request and for our normal business records. Google Analytics data is kept for the retention period set in our Google Analytics account.</p>
+<h2>8. Your rights</h2>
+<p>Depending on where you live (for example, Virginia, California or another U.S. state with a consumer privacy law), you may have the right to request access to, correction of, or deletion of your personal information, and to opt out of certain uses of it. To make a request, email us at <a href="mailto:info@knkcar.com">info@knkcar.com</a>. We will not discriminate against you for exercising your rights.</p>
+<h2>9. Children’s privacy</h2>
+<p>The Website is not directed to children under 13, and we do not knowingly collect personal information from children.</p>
+<h2>10. Security</h2>
+<p>We take reasonable measures to protect your information, but no method of transmission over the internet or of electronic storage is completely secure.</p>
+<h2>11. Changes to this policy</h2>
+<p>We may update this Privacy Policy from time to time. The “Last updated” date at the top shows when it was last changed.</p>
+<h2>12. Contact us</h2>
+<p>If you have questions about this Privacy Policy, contact us at <a href="mailto:info@knkcar.com">info@knkcar.com</a> or write to K&amp;K Auto Accessories, 506 Shaw Rd Unit 303, Sterling, VA 20166, USA.</p>"""
+
+def build_privacy():
+    return page(
+        section([row([col([heading("Privacy Policy", "h1", cls="knk-center")])], cls="knk-narrow")], cls="knk-grey knk-hero", label="Title"),
+        section([row([col([text(PRIVACY_HTML, cls="knk-legal")])], cls="knk-narrow")], label="Policy"),
+    )
+
 # ---------------------------------------------------------------- CONTACT US
 def build_contact():
     t = el("contact-us", "zXZD9Q", 1)["html"]
@@ -283,6 +330,7 @@ PAGES = {
     "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction Solutions", "Discover the best alternative traction devices for winter driving with our snow socks. Easy to install and remove, these products ensure safety during snow storms. Perfect for your car"),
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
+    "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),
     "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
 
