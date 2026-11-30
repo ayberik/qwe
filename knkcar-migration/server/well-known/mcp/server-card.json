@@ -1,0 +1,54 @@
+{
+  "name": "knkcar.com",
+  "title": "K&K Auto Accessories",
+  "version": "0.0.1",
+  "description": "Answers questions about K&K Auto Accessories (snow socks, floor mats, bike racks, sizes, where to buy, contact) from the content of knkcar.com. Hosted by Hostinger Web2Agent.",
+  "serverInfo": {
+    "name": "Website Server",
+    "version": "0.0.1"
+  },
+  "websiteUrl": "https://knkcar.com/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://websites-agents.hostinger.com/knkcar.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://websites-agents.hostinger.com/knkcar.com/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "ask",
+      "description": "Search for information about the website from its indexed content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Decontextualized query to search the database with - should be a standalone query that doesn't rely on conversational context"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

@@ -38,9 +38,13 @@ Menu id 5 is assigned to `primary-menu`. About Us is linked from the footer, not
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does two things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does four things:
 - adds the postal address, email and a customer-service ContactPoint to the AIOSEO Organization schema;
-- adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt.
+- adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt;
+- returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
+- marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`.
+
+**MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
 The owner chose not to publish a phone number.
 
@@ -67,8 +71,8 @@ The owner chose not to publish a phone number.
   they were restored from `knkcar-migration/server/knkcar-dns-before-golive.json`. Always diff DNS after domain changes.
 - AI: llms.txt and Web2Agent are on (Hostinger API `PATCH .../wordpress/{id}/hostinger-plugins/ai-option/status`).
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
-  - Agent readiness scan (`/api/agent-readiness/v1/scans`): 76 (B), then 87/100 (B) after adding the email, address, About page and Content-Signal (2026-11-30).
-  - Still failing: telephone (owner said no), Markdown negotiation, WebMCP tools, MCP server card. Publish a card only if Web2Agent gives a real endpoint.
+  - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
+  - The only missing point is the telephone, which the owner chose not to publish.
 - Open: owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
