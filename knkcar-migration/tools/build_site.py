@@ -105,7 +105,7 @@ def canva(design):
 # Native size finder, rendered by the mu-plugin (knk_sf_data); it replaced the knksnowsocks.com iframe on 2026-11-30.
 SIZE_FINDER = ('<div class="knk-sf"><noscript><p>Please turn on JavaScript to use the size finder, or see our '
                '<a href="/find-your-size/">size charts</a>.</p></noscript></div>')
-SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55 R17) and select it below, or consult our complete size charts for instant compatibility.</p>"
+SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55R17) and select it below, or consult our complete size charts for instant compatibility.</p>"
 AMAZON_SS_AFF = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas"
 WALMART_SS_AFF = "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0"
 SIZES = [("m-web-red", "Medium"), ("l-web-red", "Large"), ("xl-web-red", "XLarge"), ("xxl-web-red", "XXLarge"), ("3xl-web-red", "3XLarge"), ("4xl-web-red", "4XLarge")]
@@ -433,7 +433,7 @@ def build_about():
 TFL_URL = "https://tflcar.com/2024/03/snow-socks-braking-acceleration-durability-test/"
 NOTE_STYLE = 'style="font-size:14px;margin-top:10px"'
 # Hero image chosen by the owner (2026-11-30); a JPEG copy (media 199) of their PNG (media 198), which is 7x heavier.
-HERO_VS = {"id": 199, "src": "https://knkcar.com/wp-content/uploads/2026/11/snow-socks-vs-traditional-chains-1024x576.jpg"}
+HERO_VS = {"id": 229, "src": "https://knkcar.com/wp-content/uploads/2026/11/snow-socks-vs-traditional-chains-comparison-1024x1024.jpg"}
 # Video strip under the Snow Socks hero, in the owner's order (2026-11-30). Titles and channels from YouTube oEmbed;
 # thumbnails were sideloaded into the media library (media 201-210) so nothing loads from YouTube until a click.
 # lBtg06119XQ has embedding turned off by its owner (oEmbed 401), so its card opens YouTube; its title is the thumbnail text.
@@ -500,12 +500,12 @@ def single_video_html(v, title):
 # Phones get a portrait version of the same graphic with larger text (media 213, made 2026-11-30 from the owner's PNG).
 UP = "https://knkcar.com/wp-content/uploads/2026/11/"
 def hero_picture_html():
-    d, m = UP + "snow-socks-vs-traditional-chains", UP + "snow-socks-vs-traditional-chains-mobile-v3"
+    d, m = UP + "snow-socks-vs-traditional-chains-comparison", UP + "snow-socks-vs-traditional-chains-mobile-v3"
     return (f'<a class="knk-zoom knk-hero-pic" href="{d}.jpg"><picture>'
             f'<source media="(max-width: 767px)" srcset="{m}-480x968.jpg 480w, {m}-768x1548.jpg 768w, {m}.jpg 1080w" '
             'sizes="100vw" width="1080" height="2177">'
-            f'<img src="{d}-1024x576.jpg" srcset="{d}-768x432.jpg 768w, {d}-1024x576.jpg 1024w, {d}-1536x864.jpg 1536w, {d}.jpg 1600w" '
-            f'sizes="(min-width: 981px) 1080px, 100vw" width="1024" height="576" fetchpriority="high" alt="{H.escape(HERO_VS_ALT)}">'
+            f'<img src="{d}-768x768.jpg" srcset="{d}-768x768.jpg 768w, {d}-1024x1024.jpg 1024w, {d}.jpg 1254w" '
+            f'sizes="(min-width: 768px) 760px, 100vw" width="1024" height="1024" fetchpriority="high" alt="{H.escape(HERO_VS_ALT)}">'
             '</picture></a>')
 
 HERO_VS_ALT = ("K&K Snow Socks vs traditional snow chains: K&K Snow Socks install in about 5 minutes, are lightweight and easy to store, "
@@ -612,7 +612,7 @@ def build_buying_guide():
          "Colorado Department of Transportation (Ref #5501-22). They are accepted as a legal alternative to snow chains on mountain passes "
          "and at chain checkpoints. Rules can change, so always check the requirements where you drive.</p>"),
         ("The right size for your tires",
-         "<p>Snow socks must fit your tire snugly. Read your tire size on the sidewall (for example 215/55 R17) and check the size charts. "
+         "<p>Snow socks must fit your tire snugly. Read your tire size on the sidewall (for example 215/55R17) and check the size charts. "
          'K&amp;K Snow Socks come in six sizes, from Medium to 4XLarge. <a href="/find-your-size/">Find your size</a>.</p>'),
         ("Your vehicle type and load rating",
          "<p>K&amp;K Snow Socks are made for passenger cars, SUVs, vans, minivans, pickup trucks, light commercial vehicles and 4x4s. "

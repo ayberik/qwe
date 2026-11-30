@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: K&K site tweaks
- * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Purchase" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.9.1
+ * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
+ * Version: 1.10.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -268,14 +268,14 @@ add_action( 'wp_footer', function () {
 .knk-sf .knk-sf__mode small{display:block;font-weight:500;color:#5d6478;font-size:12px}
 .knk-sf .knk-sf__mode.is-on{border-color:#101a6e;background:#101a6e;color:#fff}
 .knk-sf .knk-sf__mode.is-on small{color:#cfd5ff}
-.knk-sf .knk-sf__fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.knk-sf .knk-sf__fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 .knk-sf .knk-sf__fields[hidden]{display:none}
 .knk-sf .knk-sf__fields label{display:flex;flex-direction:column;gap:6px;font:600 13px 'DM Sans',sans-serif;color:#5d6478}
 .knk-sf .knk-sf__fields select{height:48px;border:2px solid #dfe3ee;border-radius:10px;padding:0 10px;font:700 17px 'DM Sans',sans-serif;color:#1d1e20;background:#fff;width:100%}
 .knk-sf .knk-sf__fields select:focus{border-color:#101a6e;outline:none}
-.knk-sf .knk-sf__card p.knk-sf__tire{margin:14px 0 12px;font-size:15px;color:#5d6478}
+.knk-sf .knk-sf__card p.knk-sf__tire{margin:0 0 14px;font-size:15px;color:#5d6478}
 .knk-sf .knk-sf__tire b{color:#101a6e;font-size:20px;letter-spacing:.5px}
-.knk-sf .knk-sf__tire b.is-example{color:#9aa3b8}
+.knk-sf .knk-sf__card p.knk-sf__tire[hidden]{display:none}
 .knk-sf .knk-sf__go{width:100%;min-height:54px;padding:12px 16px;border:0;border-radius:10px;background:#d7262e;color:#fff;font:700 18px/1.3 'DM Sans',sans-serif;cursor:pointer}
 .knk-sf .knk-sf__go:hover{opacity:.92}
 .knk-sf .knk-sf__card p.knk-sf__msg{color:#d7262e;font-weight:600;margin-top:8px}
@@ -324,27 +324,23 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 			'<p>' + esc(t) + ' is outside the range of our snow sock sizes. Please double-check your tire size, or <a href="' + esc(D.contact) + '">contact us</a> and we&rsquo;ll help you choose.</p>';
 	}
 	function build(root, n) {
-		var p = 'knk-sf-' + n + '-', mode = 'metric', examples = { metric: ['205', '55', '16'], inch: ['33', '12.5', '15'] };
+		var p = 'knk-sf-' + n + '-', mode = 'metric';
 		root.innerHTML = '<div class="knk-sf__card">' +
 			'<div class="knk-sf__modes" role="group" aria-label="Tire size format">' +
-			'<button type="button" class="knk-sf__mode is-on" data-mode="metric" aria-pressed="true">Metric<small>205/55 R16</small></button>' +
-			'<button type="button" class="knk-sf__mode" data-mode="inch" aria-pressed="false">Inch<small>33x12.5 R15</small></button></div>' +
+			'<button type="button" class="knk-sf__mode is-on" data-mode="metric" aria-pressed="true">Metric<small>205/55R16</small></button>' +
+			'<button type="button" class="knk-sf__mode" data-mode="inch" aria-pressed="false">Inch<small>33x12.5R15</small></button></div>' +
 			'<div class="knk-sf__fields" data-fields="metric">' + field(p + 'mw', 'Width (mm)', D.metric.width) + field(p + 'mar', 'Aspect ratio', D.metric.aspect) + field(p + 'mrim', 'Rim (inch)', D.metric.rim) + '</div>' +
 			'<div class="knk-sf__fields" data-fields="inch" hidden>' + field(p + 'iw', 'Diameter (in)', D.inch.diameter) + field(p + 'iar', 'Width (in)', D.inch.width) + field(p + 'irim', 'Rim (inch)', D.inch.rim) + '</div>' +
-			'<p class="knk-sf__tire">Your tire: <b data-tire class="is-example">205/55 R16</b></p>' +
-			'<button type="button" class="knk-sf__go">Find My Size &amp; Purchase on Amazon or Walmart</button>' +
+			'<p class="knk-sf__tire" hidden>Your tire: <b data-tire></b></p>' +
+			'<button type="button" class="knk-sf__go">Find My Size &amp; Buy on Amazon or Walmart</button>' +
 			'<p class="knk-sf__msg" hidden>Please select all three values.</p>' +
 			'<div class="knk-sf__result" aria-live="polite"></div></div>';
 		var sets = { metric: root.querySelector('[data-fields="metric"]'), inch: root.querySelector('[data-fields="inch"]') };
 		var tireEl = root.querySelector('[data-tire]'), msg = root.querySelector('.knk-sf__msg'), out = root.querySelector('.knk-sf__result');
 		var modes = root.querySelectorAll('.knk-sf__mode'), selects = root.querySelectorAll('select');
 		function vals() { var s = sets[mode].querySelectorAll('select'), v = []; for (var i = 0; i < s.length; i++) v.push(s[i].value); return v; }
-		function tire(v) {
-			var e = examples[mode], w = [];
-			for (var i = 0; i < 3; i++) w.push(v[i] || e[i]);
-			return mode === 'metric' ? w[0] + '/' + w[1] + ' R' + w[2] : w[0] + 'x' + w[1] + ' R' + w[2];
-		}
-		function update() { var v = vals(); tireEl.textContent = tire(v); tireEl.className = v.indexOf('') === -1 ? '' : 'is-example'; }
+		function tire(v) { return mode === 'metric' ? v[0] + '/' + v[1] + 'R' + v[2] : v[0] + 'x' + v[1] + 'R' + v[2]; }
+		function update() { var v = vals(), done = v.indexOf('') === -1; tireEl.parentNode.hidden = !done; tireEl.textContent = done ? tire(v) : ''; }
 		for (var i = 0; i < modes.length; i++) modes[i].addEventListener('click', function () {
 			mode = this.getAttribute('data-mode');
 			for (var j = 0; j < modes.length; j++) { var on = modes[j] === this; modes[j].className = 'knk-sf__mode' + (on ? ' is-on' : ''); modes[j].setAttribute('aria-pressed', on ? 'true' : 'false'); }
@@ -420,6 +416,7 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 .knk-vc.knk-vc--reviews .knk-vc__track{align-items:flex-start}
 .knk-vc .knk-review-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 .knk-hero-pic{display:block;cursor:zoom-in}.knk-hero-pic img{display:block;width:100%;height:auto;border-radius:12px}
+@media (min-width:768px){.knk-hero-pic{max-width:760px;margin-left:auto;margin-right:auto}}
 @media (max-width:767px){.knk-hero-pic{cursor:default;margin-left:-7vw;margin-right:-7vw}}
 .knk-lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(10,14,40,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .knk-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
@@ -507,7 +504,7 @@ add_action( 'wp_footer', function () {
 	<?php
 }, 20 );
 
-/* 9. A "Find My Size & Purchase on Amazon or Walmart" button that stays at the bottom right of the screen and goes to the
+/* 9. A "Find My Size & Buy on Amazon or Walmart" button that stays at the bottom right of the screen and goes to the
       size finder (owner, 2026-11-30; it replaced fixed Buy on Amazon / Walmart buttons, so visitors pick the right size first).
       Phones get a bar along the bottom. The floor mats and bike rack pages keep a "Buy on Amazon" button for their own product.
       Not shown inside the Divi Visual Builder. Moved up for logged-in users, whose screen has Hostinger's "Agent" button there. */
@@ -521,7 +518,7 @@ add_action( 'wp_footer', function () {
 	if ( isset( $own[ $id ] ) ) {
 		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--amazon" href="%s" target="_blank" rel="noopener sponsored">Buy on Amazon</a>', esc_url( $own[ $id ] ) );
 	} else {
-		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--find" href="%s"><b>Find My Size</b> <span>&amp; Purchase on Amazon or Walmart</span></a>',
+		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--find" href="%s"><b>Find My Size</b> <span class="knk-fbuy__sub"><span>&amp; Buy on</span> <span>Amazon or Walmart</span></span></a>',
 			esc_url( isset( $finder[ $id ] ) ? $finder[ $id ] : home_url( '/snow-socks/#size-finder' ) ) );
 	}
 	echo '</div>';
@@ -532,13 +529,16 @@ add_action( 'wp_footer', function () {
 .knk-fbuy .knk-fbuy__btn--amazon{background:#131921;box-shadow:inset 0 -3px 0 #ff9900,0 6px 18px rgba(0,0,0,.28)}
 .knk-fbuy .knk-fbuy__btn--find{background:#d7262e;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .knk-fbuy .knk-fbuy__btn--find b{font-size:18px;font-weight:700}
-.knk-fbuy .knk-fbuy__btn--find span{font-size:13px;font-weight:600;margin-top:3px}
+.knk-fbuy .knk-fbuy__sub{display:block;font-size:15px;font-weight:600;line-height:1.25;margin-top:3px}
+.knk-fbuy .knk-fbuy__sub span{display:block}
 .knk-fbuy .knk-fbuy__btn:hover{opacity:.92}
 @media (min-width:768px){body.admin-bar .knk-fbuy{bottom:100px}body.admin-bar .et_pb_scroll_top.et-pb-icon{bottom:175px}}
 @media (max-width:767px){
 .knk-fbuy{left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -3px 14px rgba(0,0,0,.14)}
 .knk-fbuy .knk-fbuy__btn{flex:1;min-width:0;min-height:50px;padding:6px 10px}
 .knk-fbuy .knk-fbuy__btn--find b{font-size:17px}
+.knk-fbuy .knk-fbuy__sub{font-size:14px}
+.knk-fbuy .knk-fbuy__sub span{display:inline}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 .et_pb_scroll_top.et-pb-icon{bottom:84px}
 }
