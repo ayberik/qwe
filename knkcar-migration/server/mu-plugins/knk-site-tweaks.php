@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: K&K site tweaks
- * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, and the YouTube video strip. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.6.0
+ * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed Buy on Amazon / Walmart buttons. Source: knkcar-migration kit (GitHub ayberik/qwe).
+ * Version: 1.8.2
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -379,6 +379,7 @@ add_action( 'wp_head', function () {
 	echo '<style id="knk-spacing">'
 		. '@media (min-width:981px){body{--section-gutter:28px;--module-gutter:16px;--row-gutter-vertical:20px;--section-padding:32px}body .et_pb_section{padding-top:32px;padding-bottom:32px}}'
 		. '@media (max-width:980px){body{--section-gutter:24px;--module-gutter:16px;--row-gutter-vertical:20px;--section-padding:28px}body .et_pb_section{padding-top:28px;padding-bottom:28px}body .et_pb_section.knk-hero{padding:24px 0 28px}body .et_pb_section.knk-light{padding:24px 0}}'
+		. '@media (min-width:981px){.et_pb_section[id]{scroll-margin-top:90px}#top-menu li ul.sub-menu{width:280px}#top-menu li li a{width:240px}}'
 		. '.knk-review .knk-review-body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0!important}'
 		. '.knk-review .knk-review-body.is-open{display:block;overflow:visible}'
 		. '.knk-review .knk-more{background:none;border:0;padding:6px 0 0;margin:0;color:#d7262e;font:700 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:underline}'
@@ -417,6 +418,8 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 .knk-vc .knk-zoom img{width:100%;height:100%;object-fit:contain;display:block}
 .knk-vc.knk-vc--reviews .knk-vc__track{align-items:flex-start}
 .knk-vc .knk-review-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.knk-hero-pic{display:block;cursor:zoom-in}.knk-hero-pic img{display:block;width:100%;height:auto;border-radius:12px}
+@media (max-width:767px){.knk-hero-pic{cursor:default;margin-left:-7vw;margin-right:-7vw}}
 .knk-lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(10,14,40,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .knk-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .knk-lb .knk-lb__x{position:absolute;top:10px;right:16px;font:400 40px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
@@ -445,6 +448,7 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 		var z = e.target && e.target.closest ? e.target.closest('.knk-zoom') : null;
 		if (!z) return;
 		e.preventDefault();
+		if (z.classList.contains('knk-hero-pic') && window.matchMedia('(max-width: 767px)').matches) return;
 		var o = document.createElement('div'), small = z.querySelector('img');
 		o.className = 'knk-lb'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
 		o.innerHTML = '<img alt=""><button type="button" class="knk-lb__x" aria-label="Close">&times;</button>';
@@ -501,3 +505,50 @@ add_action( 'wp_footer', function () {
 </script>
 	<?php
 }, 20 );
+
+/* 9. "Buy on Amazon" / "Buy on Walmart" buttons that stay at the bottom right of the screen on every page (owner, 2026-11-30).
+      Phones get a bar along the bottom instead. The floor mats and bike rack pages link to their own product (Amazon only).
+      Not shown inside the Divi Visual Builder. Divi's back-to-top arrow moves up to make room. */
+add_action( 'wp_footer', function () {
+	if ( isset( $_GET['et_fb'] ) || ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) ) return;
+	$links = array(
+		'Amazon'  => 'https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas',
+		'Walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0',
+	);
+	if ( is_page( 108 ) ) $links = array( 'Amazon' => 'https://www.amazon.com/dp/B08TLMFHQZ?ref=myi_title_dp&th=1' );
+	if ( is_page( 110 ) ) $links = array( 'Amazon' => 'https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas' );
+	echo '<div class="knk-fbuy">';
+	foreach ( $links as $shop => $url ) {
+		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--%1$s" href="%2$s" target="_blank" rel="noopener sponsored">Buy on %3$s</a>', strtolower( $shop ), esc_url( $url ), $shop );
+	}
+	echo '</div>';
+	?>
+<style id="knk-fbuy-css">
+.knk-fbuy{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;flex-direction:column;gap:10px}
+.knk-fbuy .knk-fbuy__btn{display:flex;align-items:center;justify-content:center;min-width:160px;height:50px;padding:0 16px;border-radius:10px;color:#fff!important;font:700 16px/1 'DM Sans',sans-serif;text-decoration:none!important}
+.knk-fbuy .knk-fbuy__btn--amazon{background:#131921;box-shadow:inset 0 -3px 0 #ff9900,0 6px 18px rgba(0,0,0,.28)}
+.knk-fbuy .knk-fbuy__btn--walmart{background:#0071dc;box-shadow:inset 0 -3px 0 #ffc220,0 6px 18px rgba(0,0,0,.28)}
+.knk-fbuy .knk-fbuy__btn:hover{opacity:.92}
+.et_pb_scroll_top.et-pb-icon{bottom:150px}
+@media (max-width:767px){
+.knk-fbuy{left:0;right:0;bottom:0;flex-direction:row;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -3px 14px rgba(0,0,0,.14)}
+.knk-fbuy .knk-fbuy__btn{flex:1;min-width:0;height:46px;padding:0 8px;font-size:15px}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+.et_pb_scroll_top.et-pb-icon{bottom:84px}
+}
+</style>
+	<?php
+}, 40 );
+
+/* 10. Menu links that jump to a section of a page (the Snow Socks submenu, owner 2026-11-30) are not marked as the current page;
+       otherwise WordPress highlights all of them on that page. */
+function knk_is_section_link( $item ) {
+	return isset( $item->type, $item->url ) && 'custom' === $item->type && false !== strpos( (string) $item->url, '#' );
+}
+add_filter( 'nav_menu_css_class', function ( $classes, $item ) {
+	return knk_is_section_link( $item ) ? array_values( array_diff( (array) $classes, array( 'current-menu-item', 'current_page_item' ) ) ) : $classes;
+}, 10, 2 );
+add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
+	if ( knk_is_section_link( $item ) ) unset( $atts['aria-current'] );
+	return $atts;
+}, 10, 2 );
