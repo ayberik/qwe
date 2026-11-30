@@ -3,3 +3,5 @@ jwt.json
 upl.json
 plugin/knk-setup/config.json
 report*.json
+__pycache__/
+*.pyc
