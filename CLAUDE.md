@@ -14,7 +14,7 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
   - The old id `31819300` and the temporary domain `frank-lightpink-okapi-62.hostingersite.com` are retired.
   - The installation id changes whenever the domain changes. Look it up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
 - **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is saved in WordPress).
-  - 2026-11-30 check: the saved key is 40 hex characters and the membership status (`et_account_status`) is "active", but `et_account_api_key_status` is "invalid", so Elegant Themes rejects the key itself. The owner must check the key in the Elegant Themes members area (enabled, owned by this username). Updates and Divi AI need it; the site itself is unaffected.
+  - Fixed 2026-11-30: the first key belonged to the Elegant Themes team account, so Elegant Themes rejected it for `superwiseglobal` (`et_account_api_key_status` "invalid" while `et_account_status` was "active"). The owner entered the account's own key; the warning is gone and Divi 5.19.1 is up to date.
 - **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
 - **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
 
