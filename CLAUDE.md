@@ -89,7 +89,7 @@ The owner chose not to publish a phone number.
   - Expect 200 or 202. This notifies Bing and others; Google does not use IndexNow.
 - **Google Search Console and Bing Webmaster Tools:** they use the owner's Google or Microsoft account.
   - The Domain property's `google-site-verification=…` TXT record is on `@`, next to SPF (added 2026-11-30 with `overwrite:false`). Keep it, or the property loses verification.
-  - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). The site was imported into Bing Webmaster Tools the same day.
+  - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). The site was imported into Bing Webmaster Tools the same day, and the owner used "Request indexing" in Search Console for home, snow-socks, snow-socks-buying-guide, find-your-size, floor-mats and bike-rack.
   - Bing URL Inspection (2026-11-30): the buying guide is indexed. A spoofed `bingbot` user agent gets 403 and a spoofed `GPTBot` gets 429 from hcdn; that is the CDN's fake-bot filter, not a block on the real crawlers. OAI-SearchBot, ChatGPT-User, PerplexityBot and ClaudeBot get 200.
   - Bing limits: titles at most 70 characters including " - K&K Auto Accessories" (23), meta descriptions 25–160. All pages were checked on 2026-11-30.
   - Neither account is reachable from here. Work from the owner's screenshots or exports (Performance queries, Pages report, Enhancements, Bing Site Scan).
