@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, and the YouTube video strip. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.4.0
+ * Version: 1.5.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -372,10 +372,17 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 	<?php
 }, 20 );
 
-/* 6. Tighter vertical spacing on desktop (owner, 2026-11-30). Divi 5's defaults are 54px section padding and
-      60/40/30px gaps between rows, wrapped columns and modules. Phones keep Divi's spacing. */
+/* 6. Tighter vertical spacing (owner, 2026-11-30), and long customer reviews cut to 5 lines (see 8).
+      Divi 5's defaults are 54px section padding (50px on phones) and 60/40/30px gaps between rows,
+      wrapped or stacked columns and modules. */
 add_action( 'wp_head', function () {
-	echo '<style id="knk-spacing">@media (min-width:981px){body{--section-gutter:36px;--module-gutter:20px;--row-gutter-vertical:24px;--section-padding:40px}body .et_pb_section{padding-top:40px;padding-bottom:40px}}</style>' . "\n";
+	echo '<style id="knk-spacing">'
+		. '@media (min-width:981px){body{--section-gutter:28px;--module-gutter:16px;--row-gutter-vertical:20px;--section-padding:32px}body .et_pb_section{padding-top:32px;padding-bottom:32px}}'
+		. '@media (max-width:980px){body{--section-gutter:24px;--module-gutter:16px;--row-gutter-vertical:20px;--section-padding:28px}body .et_pb_section{padding-top:28px;padding-bottom:28px}body .et_pb_section.knk-hero{padding:24px 0 28px}body .et_pb_section.knk-light{padding:24px 0}}'
+		. '.knk-review .knk-review-body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0!important}'
+		. '.knk-review .knk-review-body.is-open{display:block;overflow:visible}'
+		. '.knk-review .knk-more{background:none;border:0;padding:6px 0 0;margin:0;color:#d7262e;font:700 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:underline}'
+		. '</style>' . "\n";
 }, 110 );
 
 /* 7. YouTube video strip and click-to-play video cards (any page whose content has class "knk-vc").
@@ -434,6 +441,37 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 		track.addEventListener('scroll', function () { window.requestAnimationFrame(upd); }, { passive: true });
 		window.addEventListener('resize', upd); upd();
 	})(strips[i]);
+})();
+</script>
+	<?php
+}, 20 );
+
+
+/* 8. "Read more" under customer reviews that are longer than 5 lines (the cut is CSS in 6). */
+add_action( 'wp_footer', function () {
+	if ( ! is_singular() ) return;
+	$post = get_queried_object();
+	if ( ! ( $post instanceof WP_Post ) || false === strpos( (string) $post->post_content, 'knk-review' ) ) return;
+	?>
+<script>
+(function () {
+	function init() {
+		var bodies = document.querySelectorAll('.knk-review .knk-review-body');
+		for (var i = 0; i < bodies.length; i++) (function (p) {
+			if (p.getAttribute('data-more') || p.scrollHeight <= p.clientHeight + 2) return;
+			p.setAttribute('data-more', '1');
+			var b = document.createElement('button');
+			b.type = 'button'; b.className = 'knk-more'; b.textContent = 'Read more'; b.setAttribute('aria-expanded', 'false');
+			b.addEventListener('click', function () {
+				var open = p.classList.toggle('is-open');
+				b.textContent = open ? 'Show less' : 'Read more';
+				b.setAttribute('aria-expanded', open ? 'true' : 'false');
+			});
+			p.parentNode.insertBefore(b, p.nextSibling);
+		})(bodies[i]);
+	}
+	if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
 })();
 </script>
 	<?php

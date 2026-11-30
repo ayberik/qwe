@@ -47,7 +47,7 @@ Menu id 5 is assigned to `primary-menu`. The Snow Socks dropdown (item 117) hold
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does nine things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does ten things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -55,7 +55,8 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
 - returns a Markdown version of any page when the request has `Accept: text/markdown` (sent with `no-store` and `noindex`);
 - marks the Divi contact forms for WebMCP with `toolname`, `tooldescription` and `toolparamdescription`;
 - renders the native tire size finder wherever a page contains `<div class="knk-sf"></div>` (v1.3.0, `knk_sf_data()`). It uses the same rule as knksnowsocks.com (tire circumference in mm sets the size, XS to 4XL) and the same per-size Amazon and Walmart links (XS and S are Amazon only); it matched knksnowsocks.com on all 162 probed tires (2026-11-30). Since 2026-11-30 it replaces the knksnowsocks.com iframe on home, snow-socks and find-your-size (`SIZE_FINDER` in `build_site.py`). knksnowsocks.com itself still runs separately; `knksnowsocks.com` is in the network allowlist;
-- tightens vertical spacing on desktop only (≥981px, v1.3.1, `<style id="knk-spacing">`): section padding 40px and gaps of 36/24/20px between rows, wrapped columns and modules, by overriding Divi 5's `:root` variables (`--section-gutter`, `--row-gutter-vertical`, `--module-gutter`, `--section-padding`). Divi's defaults are 54px and 60/40/30px; phones keep them. The owner asked for less empty space (2026-11-30);
+- tightens vertical spacing (v1.5.0, `<style id="knk-spacing">` in `wp_head`) by overriding Divi 5's `:root` variables (`--section-gutter`, `--row-gutter-vertical`, `--module-gutter`, `--section-padding`). Desktop (≥981px): section padding 32px, gaps 28/20/16px. Phones and tablets: section padding 28px (hero 24/28, `knk-light` 24), gaps 24/20/16px. Divi's defaults are 54px (50px on phones) and 60/40/30px. The owner asked for less empty space on both (2026-11-30). The same style tag cuts customer reviews (`.knk-review-body`) to 5 lines;
+- adds a "Read more" / "Show less" button under reviews longer than 5 lines (owner, 2026-11-30; 20 of the 28 snow-socks reviews);
 - renders YouTube video strips and click-to-play cards wherever content has class `knk-vc` (v1.4.0): local thumbnails, YouTube (youtube-nocookie.com) loads only on click, arrows on desktop and swipe on phones; a card without `data-yt` just opens YouTube.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
