@@ -56,6 +56,10 @@ Menu id 5 is assigned to `primary-menu`. All contact forms deliver to `info@knkc
   www → apex; robots.txt allows Google; 301 `/snow-socks-winter(/)` → `/find-your-size/` (Hostinger redirects API);
   CDN purged. NOTE: disconnecting the domain from the Builder site deleted the `@` SPF and `_dmarc` TXT records —
   they were restored from `knkcar-migration/server/knkcar-dns-before-golive.json`. Always diff DNS after domain changes.
+- AI: llms.txt and Web2Agent are on (Hostinger API `PATCH .../wordpress/{id}/hostinger-plugins/ai-option/status`).
+  - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
+  - Agent readiness scan (`/api/agent-readiness/v1/scans`): 76/100 (B) on 2026-11-30.
+  - Points still open, each waiting on an owner decision: contact email/phone in JSON-LD or as a mailto link; postal address in the schema; an About page; a robots.txt `Content-Signal` (ai-train yes/no); an MCP server card, only if Web2Agent exposes an endpoint.
 - Open: owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
