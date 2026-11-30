@@ -3,9 +3,9 @@
 The owner talks in Turkish; answer in Turkish. The site content is in English.
 
 ## Where things are
-- **WordPress install:** Hostinger hosting account `u171213837`, WordPress installation id `31819300`.
-  - Temporary domain: `frank-lightpink-okapi-62.hostingersite.com`. Once knkcar.com is connected, use `knkcar.com`.
-  - Look the installation up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
+- **WordPress install:** live on **https://knkcar.com** since 30 Nov 2026. Hostinger hosting account `u171213837`, WordPress installation id `31823721`.
+  - The old id `31819300` and the temporary domain `frank-lightpink-okapi-62.hostingersite.com` are retired.
+  - The installation id changes whenever the domain changes. Look it up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
 - **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is already saved in WordPress).
 - **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
 - **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
