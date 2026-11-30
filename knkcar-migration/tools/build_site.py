@@ -295,17 +295,12 @@ def build_snow_socks():
     faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
     return page(
         section([row([col([hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
-                 row([col([code(hero_picture_html())], "17_24", cls="knk-vcenter"),
-                      col([image(M("snow-socks-urun-resim-2"), "K&K Snow Socks", link=AMAZON_SS),
-                           text("<p>LIMITED TIME OFFER: SAVE NOW!</p>", cls="knk-offer"),
-                           embed_buttons("https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas",
-                                         "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0")],
-                          "7_24", cls="knk-buybox")])],
+                 row([col([code(hero_picture_html())])])],
                 cls="knk-grey knk-hero", label="Hero"),
+        section([row([col([code(SIZE_FINDER)])])], cls="knk-grey knk-tight-top", anchor="size-finder", label="Size finder"),
         section([row([col([heading("Turn Your Car into a Snow Beast", "h2", cls="knk-center"),
                            text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
                  row([col([code(video_strip_html())])])], anchor="videos", label="Videos"),
-        section([row([col([code(SIZE_FINDER)])])], cls="knk-light", anchor="size-finder", label="Size finder"),
         section([row([col([heading("Snow Socks vs. Snow Chains", "h2", cls="knk-center"),
                            text("<p>Snow chains are metal links fitted around the tire; snow socks are textile covers that slip over it. "
                                 "Here is how K&amp;K Snow Socks compare.</p>", cls="knk-center knk-lead"),
@@ -509,8 +504,8 @@ def hero_picture_html():
     return (f'<a class="knk-zoom knk-hero-pic" href="{d}.jpg"><picture>'
             f'<source media="(max-width: 767px)" srcset="{m}-480x968.jpg 480w, {m}-768x1548.jpg 768w, {m}.jpg 1080w" '
             'sizes="100vw" width="1080" height="2177">'
-            f'<img src="{d}-1024x576.jpg" srcset="{d}-768x432.jpg 768w, {d}-1024x576.jpg 1024w, {d}-1536x864.jpg 1536w" '
-            f'sizes="(min-width: 981px) 750px, 100vw" width="1024" height="576" fetchpriority="high" alt="{H.escape(HERO_VS_ALT)}">'
+            f'<img src="{d}-1024x576.jpg" srcset="{d}-768x432.jpg 768w, {d}-1024x576.jpg 1024w, {d}-1536x864.jpg 1536w, {d}.jpg 1600w" '
+            f'sizes="(min-width: 981px) 1080px, 100vw" width="1024" height="576" fetchpriority="high" alt="{H.escape(HERO_VS_ALT)}">'
             '</picture></a>')
 
 HERO_VS_ALT = ("K&K Snow Socks vs traditional snow chains: K&K Snow Socks install in about 5 minutes, are lightweight and easy to store, "
