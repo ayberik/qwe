@@ -32,8 +32,17 @@ The owner talks in Turkish; answer in Turkish. The site content is in English.
 | contact-us | 111 |
 | find-your-size | 112 |
 | privacy-policy | 3 |
+| about-us | 162 |
 
-Menu id 5 is assigned to `primary-menu`. All contact forms deliver to `info@knkcar.com`.
+Menu id 5 is assigned to `primary-menu`. About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
+
+The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
+
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`) does two things:
+- adds the postal address, email and a customer-service ContactPoint to the AIOSEO Organization schema;
+- adds `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to robots.txt.
+
+The owner chose not to publish a phone number.
 
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
 
@@ -58,8 +67,8 @@ Menu id 5 is assigned to `primary-menu`. All contact forms deliver to `info@knkc
   they were restored from `knkcar-migration/server/knkcar-dns-before-golive.json`. Always diff DNS after domain changes.
 - AI: llms.txt and Web2Agent are on (Hostinger API `PATCH .../wordpress/{id}/hostinger-plugins/ai-option/status`).
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
-  - Agent readiness scan (`/api/agent-readiness/v1/scans`): 76/100 (B) on 2026-11-30.
-  - Points still open, each waiting on an owner decision: contact email/phone in JSON-LD or as a mailto link; postal address in the schema; an About page; a robots.txt `Content-Signal` (ai-train yes/no); an MCP server card, only if Web2Agent exposes an endpoint.
+  - Agent readiness scan (`/api/agent-readiness/v1/scans`): 76 (B), then 87/100 (B) after adding the email, address, About page and Content-Signal (2026-11-30).
+  - Still failing: telephone (owner said no), Markdown negotiation, WebMCP tools, MCP server card. Publish a card only if Web2Agent gives a real endpoint.
 - Open: owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   Google Site Kit / Search Console (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;

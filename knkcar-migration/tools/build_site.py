@@ -82,7 +82,8 @@ FIELDS = [
 def contact_section(form_id, title="Contact Us"):
     left = [heading(title, "h2", cls="knk-contact-title"),
             text("<p>If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.</p>"
-                 "<p><strong>Address:</strong><br>506 Shaw Rd Unit 303<br>Sterling, VA 20166</p>", cls="knk-contact-text"),
+                 "<p><strong>Address:</strong><br>506 Shaw Rd Unit 303<br>Sterling, VA 20166</p>"
+                 '<p><strong>Email:</strong> <a href="mailto:info@knkcar.com">info@knkcar.com</a></p>', cls="knk-contact-text"),
             image(LOGO, "K&K Auto Accessories logo", link=AMAZON_STORE, cls="knk-contact-logo"),
             social(SOCIAL, cls="knk-social")]
     right = [contact_form(form_id, FIELDS, cls="knk-form", receiver=FORM_TO)]
@@ -363,9 +364,46 @@ def build_privacy():
         section([row([col([text(PRIVACY_HTML, cls="knk-legal")])], cls="knk-narrow")], label="Policy"),
     )
 
+# ---------------------------------------------------------------- ABOUT US
+def build_about():
+    products = [
+        ("ekran-gapra1-4nta1-4sa1-4-2024-11-13-163512", "/snow-socks/", "Snow Socks",
+         "Textile snow socks for tires: a smart, EN 16662-1 certified alternative to snow chains. Designed in Canada and manufactured in Europe, with more than 100K units sold in the USA."),
+        ("main-image-3", "/floor-mats/", "Floor Mats",
+         "Universal-fit, trim-to-fit floor mats that keep water, snow, mud and debris off your vehicle’s interior."),
+        ("main-ALpngBlXkGIbLoQl", "/bike-rack/", "Bike Racks",
+         "Cross-country trunk-mount bike racks that carry two bikes securely. No rust, no mess."),
+    ]
+    cards = [[image(M(img), title, link=link, cls="knk-card-img"), text(f"<h3>{title}</h3><p>{body}</p>", cls="knk-feature"),
+              button(f"Explore {title}", link, cls="knk-btn")] for img, link, title, body in products]
+    commitment = ("<h2>Our commitment</h2><ul>"
+                  "<li><strong>100% customer satisfaction:</strong> always free returns.</li>"
+                  "<li><strong>Genuine reviews only:</strong> never paid or fake reviews.</li>"
+                  "<li><strong>Fast support:</strong> our support team gets back to you in under 2 hours.</li>"
+                  "<li><strong>Trusted by drivers:</strong> K&amp;K Snow Socks have been a best-seller on Amazon and Walmart for 4 years straight.</li>"
+                  "</ul>")
+    return page(
+        section([row([col([text('<p class="knk-eyebrow-txt">About Us</p><h1>About K&amp;K Auto Accessories</h1>'
+                                '<p>Celebrating 40 years of excellence in design and manufacturing.</p>', cls="knk-center knk-section-head")])], cls="knk-narrow")],
+                cls="knk-grey knk-hero", label="Title"),
+        section([row([col([text("<h2>Global brand, local service</h2>"
+                                "<p>K&amp;K Auto Accessories celebrates 40 years of excellence in design and manufacturing. "
+                                "Our high quality products are sold globally in more than 20 countries.</p>"
+                                "<p>In the United States you can reach us at 506 Shaw Rd Unit 303, Sterling, VA 20166, "
+                                'or by email at <a href="mailto:info@knkcar.com">info@knkcar.com</a>.</p>', cls="knk-feature")], "14_24", cls="knk-vcenter"),
+                      col([image(LOGO, "K&K Auto Accessories logo")], "10_24")])], label="Who we are"),
+        section([row([col([heading("What we make", "h2", cls="knk-center")])])] + cols(cards, 3, colcls="knk-card"),
+                cls="knk-grey", label="Products"),
+        section([row([col([text(commitment, cls="knk-bullets")], "14_24", cls="knk-vcenter"),
+                      col([image(M("autocare-logo"), "Auto Care Association"),
+                           heading("Proud member of the<br>Auto Care Association", "h3", cls="knk-caption")], "10_24")])],
+                label="Commitment"),
+        contact_section("knk_about_form"),
+    )
+
 # ---------------------------------------------------------------- CONTACT US
 def build_contact():
-    t = el("contact-us", "zXZD9Q", 1)["html"]
+    t = el("contact-us", "zXZD9Q", 1)["html"] + '<p><strong>Email:</strong> <a href="mailto:info@knkcar.com">info@knkcar.com</a></p>'
     return page(section([row([col([image(LOGO, "K&K Auto Accessories logo", cls="knk-contact-logo"),
                                    text(t, cls="knk-center knk-section-head"),
                                    contact_form("knk_contact_form", FIELDS, cls="knk-form", receiver=FORM_TO)])], cls="knk-narrow")],
@@ -377,6 +415,7 @@ PAGES = {
     "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction Solutions", "Discover the best alternative traction devices for winter driving with our snow socks. Easy to install and remove, these products ensure safety during snow storms. Perfect for your car"),
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
+    "about-us": ("About Us", build_about, "About Us", "K&K Auto Accessories: 40 years of excellence in design and manufacturing. Snow socks, floor mats and bike racks sold in more than 20 countries."),
     "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),
     "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
