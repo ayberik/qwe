@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.2.0
+ * Version: 1.2.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -26,6 +26,7 @@ function knk_products() {
 			'name'               => 'K&K Snow Socks Pro Series',
 			'image'              => 'https://knkcar.com/wp-content/uploads/2026/11/knk-snow-socks-urun-resim-2-min.jpg',
 			'category'           => 'Tire snow socks (textile traction devices)',
+			'material'           => 'High-tensile technical fabric with Kevlar stitching',
 			'brand'              => $brand,
 			'additionalProperty' => array(
 				array( '@type' => 'PropertyValue', 'name' => 'Certification', 'value' => 'EN 16662-1, DAkkS certified' ),
@@ -34,6 +35,7 @@ function knk_products() {
 				array( '@type' => 'PropertyValue', 'name' => 'SAE class', 'value' => 'Class S (low wheel-well clearance vehicles)' ),
 				array( '@type' => 'PropertyValue', 'name' => 'Sizes', 'value' => 'Medium, Large, XLarge, XXLarge, 3XLarge, 4XLarge' ),
 				array( '@type' => 'PropertyValue', 'name' => 'Maximum speed', 'value' => '25 mph' ),
+				array( '@type' => 'PropertyValue', 'name' => 'Tread color', 'value' => 'Black' ),
 			),
 		),
 		108 => array(

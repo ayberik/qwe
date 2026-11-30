@@ -57,6 +57,8 @@ The owner chose not to publish a phone number.
 **YouTube section:** the Snow Socks page (109) and the Buying Guide (171) have a "Tests and reviews" section built from `TFL_TEXT`, `tfl_results_html()`, `TFL2_DESC`, `OWNER_VIDEOS` and `VIDEOS_MORE` in `build_site.py`.
 - Sources: TFL's article; video titles and channels from YouTube oEmbed; the TFL numbers and the three owner-video summaries, which the owner supplied (Gemini watched the videos, 2026-11-30). Keep the sponsorship disclosure; K&K paid for the videos, so never call them "independent".
 - The owner asked to leave out the Jalopnik results sentence and the Sergiu Gabor video (`NpMmu0AliG0`).
+- The owner says every video is sponsored by K&K (2026-11-30), so each one is labeled "(sponsored)", except K&K's own channel video ("our own video"). The hero and "Snow Beast" embeds carry a sponsorship note too. Gemini had reported that Gen X Jefferson says the video is not sponsored; the owner's answer was used.
+- Kevlar stitching and the black tread are confirmed by the owner. They are on both pages and in the Product schema (`material`, "Tread color"; mu-plugin 1.2.1).
 - YouTube transcripts and the player API are blocked from the cloud container (bot check). Do not try to get around it; ask the owner to paste transcripts instead.
 
 ## Gotchas (learned the hard way)
@@ -78,7 +80,8 @@ The owner chose not to publish a phone number.
   - Expect 200 or 202. This notifies Bing and others; Google does not use IndexNow.
 - **Google Search Console and Bing Webmaster Tools:** they use the owner's Google or Microsoft account.
   - The Domain property's `google-site-verification=…` TXT record is on `@`, next to SPF (added 2026-11-30 with `overwrite:false`). Keep it, or the property loses verification.
-  - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). Next: import the property into Bing Webmaster Tools.
+  - Verified 2026-11-30. The owner resubmitted `https://knkcar.com/sitemap.xml` the same day; Google had last read it on 28 Nov 2026, from the old Builder site (13 pages). The site was imported into Bing Webmaster Tools the same day.
+  - Neither account is reachable from here. Work from the owner's screenshots or exports (Performance queries, Pages report, Enhancements, Bing Site Scan).
   - The 6 known old paths (/, /snow-socks, /floor-mats, /bike-rack, /contact-us, /snow-socks-winter) all resolve. Other old URLs are unknown: get the old sitemap from the owner, or watch the 404s in the Pages report.
 - **Review outreach drafts:** `knkcar-migration/marketing/outreach-emails.md` (target sites, email templates, rules).
 
@@ -92,8 +95,8 @@ The owner chose not to publish a phone number.
   - llms.txt descriptions come from the page excerpts in `knkcar-migration/build/excerpts.json`.
   - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
   - The only missing point is the telephone, which the owner chose not to publish.
-- Open: owner to check the TFL numbers against the video, confirm "Kevlar stitching" and "black tread" before they go on the site, and say which videos were paid (for per-video "sponsored" labels);
+- Open: owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  owner to import the site into Bing Webmaster Tools (no second GA tag); hPanel LLMs.txt "Check validity" + Web2Agent;
+  do not add a second Google Analytics tag (`G-92FV7FDJ3C` is already in Divi's head code); hPanel LLMs.txt "Check validity" + Web2Agent;
   delete the old Builder site after a while.
