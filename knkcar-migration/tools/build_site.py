@@ -293,7 +293,7 @@ def build_snow_socks():
                            text(el(P, "zcerBQ", 1)["html"], cls="knk-center knk-lead")])]),
                  row([col([video("95Z9RQkiif0", cls="knk-video")], "12_24"), col([video("-Bo6scp2qR4", cls="knk-video")], "12_24")])],
                 cls="knk-grey", label="Videos"),
-        section([row([col([text('<p class="knk-eyebrow-txt">Independent tests</p><h2>K&amp;K Snow Socks tested on YouTube</h2>',
+        section([row([col([text('<p class="knk-eyebrow-txt">Tests and reviews</p><h2>K&amp;K Snow Socks tested on YouTube</h2>',
                                 cls="knk-center knk-section-head")])], cls="knk-narrow"),
                  row([col([video("aUuV6Yljcx4", cls="knk-video")], "12_24", cls="knk-vcenter"),
                       col([text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT, cls="knk-feature")], "12_24", cls="knk-vcenter")]),
@@ -301,7 +301,7 @@ def build_snow_socks():
                                 + "<p>Watch this test in the video at the top of this page.</p>", cls="knk-feature"),
                            text(videos_more_html(), cls="knk-bullets"),
                            button("Read the Snow Socks Buying Guide", "/snow-socks-buying-guide/", cls="knk-btn")])], cls="knk-narrow")],
-                label="Independent tests"),
+                label="Tests and reviews"),
         section(cols([[image(M(g, "large"), alt, lightbox=True)] for g, alt in gallery], 2, cls="knk-narrow"), label="Infographics"),
         section([row([col([text(f'<h2>{H.escape(head[0])}</h2><p>{H.escape(head[1])}</p>', cls="knk-center knk-section-head")])])]
                 + cols([review_card(r) for r in reviews], 3, colcls="knk-card"), cls="knk-grey", anchor="reviews", label="Reviews"),
@@ -530,12 +530,12 @@ def build_buying_guide():
         section([row([col([heading("Snow socks vs. snow chains vs. winter tires", "h2", cls="knk-center"), text(compare)])], cls="knk-narrow")],
                 cls="knk-grey", label="Comparison"),
         section([row([col([heading("How to use snow socks", "h2"), text(usage, cls="knk-bullets")])], cls="knk-narrow")], label="Usage"),
-        section([row([col([text('<p class="knk-eyebrow-txt">Independent tests</p><h2>Tested by TFL and reviewed on YouTube</h2>',
+        section([row([col([text('<p class="knk-eyebrow-txt">Tests and reviews</p><h2>Tested by TFL and reviewed on YouTube</h2>',
                                 cls="knk-center knk-section-head"),
                            text("<h3>TFL: Snow Socks EXPOSED</h3>" + TFL_TEXT + "<h3>TFL: Snow Tires vs. Chains vs. Snow Socks</h3>" + TFL2_TEXT
                                 + f'<p>K&amp;K Snow Socks were also reviewed by <a href="{MENSGEAR_URL}" target="_blank" rel="noopener">Men&rsquo;s Gear</a>.</p>'
                                 + videos_more_html(), cls="knk-bullets")])], cls="knk-narrow")],
-                cls="knk-grey", label="Independent tests"),
+                cls="knk-grey", label="Tests and reviews"),
         section([row([col([heading("Why drivers choose K&amp;K Snow Socks", "h2"), text(why, cls="knk-bullets"),
                            button("See K&amp;K Snow Socks", "/snow-socks/", cls="knk-btn", align="left")])], cls="knk-narrow")],
                 label="Why K&K"),
@@ -559,7 +559,7 @@ PAGES = {
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
     "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
     "about-us": ("About Us", build_about, "About Us", "K&K Auto Accessories: 40 years of excellence in design and manufacturing. Snow socks, floor mats and bike racks sold in more than 20 countries."),
-    "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Snow Socks Buying Guide: How to Choose the Best Snow Socks for Your Tires", "How to choose snow socks for your tires: certification and legal acceptance, sizing, low-clearance cars, snow socks vs. chains vs. winter tires, and an independent test."),
+    "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Snow Socks Buying Guide: How to Choose the Best Snow Socks for Your Tires", "How to choose snow socks for your tires: certification and legal acceptance, sizing, low-clearance cars, snow socks vs. chains vs. winter tires, and real-world snow tests."),
     "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),
     "find-your-size": ("Find Your Size", build_find_your_size, "Find Your Size: Snow Socks Size Charts & Tire Size Finder", "Find the right K&K Snow Socks size for your tires: use the tire size finder, the size charts and the tire size compatibility list."),
 }
