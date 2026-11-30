@@ -23,6 +23,7 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
 - Tüm iletişim formları **info@knkcar.com** adresine gönderiyor (Divi form ayarı: `email.advanced.receiver`).
 - Ana sayfada, ürün kartlarının altında beden bulucu bölümü (`#find-your-size`) var.
 - E-posta: WP Mail SMTP, Titan üzerinden gönderiyor. Sunucu `smtp.titan.email:465` (SSL), kullanıcı ve zorunlu gönderen `info@knkcar.com`. Şifre yalnızca WordPress'teki eklenti ekranına girilir, bu depoda yoktur.
+- DNS: knkcar.com'a `_dmarc` TXT `v=DMARC1; p=none;` eklendi. Bu yalnızca izleme modu; Titan'ın MX, SPF ve DKIM kayıtları değişmedi.
 - Favicon: `plugin/knk-setup/site-icon.png` (K&K logosundan kare kırpım).
 - Gizlilik politikası WordPress'in gizlilik sayfası olarak ayarlı, footer'da linki var.
 - Temizlik: Elementor ve kullanılmayan temalar silindi. Twenty Twenty-Five, Divi'de bir sorun çıkarsa yedek tema olarak kalıyor.
