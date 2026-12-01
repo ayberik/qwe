@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.11.0
+ * Version: 1.12.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -562,3 +562,65 @@ add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
 	if ( knk_is_section_link( $item ) ) unset( $atts['aria-current'] );
 	return $atts;
 }, 10, 2 );
+
+/* 11. Hidden campaign copy of the Snow Socks page (owner, 2026-12-01): https://knkcar.com/snowsocks-new/ shows page 109
+       with The Weather Channel campaign ("TWC") links: Amazon Attribution tags and Walmart affiliate links per size, from the
+       owner's TWC_Amazon_Attribution_Tags.csv (copy in knkcar-migration/marketing/twc-attribution-links.csv).
+       It is page 109 itself served at a second address, so the owner's edits show up here too, and it is in no menu, sitemap,
+       llms.txt or site search. Search engines get noindex (header and meta). Every Amazon/Walmart link of a size that has a
+       TWC link is swapped, by product id; XS and S have none yet and keep the normal links. Menu links that jump to a section
+       of the Snow Socks page stay on this address; the canonical link still points to /snow-socks/. */
+function knk_twc_links() {
+	return array(
+		'amazon' => array(
+			'B0BH7KFYBG' => 'https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_075724D295D746AE3E9120C2BBB607C7_afap_abs&ref_=aa_maas&tag=maas', // M
+			'B0BH8CKBZS' => 'https://www.amazon.com/dp/B0BH8CKBZS?maas=maas_adg_94D2ADCD18B947404C3EC1FBE6C64C6A_afap_abs&ref_=aa_maas&tag=maas', // L
+			'B0BH87DFPJ' => 'https://www.amazon.com/dp/B0BH87DFPJ?maas=maas_adg_A94A790442B10F5D09B3EB975CD38F27_afap_abs&ref_=aa_maas&tag=maas', // XL
+			'B0BH8Q2BJ2' => 'https://www.amazon.com/dp/B0BH8Q2BJ2?maas=maas_adg_A2D0BE6BE4F04F5C6DF6C92508FAF069_afap_abs&ref_=aa_maas&tag=maas', // XXL
+			'B0CJ9W89GC' => 'https://www.amazon.com/dp/B0CJ9W89GC?maas=maas_adg_789F64395B0D8F7EEC04407B3A5919EB_afap_abs&ref_=aa_maas&tag=maas', // 3XL
+			'B0DGTJJXS8' => 'https://www.amazon.com/dp/B0DGTJJXS8?maas=maas_adg_965D0D380BEDB3ABCE2A46CAC471DAED_afap_abs&ref_=aa_maas&tag=maas', // 4XL
+		),
+		'walmart' => array(
+			'2207145545' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_1hror_y5xn4uo_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0', // M
+			'1144748728' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_6esjg_ugkbfj4_DF8373C1DFDC4791A01A9766EC195F84&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F1144748728%3FselectedSellerId%3D101114559%26selectedOfferId%3DDF8373C1DFDC4791A01A9766EC195F84', // L
+			'2065134182' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_2jvrf_rslunne_5BF0CBE273594021A028D2BBB99A6358&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2065134182%3FselectedSellerId%3D101114559%26selectedOfferId%3D5BF0CBE273594021A028D2BBB99A6358', // XL
+			'2400084369' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_b3b2k_oy602bj_B2AE915B4E60496280F8211D82EA8A30&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2400084369%3FselectedSellerId%3D101114559%26selectedOfferId%3DB2AE915B4E60496280F8211D82EA8A30', // XXL
+			'5116640957' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_un0bp_xwwas5m_A95285AFF0643C35B1C4A2BF91DC7FEC&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5116640957%3FselectedSellerId%3D101114559%26selectedOfferId%3DA95285AFF0643C35B1C4A2BF91DC7FEC', // 3XL
+			'11804120854' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_590365262_19t9t_9m8rv21_D651161AB9DB37709507700819A82ACF&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F11804120854%3FselectedSellerId%3D101114559%26selectedOfferId%3DD651161AB9DB37709507700819A82ACF', // 4XL
+		),
+	);
+}
+function knk_is_twc() {
+	static $on = null;
+	if ( null === $on ) {
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
+		$on = 'snowsocks-new' === trim( $path, '/' );
+	}
+	return $on;
+}
+add_filter( 'request', function ( $qv ) {
+	return knk_is_twc() ? array( 'page_id' => 109 ) : $qv;
+} );
+add_filter( 'redirect_canonical', function ( $url ) {
+	return knk_is_twc() ? false : $url;
+} );
+add_action( 'template_redirect', function () {
+	if ( ! knk_is_twc() || ! is_page( 109 ) ) return;
+	header( 'X-Robots-Tag: noindex, nofollow', true );
+	ob_start( 'knk_twc_swap_links' );
+}, 0 );
+add_action( 'wp_head', function () {
+	if ( knk_is_twc() ) echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+}, 0 );
+function knk_twc_swap_links( $html ) {
+	$t = knk_twc_links();
+	$put = function ( $found, $url ) { return false !== strpos( $found, '&amp;' ) ? str_replace( '&', '&amp;', $url ) : $url; };
+	$html = preg_replace_callback( '~https://www\.amazon\.com/dp/([A-Z0-9]{10})[^"\'\s<>]*~', function ( $m ) use ( $t, $put ) {
+		return isset( $t['amazon'][ $m[1] ] ) ? $put( $m[0], $t['amazon'][ $m[1] ] ) : $m[0];
+	}, $html );
+	$html = preg_replace_callback( '~https://goto\.walmart\.com/c/[^"\'\s<>]*?%2Fip%2F(\d+)[^"\'\s<>]*|https://www\.walmart\.com/ip/(\d+)[^"\'\s<>]*~', function ( $m ) use ( $t, $put ) {
+		$id = '' !== $m[1] ? $m[1] : ( isset( $m[2] ) ? $m[2] : '' );
+		return isset( $t['walmart'][ $id ] ) ? $put( $m[0], $t['walmart'][ $id ] ) : $m[0];
+	}, $html );
+	return preg_replace( '~(<a\b[^>]*\bhref=")https://knkcar\.com/snow-socks/(["#])~', '$1https://knkcar.com/snowsocks-new/$2', $html );
+}

@@ -52,7 +52,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.11.0) does twelve things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.12.0) does thirteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -67,7 +67,15 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
   - It goes to the size finder: `#size-finder` on 109 and 112, `#find-your-size` on home, and `/snow-socks/#size-finder` elsewhere. It replaced two fixed Buy on Amazon / Walmart buttons the same day, so visitors pick their size before buying.
   - Floor mats (108) and bike rack (110) keep a "Buy on Amazon" button for their own product.
   - Phones (≤767px) get a white bar along the bottom and extra body padding; Divi's back-to-top arrow sits at 84px there. Hidden in the Visual Builder (`et_fb`). For logged-in users it sits higher (100px), clear of Hostinger's admin-only "Agent" button;
-- keeps menu links that jump to a section (custom links with `#`) from being marked as the current page, widens the desktop dropdown to 280px, and gives sections with an id a 90px `scroll-margin-top` on desktop (fixed header). Divi's own smooth scroll handles menu clicks and closes the phone menu. The class `knk-tight-top` removes a section's top padding (the size finder under the hero). The separator lines in the phone menu are #dfe3ee; Divi's own were 3% black, too faint for the owner (2026-12-01).
+- keeps menu links that jump to a section (custom links with `#`) from being marked as the current page, widens the desktop dropdown to 280px, and gives sections with an id a 90px `scroll-margin-top` on desktop (fixed header). Divi's own smooth scroll handles menu clicks and closes the phone menu. The class `knk-tight-top` removes a section's top padding (the size finder under the hero). The separator lines in the phone menu are #dfe3ee; Divi's own were 3% black, too faint for the owner (2026-12-01);
+- serves a **hidden campaign copy of the Snow Socks page** at https://knkcar.com/snowsocks-new/ (owner, 2026-12-01, for a "TWC" campaign; only people with the link should reach it).
+  - It is page 109 itself at a second address (`request` filter on the path, `redirect_canonical` off). The owner's edits to page 109 show there too.
+  - It is not a separate WordPress page, so it is in no menu, sitemap, llms.txt or site search.
+  - Search engines get `X-Robots-Tag: noindex, nofollow` plus a robots meta tag. Do not add it to robots.txt, or crawlers could not see the noindex. The canonical link still points to /snow-socks/.
+  - An output buffer swaps every Amazon/Walmart link by product id (ASIN, Walmart item id) for the TWC link of that size (`knk_twc_links()`): size finder results, the "Why K&K" text links and image, and anything else on the page.
+  - The links come from the owner's file `knkcar-migration/marketing/twc-attribution-links.csv`. It covers M, L, XL, XXL, 3XL and 4XL; XS and S have no TWC link yet and keep the normal ones.
+  - Menu links that jump to a Snow Socks section stay on /snowsocks-new/; the fixed button goes to its own size finder.
+  - Other pages reached from the menu use the normal links.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
