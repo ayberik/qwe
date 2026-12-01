@@ -159,7 +159,7 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
   Google Analytics: two GA4 properties get the same data.
     - `G-92FV7FDJ3C`, in Divi's head code ("migrated from knkcar.com"), came from the old Builder site. It lives in a Google account the owner cannot open (the Search Console account has no Analytics).
-    - `G-VYQPDB84DY` is the owner's, added by the mu-plugin.
+    - `G-VYQPDB84DY` is the owner's, added by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
     - Remove the old one only when the owner says so. Do not add another gtag.js load or an analytics plugin (Site Kit etc.): that would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
