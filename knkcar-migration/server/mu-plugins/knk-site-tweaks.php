@@ -564,7 +564,7 @@ add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
 }, 10, 2 );
 
 /* 11. Hidden campaign copy of the Snow Socks page (owner, 2026-12-01): https://knkcar.com/snowsocks-new/ shows page 109
-       with The Weather Channel campaign ("TWC") links: Amazon Attribution tags and Walmart affiliate links per size, from the
+       with the links of the owner's "TWC" campaign (the name in their Amazon Attribution file; what TWC stands for is not known): Amazon Attribution tags and Walmart affiliate links per size, from the
        owner's TWC_Amazon_Attribution_Tags.csv (copy in knkcar-migration/marketing/twc-attribution-links.csv).
        It is page 109 itself served at a second address, so the owner's edits show up here too, and it is in no menu, sitemap,
        llms.txt or site search. Search engines get noindex (header and meta). Every Amazon/Walmart link of a size that has a
