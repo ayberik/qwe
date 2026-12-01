@@ -7,6 +7,8 @@ S = os.path.join(os.path.dirname(__file__), "..")
 ST = json.load(open(f"{S}/build/structure.json"))
 MEDIA_FILE = f"{S}/build/media-map.json"
 MEDIA = json.load(open(MEDIA_FILE))
+# Text the owner changed in the Divi Visual Builder, copied from the live pages so a rebuild keeps it.
+OWNER_EDITS = json.load(open(os.path.join(os.path.dirname(MEDIA_FILE), "owner-edits.json")))
 
 SIZES_DB = json.load(open(os.path.join(os.path.dirname(MEDIA_FILE), "..", "build", "media-sizes.json")))
 
@@ -293,8 +295,10 @@ def build_snow_socks():
     head, reviews = parse_reviews()
     tire_toggles = tire_size_toggles()
     faq = parse_pairs(sec(P, "zxZwjT")["els"][1]["html"])
+    OWN = OWNER_EDITS.get("snow-socks", {})
     return page(
-        section([row([col([hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
+        section([row([col([text(OWN["hero_title"], cls="knk-hero-title") if "hero_title" in OWN else
+                           hero_title("Better Traction than Snow Tires or Snow Chains:", "K&amp;K Auto Accessories - Automotive Snow Socks for Tires", "Best snow socks on the market! Sold more than 100K units in the USA")])]),
                  row([col([code(hero_picture_html())])])],
                 cls="knk-grey knk-hero", label="Hero"),
         section([row([col([code(SIZE_FINDER)])])], cls="knk-grey knk-tight-top", anchor="size-finder", label="Size finder"),
@@ -308,10 +312,10 @@ def build_snow_socks():
                 anchor="vs-chains", label="Snow socks vs chains"),
         section([row([col([heading("Why K&amp;K Snow Socks", "h2", cls="knk-center")])]),
                  row([col([image(M("ekran-gapra1-4nta1-4sa1-4-2024-11-13-164625"), "K&K Snow Socks", link=AMAZON_SS)], "9_24"),
-                      col([text(best[0]["html"], cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
-                 row([col([text(best[2]["html"], cls="knk-bullets")])])], anchor="why-kk", label="Best seller"),
-        section([row([col([heading("Find Your Size", "h2", cls="knk-center")])])]
-                + cols([[image(M(sz, "large"), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in zip(sizes, size_names)], 3), anchor="find-your-size", label="Find your size"),
+                      col([text(OWN.get("why_1", best[0]["html"]), cls="knk-bullets")], "15_24", cls="knk-vcenter")]),
+                 row([col([text(OWN.get("why_2", best[2]["html"]), cls="knk-bullets")])])], anchor="why-kk", label="Best seller"),
+        section([row([col([heading("Size Charts", "h2", cls="knk-center")])]),
+                 row([col([code(charts_slider_html(sizes, size_names))])])], anchor="size-charts", label="Size charts"),
         section([row([col([text('<p class="knk-eyebrow-txt">Tests and reviews</p><h2>K&amp;K Snow Socks tested on YouTube</h2>',
                                 cls="knk-center knk-section-head")])], cls="knk-narrow"),
                  row([col([code(single_video_html("aUuV6Yljcx4", VIDEO_STRIP[0][2]))], "12_24", cls="knk-vcenter"),
@@ -477,6 +481,18 @@ def _strip(label, items_html, mod=""):
             '<button type="button" class="knk-vc__nav" data-dir="-1" aria-label="Previous">&#8249;</button>'
             '<button type="button" class="knk-vc__nav" data-dir="1" aria-label="Next">&#8250;</button></div>'
             f'<div class="knk-vc__track">{items_html}</div></div>')
+
+def charts_slider_html(parts, names):
+    """The size charts, one per view (owner, 2026-12-01). They keep their wide shape; a click opens the full size."""
+    items = ""
+    for part, nm in zip(parts, names):
+        sizes = [(M(part, s), w) for s, w in (("medium_large", 768), ("large", 1024), ("1536x1536", 1536), ("2048x2048", 2048))]
+        assert all(m["src"] != M(part, None)["src"] for m, w in sizes), part
+        srcset = ", ".join(f'{m["src"]} {w}w' for m, w in sizes)
+        items += (f'<div class="knk-vc__item"><a class="knk-zoom" href="{M(part, None)["src"]}">'
+                  f'<img src="{M(part, "large")["src"]}" srcset="{srcset}" sizes="(min-width: 981px) 1080px, 92vw" '
+                  f'width="1024" height="420" alt="K&amp;K Snow Socks size chart - {nm}" loading="lazy"></a></div>')
+    return _strip("K&amp;K Snow Socks size charts", items, "knk-vc--1 knk-vc--charts")
 
 def gallery_slider_html(gallery):
     items = ""

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.10.1
+ * Version: 1.11.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -377,6 +377,7 @@ add_action( 'wp_head', function () {
 		. '@media (max-width:980px){body{--section-gutter:24px;--module-gutter:16px;--row-gutter-vertical:20px;--section-padding:28px}body .et_pb_section{padding-top:28px;padding-bottom:28px}body .et_pb_section.knk-hero{padding:24px 0 28px}body .et_pb_section.knk-light{padding:24px 0}}'
 		. '@media (min-width:981px){.et_pb_section[id]{scroll-margin-top:90px}#top-menu li ul.sub-menu{width:280px}#top-menu li li a{width:240px}}'
 		. 'body .et_pb_section.knk-tight-top{padding-top:0}'
+		. '#main-header .et_mobile_menu li a{border-bottom-color:#dfe3ee}'
 		. '.knk-review .knk-review-body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0!important}'
 		. '.knk-review .knk-review-body.is-open{display:block;overflow:visible}'
 		. '.knk-review .knk-more{background:none;border:0;padding:6px 0 0;margin:0;color:#d7262e;font:700 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:underline}'
@@ -411,6 +412,9 @@ add_action( 'wp_footer', function () {
 .knk-vc p.knk-vc__meta{margin:0;padding:0;font:500 13px/1.4 'DM Sans',sans-serif;color:#5d6478}
 p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 .knk-vc.knk-vc--2 .knk-vc__item{flex-basis:calc((100% - 18px)/2)}
+.knk-vc.knk-vc--1 .knk-vc__item{flex-basis:100%}
+.knk-vc.knk-vc--charts .knk-zoom{aspect-ratio:auto;background:none}
+.knk-vc.knk-vc--charts .knk-zoom img{height:auto;object-fit:fill}
 .knk-vc .knk-zoom{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 .knk-vc .knk-zoom img{width:100%;height:100%;object-fit:contain;display:block}
 .knk-vc.knk-vc--reviews .knk-vc__track{align-items:flex-start}
@@ -422,7 +426,7 @@ p.knk-vc__note{font-size:14px;font-style:italic;color:#5d6478;margin-top:4px}
 .knk-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .knk-lb .knk-lb__x{position:absolute;top:10px;right:16px;font:400 40px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 @media (max-width:980px){.knk-vc .knk-vc__item{flex-basis:calc((100% - 18px)/2)}}
-@media (max-width:600px){.knk-vc .knk-vc__bar{display:none}.knk-vc .knk-vc__item,.knk-vc.knk-vc--2 .knk-vc__item{flex-basis:86%}.knk-vc .knk-vc__track{gap:12px}}
+@media (max-width:600px){.knk-vc.knk-vc--1 .knk-vc__item{flex-basis:92%}.knk-vc .knk-vc__bar{display:none}.knk-vc .knk-vc__item,.knk-vc.knk-vc--2 .knk-vc__item{flex-basis:86%}.knk-vc .knk-vc__track{gap:12px}}
 </style>
 <script>
 (function () {
