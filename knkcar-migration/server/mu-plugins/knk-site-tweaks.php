@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.13.0
+ * Version: 1.14.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -646,3 +646,16 @@ document.addEventListener('click', function (e) {
 </script>
 	<?php
 }, 50 );
+
+/* 13. The owner's own Google Analytics property, G-VYQPDB84DY (created 2026-12-01 in the Google account that also holds
+       Search Console). The older tag G-92FV7FDJ3C in Divi's head code came from the old Builder site and belongs to an account
+       the owner cannot open; it keeps running until the owner decides. gtag.js loads once and serves both, and every
+       gtag('event') (size finder, store clicks) goes to both properties. If the Divi tag is ever removed, this loads gtag.js
+       itself. Printed after Divi's head code (wp_head 120). */
+add_action( 'wp_head', function () {
+	?>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-VYQPDB84DY';document.head.appendChild(g);gtag('js',new Date());}
+gtag('config','G-VYQPDB84DY');</script>
+	<?php
+}, 120 );

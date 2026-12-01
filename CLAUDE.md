@@ -52,7 +52,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.13.0) does fourteen things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.14.0) does fifteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -80,7 +80,8 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
     - GA4 page views for `/snowsocks-new/`. Ask the publisher to add `?utm_source=twc&utm_medium=display&utm_campaign=snowsocks-new`; the page works with query strings.
     - The click events below.
     - Amazon Attribution (TWC campaign, one ad group per size) for clicks, detail page views, carts and sales; Walmart's affiliate report for the Walmart links;
-- sends Google Analytics (GA4 `G-92FV7FDJ3C`, Divi head code) events for store clicks on every page: `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4.
+- sends Google Analytics (GA4 `G-92FV7FDJ3C`, Divi head code) events for store clicks on every page: `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4;
+- adds the owner's own GA4 property **G-VYQPDB84DY** (stream "knkcar.com", stream id 16454322691; created 2026-12-01 in the Google account that holds Search Console). It is a second `gtag('config')` after Divi's tag (wp_head 120), so gtag.js loads once and every event goes to both properties; if Divi's tag is removed, it loads gtag.js itself.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
@@ -156,6 +157,10 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  do not add a second Google Analytics tag (`G-92FV7FDJ3C` is already in Divi's head code); hPanel LLMs.txt "Check validity" + Web2Agent;
+  Google Analytics: two GA4 properties get the same data.
+    - `G-92FV7FDJ3C`, in Divi's head code ("migrated from knkcar.com"), came from the old Builder site. It lives in a Google account the owner cannot open (the Search Console account has no Analytics).
+    - `G-VYQPDB84DY` is the owner's, added by the mu-plugin.
+    - Remove the old one only when the owner says so. Do not add another gtag.js load or an analytics plugin (Site Kit etc.): that would double-count.
+  hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.
