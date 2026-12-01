@@ -1,0 +1,44 @@
+floor-mats.html  TITLE=K&K Automotive Universal Fit Floor Mats  | K&K Auto Accessories - Snows Socks & Premium Car Mats  DESC=snow sock, snow chain, alternative traction device, snow chain alternative, atd, snow tire, tire sock, car sock, auto sock, automotive sock, sock for tires, car snow sock, snow cable, winter driving, car emergency kit, traction aid, easy tire chain, snow tire chain, snow storm, tire chain for women, snow socks for tires, tire chain for suv, snow chain car, tire chain, snow socks for car tires, install snow socks, remove snow socks, use snow socks, snow chains for tires, traction socks, tire cable,  chain controls
+
+===== section id=zffEFW class=block block--desktop-first-visible block--mobile-first-visib
+P: Any Model, One Solution: K&K Automotive Universal Fit Floor Mats Flooring the World, One Car at a Time.
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/91nx5uovuxs._ac_sl1500_-A0xe8kXKn8tDL7bv.jpg alt=''
+P: LIMITED TIME OFFER: $20 OFF
+A[BUY NOW] -> https://www.amazon.com/dp/B08TLMFHQZ?ref=myi_title_dp&th=1
+
+===== section id=snowsock class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/81luyw6xz5l._ac_sl1500_-dOqlK9BEz2t2b4qo.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/910kmwihahl._ac_sl1500_-AGBMJp5pBPf0NEkK.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/91q9ipwqajl._ac_sl1500_-Awvj2QW4NPugB403.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/a1tasepalnl._ac_sl1500_-AE026VLVvOCwPKN5.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/81luyw6xz5l._ac_sl1500_-dOqlK9BEz2t2b4qo.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/910kmwihahl._ac_sl1500_-AGBMJp5pBPf0NEkK.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/91q9ipwqajl._ac_sl1500_-Awvj2QW4NPugB403.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/a1tasepalnl._ac_sl1500_-AE026VLVvOCwPKN5.jpg alt=''
+
+===== section id=zNsk-c class=block
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/2e214826-d557-4160-8f32-99d83cace4f0.__cr0-0-1500-1500_pt0_sx300_v1___-d95DaeXWj6fraGrM.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/a23fc63e-84f6-4c61-9861-c990fc89f6ac.__cr0-0-1500-1500_pt0_sx300_v1___-AVL3rnl0k5IML8WY.jpg alt=''
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/d7577a68-9323-495b-9ab6-114fb4520875.__cr0-0-1500-1500_pt0_sx300_v1___-AoPZr03PjlHKW0Qe.jpg alt=''
+H3: Water, snow, mud and debris are contained and will not leak through into the vehicle’s interior.
+H3: Simply cut through the lines until you find the perfect fitment!
+H3: Specially designed anti-slip back surface and clips catches the ground carpet of your car and gives you non-slip experience
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/ekran-gapra1-4nta1-4sa1-4-2023-10-05-153233-AQE8RMXv92fwEWbK.png alt=''
+
+===== section id=contact class=block
+H3: Contact Us
+P: If you're interested in hearing more about the way we work, have a business proposal, or are interested in making a purchase, we'd love to hear from you.
+P: Address: 506 Shaw Rd Unit 303 Sterling, VA 20166
+IMG: https://assets.zyrosite.com/YKbP0BRz4pH0B2qo/1-logo-min-YKbP0Q38Gzu1Z661.png alt=''
+A[] -> https://twitter.com/knk_accessories
+A[] -> https://www.facebook.com/profile.php?id=100090759360831
+A[] -> https://www.instagram.com/knk_accessory
+LABEL: Name
+INPUT: {"placeholder": "Your name", "type": "text"}
+LABEL: Last name
+INPUT: {"placeholder": "Your last name", "type": "text"}
+LABEL: Your email*
+INPUT: {"placeholder": "Your email address", "type": "text"}
+LABEL: Message*
+TEXTAREA: {"placeholder": "Enter your message", "type": "text"}
+BUTTON: Submit
