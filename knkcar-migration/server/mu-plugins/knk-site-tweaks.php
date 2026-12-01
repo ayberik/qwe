@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.12.0
+ * Version: 1.13.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -624,3 +624,25 @@ function knk_twc_swap_links( $html ) {
 	}, $html );
 	return preg_replace( '~(<a\b[^>]*\bhref=")https://knkcar\.com/snow-socks/(["#])~', '$1https://knkcar.com/snowsocks-new/$2', $html );
 }
+
+/* 12. Google Analytics events for store clicks (owner, 2026-12-01, to measure the TWC campaign page): a click on any Amazon or
+       Walmart link sends "click_amazon" or "click_walmart" with the size (when it comes from the size finder result), where
+       on the page the link was, and the link. GA4 adds the page path itself, so /snowsocks-new/ can be told apart. */
+add_action( 'wp_footer', function () {
+	?>
+<script>
+document.addEventListener('click', function (e) {
+	var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+	if (!a || typeof window.gtag !== 'function') return;
+	var store = /(^|\.)amazon\.com$/.test(a.hostname) ? 'amazon' : (/(^|\.)walmart\.com$/.test(a.hostname) ? 'walmart' : '');
+	if (!store) return;
+	var res = a.closest('.knk-sf__result'), size = res && res.querySelector('.knk-sf__size');
+	window.gtag('event', 'click_' + store, {
+		size: size ? size.textContent : '',
+		placement: res ? 'size_finder' : (a.closest('.knk-fbuy') ? 'fixed_button' : 'page'),
+		link_url: a.href
+	});
+}, true);
+</script>
+	<?php
+}, 50 );

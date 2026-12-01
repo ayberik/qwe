@@ -52,7 +52,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.12.0) does thirteen things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.13.0) does fourteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -76,6 +76,11 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
   - The links come from the owner's file `knkcar-migration/marketing/twc-attribution-links.csv`. It covers M, L, XL, XXL, 3XL and 4XL; XS and S have no TWC link yet and keep the normal ones.
   - Menu links that jump to a Snow Socks section stay on /snowsocks-new/; the fixed button goes to its own size finder.
   - Other pages reached from the menu use the normal links.
+  - Measuring it (owner asked 2026-12-01; the link went to a publisher as a direct ad):
+    - GA4 page views for `/snowsocks-new/`. Ask the publisher to add `?utm_source=twc&utm_medium=display&utm_campaign=snowsocks-new`; the page works with query strings.
+    - The click events below.
+    - Amazon Attribution (TWC campaign, one ad group per size) for clicks, detail page views, carts and sales; Walmart's affiliate report for the Walmart links;
+- sends Google Analytics (GA4 `G-92FV7FDJ3C`, Divi head code) events for store clicks on every page: `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
