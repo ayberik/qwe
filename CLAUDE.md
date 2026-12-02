@@ -42,6 +42,7 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
 | privacy-policy | 3 |
 | about-us | 162 |
 | snow-socks-buying-guide | 171 |
+| size ("Find Your Size (Store)", the owner's copy of find-your-size for shop customers, 2026-12-02) | 243 |
 
 Menu id 5 is assigned to `primary-menu`. "Snow Socks" (item 117) links to the product page. Its dropdown (owner, 2026-11-30) holds six custom links that jump to sections of that page, then the guide:
 - Find My Size `/snow-socks/#size-finder` (218), Snow Socks vs Snow Chains `#vs-chains` (219), Why K&K Snow Socks `#why-kk` (220), Demonstration Videos `#videos` (221), Testimonials `#reviews` (222), FAQ `#faq` (223);
@@ -52,7 +53,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.14.0) does fifteen things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.15.0) does sixteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -68,18 +69,19 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
   - Floor mats (108) and bike rack (110) keep a "Buy on Amazon" button for their own product.
   - Phones (≤767px) get a white bar along the bottom and extra body padding; Divi's back-to-top arrow sits at 84px there. Hidden in the Visual Builder (`et_fb`). For logged-in users it sits higher (100px), clear of Hostinger's admin-only "Agent" button;
 - keeps menu links that jump to a section (custom links with `#`) from being marked as the current page, widens the desktop dropdown to 280px, and gives sections with an id a 90px `scroll-margin-top` on desktop (fixed header). Divi's own smooth scroll handles menu clicks and closes the phone menu. The class `knk-tight-top` removes a section's top padding (the size finder under the hero). The separator lines in the phone menu are #dfe3ee; Divi's own were 3% black, too faint for the owner (2026-12-01);
-- serves a **hidden campaign copy of the Snow Socks page** at https://knkcar.com/snowsocks-new/ (owner, 2026-12-01, for a "TWC" campaign, the name in the owner's Amazon Attribution file; what TWC stands for is not known. Only people with the link should reach it).
+- serves a **hidden campaign copy of the Snow Socks page** at https://knkcar.com/socks/ (owner, 2026-12-01; until 2026-12-02 it was /snowsocks-new/, which now 301-redirects to /socks/ with its query string, for a "TWC" campaign, the name in the owner's Amazon Attribution file; what TWC stands for is not known. Only people with the link should reach it).
   - It is page 109 itself at a second address (`request` filter on the path, `redirect_canonical` off). The owner's edits to page 109 show there too.
   - It is not a separate WordPress page, so it is in no menu, sitemap, llms.txt or site search.
   - Search engines get `X-Robots-Tag: noindex, nofollow` plus a robots meta tag. Do not add it to robots.txt, or crawlers could not see the noindex. The canonical link still points to /snow-socks/.
   - An output buffer swaps every Amazon/Walmart link by product id (ASIN, Walmart item id) for the TWC link of that size (`knk_twc_links()`): size finder results, the "Why K&K" text links and image, and anything else on the page.
   - The links come from the owner's file `knkcar-migration/marketing/twc-attribution-links.csv`. It covers M, L, XL, XXL, 3XL and 4XL; XS and S have no TWC link yet and keep the normal ones.
-  - Menu links that jump to a Snow Socks section stay on /snowsocks-new/; the fixed button goes to its own size finder.
+  - Menu links that jump to a Snow Socks section stay on /socks/; the fixed button goes to its own size finder.
   - Other pages reached from the menu use the normal links.
   - Measuring it (owner asked 2026-12-01; the link went to a publisher as a direct ad):
-    - GA4 page views for `/snowsocks-new/`. Ask the publisher to add `?utm_source=twc&utm_medium=display&utm_campaign=snowsocks-new`; the page works with query strings.
+    - GA4 page views for `/socks/`. The ad link is `https://knkcar.com/socks/?utm_source=twc&utm_medium=display&utm_campaign=snowsocks-new`; the campaign name was kept from the first link so reports stay in one row.
     - The click events below.
     - Amazon Attribution (TWC campaign, one ad group per size) for clicks, detail page views, carts and sales; Walmart's affiliate report for the Walmart links;
+- keeps the **in-store size page** https://knkcar.com/size/ (page 243) free of any "buy on Amazon/Walmart" (owner, 2026-12-02: "kesinlikle"): `knk_is_store_page()`. The size finder button says "Find My Size", its result shows the size only (its data carries no store links), and the fixed button says "Find My Size" and goes to `#size-finder`. The page's own Buy on Amazon/Walmart row and the Amazon link on the contact logo were removed from its content the same day;
 - sends Google Analytics (GA4 `G-92FV7FDJ3C`, Divi head code) events for store clicks on every page: `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4;
 - adds the owner's own GA4 property **G-VYQPDB84DY** (stream "knkcar.com", stream id 16454322691; created 2026-12-01 in the Google account that holds Search Console). It is a second `gtag('config')` after Divi's tag (wp_head 120), so gtag.js loads once and every event goes to both properties; if Divi's tag is removed, it loads gtag.js itself.
 

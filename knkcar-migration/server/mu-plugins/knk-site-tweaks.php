@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.14.0
+ * Version: 1.15.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -236,8 +236,15 @@ add_action( 'wp_footer', function () {
 
 /* 5. Tire size finder (replaces the knksnowsocks.com iframe). A page shows it wherever its content has <div class="knk-sf"></div>.
       Same rule as knksnowsocks.com: the tire's circumference in mm decides the size (checked against it on 2026-11-30). */
+/* The in-store size page (owner, 2026-12-02): https://knkcar.com/size/ (page 243, "Find Your Size (Store)", the owner's copy
+   of find-your-size for shop customers). It must not mention buying on Amazon or Walmart: the size finder shows the size only
+   (no store links in its data either) and the fixed button just says "Find My Size". */
+function knk_is_store_page() {
+	return is_page( array( 243, 'size' ) );
+}
+
 function knk_sf_data() {
-	return array(
+	$d = array(
 		'metric' => array( 'width' => array( 155, 165, 175, 185, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335, 345, 355, 375, 385, 405 ), 'aspect' => array( 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95 ), 'rim' => array( 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 ) ),
 		'inch' => array( 'diameter' => array( 21, 22, 23, 24, 24.5, 25, 26, 27, 27.5, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42 ), 'width' => array( 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5 ), 'rim' => array( 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 ) ),
 		'max' => 2859.95,
@@ -253,6 +260,11 @@ function knk_sf_data() {
 			array( 'code' => '4XL', 'name' => '4X-Large', 'min' => 2669.9, 'amazon' => 'https://www.amazon.com/dp/B0DGTJJXS8?maas=maas_adg_F49E62853E14F47A61AE7BEA08195856_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_28mig_kjheud0_D651161AB9DB37709507700819A82ACF&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F11804120854%3FselectedSellerId%3D101114559%26selectedOfferId%3DD651161AB9DB37709507700819A82ACF', 'chart' => '/wp-content/uploads/2026/11/knk-4xl-web-red-scaled.jpg' ),
 		),
 	);
+	if ( knk_is_store_page() ) {
+		$d['store'] = true;
+		foreach ( $d['sizes'] as $n => $size ) { $d['sizes'][ $n ]['amazon'] = ''; $d['sizes'][ $n ]['walmart'] = ''; }
+	}
+	return $d;
 }
 add_action( 'wp_footer', function () {
 	if ( ! is_singular() ) return;
@@ -314,10 +326,10 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 		return '<p class="knk-sf__label">Your K&amp;K Snow Socks size for ' + esc(t) + '</p>' +
 			'<p class="knk-sf__size">' + esc(s.name) + '</p>' +
 			'<div class="knk-sf__scale" aria-hidden="true">' + scale + '</div>' +
-			'<div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon" href="' + esc(s.amazon) + '" target="_blank" rel="noopener sponsored">Buy on Amazon</a>' +
-			(s.walmart ? '<a class="knk-buy__btn knk-buy__btn--walmart" href="' + esc(s.walmart) + '" target="_blank" rel="noopener sponsored">Buy on Walmart</a>' : '') + '</div>' +
+			(s.amazon ? '<div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon" href="' + esc(s.amazon) + '" target="_blank" rel="noopener sponsored">Buy on Amazon</a>' +
+			(s.walmart ? '<a class="knk-buy__btn knk-buy__btn--walmart" href="' + esc(s.walmart) + '" target="_blank" rel="noopener sponsored">Buy on Walmart</a>' : '') + '</div>' : '') +
 			(s.chart ? '<p class="knk-sf__more"><a href="' + esc(s.chart) + '" target="_blank" rel="noopener">See all tire sizes that fit ' + esc(s.name) + '</a></p>'
-				: '<p class="knk-sf__more">' + esc(s.name) + ' is sold on Amazon.</p>');
+				: (s.amazon ? '<p class="knk-sf__more">' + esc(s.name) + ' is sold on Amazon.</p>' : ''));
 	}
 	function noneHtml(t) {
 		return '<p class="knk-sf__size knk-sf__size--none">We couldn&rsquo;t find a size for this tire</p>' +
@@ -332,7 +344,7 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 			'<div class="knk-sf__fields" data-fields="metric">' + field(p + 'mw', 'Width (mm)', D.metric.width) + field(p + 'mar', 'Aspect ratio', D.metric.aspect) + field(p + 'mrim', 'Rim (inch)', D.metric.rim) + '</div>' +
 			'<div class="knk-sf__fields" data-fields="inch" hidden>' + field(p + 'iw', 'Diameter (in)', D.inch.diameter) + field(p + 'iar', 'Width (in)', D.inch.width) + field(p + 'irim', 'Rim (inch)', D.inch.rim) + '</div>' +
 			'<p class="knk-sf__tire" hidden>Your tire: <b data-tire></b></p>' +
-			'<button type="button" class="knk-sf__go">Find My Size &amp; Buy on Amazon or Walmart</button>' +
+			'<button type="button" class="knk-sf__go">' + (D.store ? 'Find My Size' : 'Find My Size &amp; Buy on Amazon or Walmart') + '</button>' +
 			'<p class="knk-sf__msg" hidden>Please select all three values.</p>' +
 			'<div class="knk-sf__result" aria-live="polite"></div></div>';
 		var sets = { metric: root.querySelector('[data-fields="metric"]'), inch: root.querySelector('[data-fields="inch"]') };
@@ -519,7 +531,9 @@ add_action( 'wp_footer', function () {
 		110 => 'https://www.amazon.com/dp/B0FBWZRZVB?maas=maas_adg_D33D2CD7467747B60AE64FC03C89DD9B_afap_abs&ref_=aa_maas&tag=maas' );
 	$finder = array( 109 => '#size-finder', 112 => '#size-finder', 107 => '#find-your-size' );
 	echo '<div class="knk-fbuy">';
-	if ( isset( $own[ $id ] ) ) {
+	if ( knk_is_store_page() ) {
+		echo '<a class="knk-fbuy__btn knk-fbuy__btn--find" href="#size-finder"><b>Find My Size</b></a>';
+	} elseif ( isset( $own[ $id ] ) ) {
 		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--amazon" href="%s" target="_blank" rel="noopener sponsored">Buy on Amazon</a>', esc_url( $own[ $id ] ) );
 	} else {
 		printf( '<a class="knk-fbuy__btn knk-fbuy__btn--find" href="%s"><b>Find My Size</b> <span class="knk-fbuy__sub"><span>&amp; Buy on</span> <span>Amazon or Walmart</span></span></a>',
@@ -563,13 +577,15 @@ add_filter( 'nav_menu_link_attributes', function ( $atts, $item ) {
 	return $atts;
 }, 10, 2 );
 
-/* 11. Hidden campaign copy of the Snow Socks page (owner, 2026-12-01): https://knkcar.com/snowsocks-new/ shows page 109
+/* 11. Hidden campaign copy of the Snow Socks page (owner, 2026-12-01): https://knkcar.com/socks/ shows page 109
        with the links of the owner's "TWC" campaign (the name in their Amazon Attribution file; what TWC stands for is not known): Amazon Attribution tags and Walmart affiliate links per size, from the
        owner's TWC_Amazon_Attribution_Tags.csv (copy in knkcar-migration/marketing/twc-attribution-links.csv).
        It is page 109 itself served at a second address, so the owner's edits show up here too, and it is in no menu, sitemap,
        llms.txt or site search. Search engines get noindex (header and meta). Every Amazon/Walmart link of a size that has a
        TWC link is swapped, by product id; XS and S have none yet and keep the normal links. Menu links that jump to a section
-       of the Snow Socks page stay on this address; the canonical link still points to /snow-socks/. */
+       of the Snow Socks page stay on this address; the canonical link still points to /snow-socks/.
+       It was at /snowsocks-new/ first; on 2026-12-02 the owner moved it to /socks/. The old address now redirects (301) to
+       /socks/ with its query string, so an ad link that still uses it keeps working and keeps its utm tags. */
 function knk_twc_links() {
 	return array(
 		'amazon' => array(
@@ -594,12 +610,19 @@ function knk_is_twc() {
 	static $on = null;
 	if ( null === $on ) {
 		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
-		$on = 'snowsocks-new' === trim( $path, '/' );
+		$on = 'socks' === trim( $path, '/' );
 	}
 	return $on;
 }
 add_filter( 'request', function ( $qv ) {
 	return knk_is_twc() ? array( 'page_id' => 109 ) : $qv;
+} );
+add_action( 'init', function () {
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
+	if ( 'snowsocks-new' !== trim( (string) parse_url( $uri, PHP_URL_PATH ), '/' ) ) return;
+	$q = (string) parse_url( $uri, PHP_URL_QUERY );
+	wp_redirect( home_url( '/socks/' ) . ( '' !== $q ? '?' . $q : '' ), 301 );
+	exit;
 } );
 add_filter( 'redirect_canonical', function ( $url ) {
 	return knk_is_twc() ? false : $url;
@@ -622,12 +645,12 @@ function knk_twc_swap_links( $html ) {
 		$id = '' !== $m[1] ? $m[1] : ( isset( $m[2] ) ? $m[2] : '' );
 		return isset( $t['walmart'][ $id ] ) ? $put( $m[0], $t['walmart'][ $id ] ) : $m[0];
 	}, $html );
-	return preg_replace( '~(<a\b[^>]*\bhref=")https://knkcar\.com/snow-socks/(["#])~', '$1https://knkcar.com/snowsocks-new/$2', $html );
+	return preg_replace( '~(<a\b[^>]*\bhref=")https://knkcar\.com/snow-socks/(["#])~', '$1https://knkcar.com/socks/$2', $html );
 }
 
 /* 12. Google Analytics events for store clicks (owner, 2026-12-01, to measure the TWC campaign page): a click on any Amazon or
        Walmart link sends "click_amazon" or "click_walmart" with the size (when it comes from the size finder result), where
-       on the page the link was, and the link. GA4 adds the page path itself, so /snowsocks-new/ can be told apart. */
+       on the page the link was, and the link. GA4 adds the page path itself, so /socks/ can be told apart. */
 add_action( 'wp_footer', function () {
 	?>
 <script>
