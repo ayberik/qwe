@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.15.0
+ * Version: 1.15.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -618,8 +618,14 @@ add_filter( 'request', function ( $qv ) {
 	return knk_is_twc() ? array( 'page_id' => 109 ) : $qv;
 } );
 add_action( 'init', function () {
+	// One address for the campaign page, so GA4 shows one row: /snowsocks-new/, www.knkcar.com/socks and /socks (no slash)
+	// all go to https://knkcar.com/socks/ with their query string (utm tags). redirect_canonical is off for this page.
 	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
-	if ( 'snowsocks-new' !== trim( (string) parse_url( $uri, PHP_URL_PATH ), '/' ) ) return;
+	$path = (string) parse_url( $uri, PHP_URL_PATH );
+	$slug = trim( $path, '/' );
+	if ( 'snowsocks-new' !== $slug && 'socks' !== $slug ) return;
+	$host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( (string) $_SERVER['HTTP_HOST'] ) : '';
+	if ( 'socks' === $slug && '/socks/' === $path && $host === wp_parse_url( home_url(), PHP_URL_HOST ) ) return;
 	$q = (string) parse_url( $uri, PHP_URL_QUERY );
 	wp_redirect( home_url( '/socks/' ) . ( '' !== $q ? '?' . $q : '' ), 301 );
 	exit;
