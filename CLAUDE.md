@@ -15,17 +15,17 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
   - The installation id changes whenever the domain changes. Look it up again with `GET https://developers.hostinger.com/api/hosting/v1/wordpress/installations`.
 - **Theme:** Divi 5.19 (Elegant Themes account `superwiseglobal`; the update key is saved in WordPress).
   - Fixed 2026-11-30: the first key belonged to the Elegant Themes team account, so Elegant Themes rejected it for `superwiseglobal` (`et_account_api_key_status` "invalid" while `et_account_status` was "active"). The owner entered the account's own key; the warning is gone and Divi 5.19.1 is up to date.
-- **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
+- **Plugins:** all-in-one-seo-pack (All in One SEO), hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
 - **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
 - **Design system:** `DESIGN.md` at the repository root (the DESIGN.md format collected in github.com/voltagent/awesome-design-md). It holds the site's colors, fonts, spacing, components and rules, measured on the live site on 2026-12-03 (1440px and 390px).
   - Read it before building or restyling anything. When the owner changes the look, update it in the same change.
   - Check it with `npx --yes @google/design.md@0.4.0 lint DESIGN.md` (0 errors, 0 warnings).
   - The visual version for the owner is `knkcar-migration/design/style-guide.html`, self-contained (fonts and images inlined, opens offline). Edit `design/style-guide.src.html`, rebuild with `python3 -I knkcar-migration/tools/style_guide.py`, and keep it in step with DESIGN.md.
-  - Its "Known inconsistencies" (7 small ones on the live site) are not fixed yet; each needs the owner's OK.
+  - The 7 "Known inconsistencies" it listed were fixed on 2026-12-03 with the owner's OK (see Status). None are open.
 
 ## How to reach the site
 1. **Hostinger API:** `https://developers.hostinger.com/...`. The proxy injects the API token, so no key is needed.
-   - Covers plugins, themes, files (read, list, TUS upload), DNS, PHP and one-click login links.
+   - Covers plugins, themes, files (read, list, TUS upload), DNS, PHP and one-click login links. Reading a file returns text files only; an image cannot be downloaded that way.
    - Operation catalogue: `npm pack @hostinger/mcp` → `src/core/tools/*.ts`, and the bundled `skills/`.
 2. **Site MCP (Hostinger AI Assistant):** pages, media, menus, SEO, settings, users.
    - Mint a JWT with `GET /api/hosting/v1/accounts/u171213837/wordpress/31823721/jwt-token`. It returns `token` and `mcp_url`.
@@ -33,7 +33,9 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
    - Client: `knkcar-migration/tools/wpmcp.mjs`, `ex.mjs`, `exf.mjs`. Run them with `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`.
 3. **Settings the MCP cannot write** (post meta, theme options, other options, custom CSS, site icon): use the one-shot plugin in `knkcar-migration/plugin/knk-setup/`.
    - Write a `config.json`, upload it with `tools/upload_plugin.sh` (TUS upload; host `srv1281-files.hstgr.io` must be allowed), then deploy with `POST .../websites/{domain}/wordpress/plugins/deploy`.
-   - The plugin deletes its own config after it runs. Deactivate and uninstall it afterwards.
+   - The plugin deletes its own config after it runs. Deactivate and uninstall it afterwards (`plugins-deactivate`, then `plugins-delete` with `{"plugin_file":"knk-setup/knk-setup.php"}`).
+   - The deploy activates it without loading the theme or the other plugins. Steps that need Divi or All in One SEO therefore run on the next page request (`clear-divi-cache.flag`, `aioseo.json`).
+   - Its reports in `wp-content/uploads/` (`knk-setup-report.json`, `knk-setup-cache.json`, `knk-setup-aioseo.json`) are public until the uninstall deletes them.
 
 ## Pages (Divi 5 block markup, `wp:divi/placeholder` wrapper)
 | Page | WP ID |
@@ -51,7 +53,7 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
 Menu id 5 is assigned to `primary-menu`. "Snow Socks" (item 117) links to the product page. Its dropdown (owner, 2026-11-30) holds six custom links that jump to sections of that page, then the guide:
 - Find My Size `/snow-socks/#size-finder` (218), Snow Socks vs Snow Chains `#vs-chains` (219), Why K&K Snow Socks `#why-kk` (220), Demonstration Videos `#videos` (221), Testimonials `#reviews` (222), FAQ `#faq` (223);
 - "Snow Socks Buying Guide" (173) stays last; the owner did not list it, so it was kept and they were told it can be removed. The old "K&K Snow Socks" item (189) was deleted.
-- Top-level order: Home 1, Floor Mats 2, Snow Socks 3 (children 4–10), Bike Racks 11, Contact US 12, Find Your Size 13.
+- Top-level order: Home 1, Floor Mats 2, Snow Socks 3 (children 4–10), Bike Racks 11, Contact Us 12, Find Your Size 13.
 
 About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
 
@@ -95,6 +97,9 @@ The owner chose not to publish a phone number.
 **Editing:** the owner may also edit in the Divi Visual Builder. Read the live page content (`pages-get`) and change that, rather than regenerating from `build_site.py`, which would overwrite their edits.
 - Before re-uploading a page with `create_pages.mjs`, run `knkcar-migration/tools/livecheck.mjs <slug>…`. It reports "unchanged" only if the live page still matches `build/<slug>.json`; on "CHANGED", patch the live content instead.
 - Or carry the owner's edit into the build. Copy the edited block's HTML from the live content into `knkcar-migration/build/owner-edits.json`, which `build_site.py` reads (`OWNER_EDITS`). Rebuild, then compare live and build block by block: only your intended change should differ.
+- To replace exact strings in live pages (for example an image URL after a picture is swapped), use `node knkcar-migration/tools/swapurl.mjs [--dry] pairs.json <page id>…` with `pairs.json` = `[["old","new"],…]`.
+  - It reads each page with `context: edit`, saves only the pages that change, and reports what it replaced and what is left.
+  - Then update `build/media-map.json` and `build/media-sizes.json` so a rebuild gives the same page; `livecheck.mjs` should report "unchanged".
 - Done 2026-12-01 for page 109. The owner had rewritten the hero title ("Certified & Approved: Better Traction than Snow Chains" / "K&K Snow Socks for Tires" / "Be ready when winter hits! …") and both "Why K&K" bullet lists ("for 5 years straight" etc.).
 
 **Snow Socks hero (2026-11-30):** a comparison graphic replaced the TFL video at the top of page 109 (`hero_picture_html()` in `build_site.py`, lightbox on desktop).
@@ -126,7 +131,10 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - Columns need `phone` flexType `24_24` and rows need layout `flexWrap: wrap`, or they will not stack on phones.
   - An empty `{}` is saved as `[]`.
   - Module schemas are served at `/wp-content/themes/Divi/includes/builder-5/visual-builder/packages/module-library/src/components/<module>/{module.json,conversion-outline.json}`.
-- **Divi CSS cache:** after changing global CSS or theme options, re-save the pages (`pages-update` with the same content) to clear the per-page cache. Otherwise stale CSS is served.
+- **Divi CSS cache:** the site CSS (`build/knk.css`) is WordPress Additional CSS (`custom_css` post 113). Divi copies it into each page's cached CSS (`et-critical-inline-css`). After changing it or the theme options, re-save every page, or the old CSS is served.
+  - `pages-update` with only `{"id":N,"status":"publish"}` is enough to re-save a page; the content need not be sent.
+  - Clearing Divi's cache in PHP (`ET_Core_PageResource::remove_static_resources('all','all')`, knk-setup v2.2) did not refresh the pages (2026-12-03).
+  - The 404 page and other views without builder content use `wp-content/et-cache/global/et-divi-customizer.min.css`, which kept the old CSS. Replace the knk.css part of that file and upload it over the old one (TUS upload).
 - **`themes-activate` ability:** it lowercases the stylesheet, so use the Hostinger API `themes/activate` with `{"theme":"Divi"}`.
 - **Responses:** `pages-search` responses are huge; pass `_fields`.
 - **Email:**
@@ -134,6 +142,8 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - knkcar.com DNS: MX, SPF and DKIM are Titan's, plus `_dmarc` `p=none`. Never overwrite them; use `overwrite:false`.
 - **Caching:** the Hostinger CDN (`hcdn`) is in front of the site. Purge it with `hosting_cdn_purge-cache` if changes do not show.
   - hcdn converts images to WebP and sends phones at most 800px width (a desktop browser gets the full size). A test browser then reports a small `naturalWidth` for `srcset` images (e.g. 288). That number is density-corrected; the file itself is 800px.
+  - hcdn also caps every image at 1600px wide, for every client. A larger original is never served, so 1600px is enough for site images.
+  - hcdn answers 429 to curl when it sends a browser user agent; use a plain one (`knkcar-check/1.0`) or Playwright. Page HTML is not cached by hcdn.
 
 ## Search engines and outreach
 - **IndexNow:** key file `https://knkcar.com/94e0dc506c37f0f3ee7bfc74bf25d3b4.txt` (copy in `knkcar-migration/server/indexnow-key.txt`).
@@ -159,15 +169,26 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - Agent readiness scan (`/api/agent-readiness/v1/scans`), 2026-11-30: 76 (B), then 87 (B), then 99/100 (A).
   - The only missing point is the telephone, which the owner chose not to publish.
 - Merged 2026-12-01 at the owner's request: PR https://github.com/ayberik/qwe/pull/1 (`claude/compassionate-goodall-bubotn` into the default branch `claude/hostinger-plugin-install-jtsf3y`). New sessions see this runbook and the kit; later work needs a new PR.
+- **Not merged yet:** branch `claude/compassionate-goodall-bubotn` has two newer commits (2026-12-02). The hidden campaign page moved to https://knkcar.com/socks/ (/snowsocks-new/ redirects there), and the in-store size page https://knkcar.com/size/ (page 243) shows no store links.
+  - Its mu-plugin v1.15.1 is the one running on the site. Do not deploy the v1.14.0 copy from another branch; merge that branch first.
+- Done 2026-12-03 (owner: "hepsını duzelt bakalım", fix them all): the 7 inconsistencies listed in DESIGN.md.
+  - In `knk.css` (Additional CSS):
+    - the contact form's Submit button is navy like `knk-btn`;
+    - review meta lines are `#5d6478`;
+    - links without a class in text modules are underlined;
+    - the FAQ "+" icon is navy;
+    - form fields type in ink, with `#5d6478` placeholders.
+  - Menu item 12 and page 111 are titled "Contact Us" (was "Contact US").
+  - The infographic typo is fixed in a corrected copy, media 247 (`knk-general-information-v2.jpg`, 1600×656, made from the 1600px version the CDN serves); `build/media-map.json` points to it.
+    - The 2560px original, media 67, still says "Tier" and stays in the library. The designer should fix the source file.
+  - Every page was re-saved and the CDN purged; the owner got phone and desktop screenshots.
 - Open: owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
-  Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
+  Class 2, FAQ says Class 1); the designer to fix "Tier"→"Tire" in the original general-information infographic file (the site already shows a corrected copy, media 247);
   Google Analytics: two GA4 properties get the same data.
     - `G-92FV7FDJ3C`, in Divi's head code ("migrated from knkcar.com"), came from the old Builder site. It lives in a Google account the owner cannot open (the Search Console account has no Analytics).
     - `G-VYQPDB84DY` is the owner's, added by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
     - Remove the old one only when the owner says so. Do not add another gtag.js load or an analytics plugin (Site Kit etc.): that would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
-  the 7 "Known inconsistencies" in DESIGN.md (contact form button and placeholders, review-meta grey, links in text,
-  FAQ "+" icon, "Contact US" menu label, infographic typo) await the owner's OK (shown to them 2026-12-03);
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.

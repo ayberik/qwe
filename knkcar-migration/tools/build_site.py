@@ -739,7 +739,7 @@ PAGES = {
     "floor-mats": ("Floor Mats", build_floor_mats, "K&K Automotive Universal Fit Floor Mats", "K&K Automotive Universal Fit Floor Mats. Any model, one solution: all-weather, trim-to-fit car floor mats with anti-slip backing."),
     "snow-socks": ("Snow Socks", build_snow_socks, "Snow Socks for Tires: Ultimate Traction", "K&K Snow Socks: an EN 16662-1 certified, Colorado DOT-approved alternative to snow chains. Fits low-clearance cars and goes on in about 5 minutes."),
     "bike-rack": ("Bike Racks", build_bike_rack, "K&K Automotive Cross-Country Trunk Bike Rack", "K&K Automotive Cross-Country Trunk Bike Rack: premium trunk-mount bicycle carrier. Secure, durable, no rust, no mess!"),
-    "contact-us": ("Contact US", build_contact, "Contact US", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
+    "contact-us": ("Contact Us", build_contact, "Contact Us", "Get in touch with K&K Auto Accessories. Our support team will get back to you in under 2 hours."),
     "about-us": ("About Us", build_about, "About Us", "K&K Auto Accessories: 40 years of excellence in design and manufacturing. Snow socks, floor mats and bike racks sold in more than 20 countries."),
     "snow-socks-buying-guide": ("Snow Socks Buying Guide", build_buying_guide, "Best Snow Socks for Tires: Buying Guide", "How to choose snow socks for your tires: certification, sizing, low-clearance cars, socks vs. chains vs. winter tires, and TFL test results."),
     "privacy-policy": ("Privacy Policy", build_privacy, "Privacy Policy", "How K&K Auto Accessories collects, uses and protects information when you visit knkcar.com, including contact forms and Google Analytics."),

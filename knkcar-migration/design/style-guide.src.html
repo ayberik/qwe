@@ -330,7 +330,7 @@ table.cmp td{border:1px solid var(--tborder);padding:8px 6px;vertical-align:top}
   <img class="logo" src="@LOGO@" alt="K&amp;K Auto Accessories" width="67" height="56">
   <div class="brand">Design system<span>knkcar.com</span></div>
   <nav aria-label="Sections">
-   <a href="#colors">Colors</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#finder">Size finder</a><a href="#components">Components</a><a href="#layout">Layout</a><a href="#phones">Phones</a><a href="#rules">Rules</a><a href="#fix">To fix</a>
+   <a href="#colors">Colors</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#finder">Size finder</a><a href="#components">Components</a><a href="#layout">Layout</a><a href="#phones">Phones</a><a href="#rules">Rules</a><a href="#fix">Fixed</a>
   </nav>
  </div>
 </header>
@@ -425,7 +425,7 @@ table.cmp td{border:1px solid var(--tborder);padding:8px 6px;vertical-align:top}
    <div class="card bx"><p class="lbl">Store buttons · <code>knk-buy</code></p><div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon">Buy on Amazon</a><a class="knk-buy__btn knk-buy__btn--walmart">Buy on Walmart</a></div><p class="note">Only for Amazon and Walmart links. Side by side, 52px high, store color with a 3px stripe.</p></div>
    <div class="card bx"><p class="lbl">Outline · <code>knk-btn--outline</code> &nbsp;<span class="tag">not used yet</span></p><div class="btn-row"><a class="btn btn-outline">Compare sizes</a></div><p class="note">A quiet alternative next to a primary button.</p></div>
    <div class="card bx"><p class="lbl">Text button · "Read more"</p><button class="more" type="button">Read more</button><p class="note">Under reviews longer than five lines; turns into "Show less".</p></div>
-   <div class="card bx"><p class="lbl">Not allowed</p><div class="btn-row"><a class="btn btn-legacy">Submit</a><span class="tag">contact form today</span></div><p class="note">Black, 8px corners, Jost: the only button that breaks the rules. See "To fix".</p></div>
+   <div class="card bx"><p class="lbl">Not allowed</p><div class="btn-row"><a class="btn btn-legacy">Submit</a><span class="tag">old contact form</span></div><p class="note">Black, 8px corners, Jost. The contact form's Submit button looked like this until 3 Dec 2026; now it is navy like the secondary button.</p></div>
   </div>
   <h3 class="sub-h" style="margin-top:28px">The fixed "Find My Size" button</h3>
   <div class="screens">
@@ -582,6 +582,7 @@ table.cmp td{border:1px solid var(--tborder);padding:8px 6px;vertical-align:top}
     <li>Reuse the site's existing styles before adding new ones.</li>
     <li>Use real K&amp;K photos and the owner's graphics, with alt text.</li>
     <li>Label paid videos "Sponsored"; K&amp;K's own videos "Our video".</li>
+    <li>Underline links in text, and write menu labels in Title Case ("Contact Us").</li>
     <li>Check every change on a phone and on a desktop.</li>
    </ul></div>
    <div class="card dont"><h3>Don't</h3><ul>
@@ -600,14 +601,14 @@ table.cmp td{border:1px solid var(--tborder);padding:8px 6px;vertical-align:top}
 
 <section id="fix" class="band white">
  <div class="row">
-  <div class="head"><p class="eyebrow">Found while measuring</p><h2>Small Inconsistencies on the Live Site</h2><p>Nothing here has been changed. Each fix waits for the owner's OK.</p></div>
+  <div class="head"><p class="eyebrow">Fixed 3 Dec 2026</p><h2>Small Inconsistencies, Now Fixed</h2><p>Found while measuring the live site and fixed the same day, with the owner's OK. Each card shows the old look and the new one.</p></div>
   <div class="fix">
-   <div class="card"><h3>1. Contact form "Submit" button</h3><p>Black, 8px corners, Jost 20px. Every other button is navy or red with DM Sans.</p><div class="vs"><div><span class="tag">today</span><a class="btn btn-legacy">Submit</a></div><div><span class="tag">proposed</span><a class="btn btn-navy">Submit</a></div></div></div>
-   <div class="card"><h3>2. Two different greys for small text</h3><p>Review names and dates use #666; everything else uses the muted slate.</p><div class="vs"><div><span class="tag">today</span><span style="color:#666;font-size:15px">Verified Purchase</span></div><div><span class="tag">proposed</span><span style="color:#5d6478;font-size:15px">Verified Purchase</span></div></div></div>
-   <div class="card"><h3>3. Links in text</h3><p>Links in lists are underlined, links in plain paragraphs are not.</p><div class="vs"><div><span class="tag">today</span><span style="color:#d7262e">Snow Socks Buying Guide</span></div><div><span class="tag">proposed</span><a style="color:#d7262e;text-decoration:underline">Snow Socks Buying Guide</a></div></div></div>
-   <div class="card"><h3>4. FAQ "+" icon</h3><p>Divi's light grey #ccc is hard to see on white.</p><div class="vs"><div><span class="tag">today</span><span class="tg">At what speed…<i style="color:#ccc">+</i></span></div><div><span class="tag">proposed</span><span class="tg">At what speed…<i>+</i></span></div></div></div>
-   <div class="card"><h3>5. Contact form field labels</h3><p>The light placeholders (#999 on #f5f5f5) are the only visible labels.</p><div class="vs"><div><span class="tag">today</span><span class="ph" style="color:#999">Email Address</span></div><div><span class="tag">proposed</span><span class="ph" style="color:#5d6478">Email Address</span></div></div></div>
-   <div class="card"><h3>6. Menu label and 7. infographic typo</h3><p>The menu says "Contact US" where the other items use Title Case ("Contact Us"). The general-information infographic says "Tier" for "Tire" (for the designer).</p></div>
+   <div class="card"><h3>1. Contact form "Submit" button</h3><p>It was black, with 8px corners and Jost 20px. Now it is navy with DM Sans, like the other buttons.</p><div class="vs"><div><span class="tag">before</span><a class="btn btn-legacy">Submit</a></div><div><span class="tag">now</span><a class="btn btn-navy">Submit</a></div></div></div>
+   <div class="card"><h3>2. One grey for small text</h3><p>Review names and dates used #666. Now they use the muted slate, like all other small text.</p><div class="vs"><div><span class="tag">before</span><span style="color:#666;font-size:15px">Verified Purchase</span></div><div><span class="tag">now</span><span style="color:#5d6478;font-size:15px">Verified Purchase</span></div></div></div>
+   <div class="card"><h3>3. Links in text</h3><p>Links in plain paragraphs were not underlined. Now every link in text is.</p><div class="vs"><div><span class="tag">before</span><span style="color:#d7262e">Snow Socks Buying Guide</span></div><div><span class="tag">now</span><a style="color:#d7262e;text-decoration:underline">Snow Socks Buying Guide</a></div></div></div>
+   <div class="card"><h3>4. FAQ "+" icon</h3><p>Divi's light grey #ccc was hard to see on white. Now it is navy.</p><div class="vs"><div><span class="tag">before</span><span class="tg">At what speed…<i style="color:#ccc">+</i></span></div><div><span class="tag">now</span><span class="tg">At what speed…<i>+</i></span></div></div></div>
+   <div class="card"><h3>5. Contact form fields</h3><p>The placeholders are the only labels. They were the browser's own light grey, and typed text was #999. Now placeholders are muted slate and typed text is ink.</p><div class="vs"><div><span class="tag">before</span><span class="ph" style="color:#a9a9a9">Email Address</span></div><div><span class="tag">now</span><span class="ph" style="color:#5d6478">Email Address</span></div></div></div>
+   <div class="card"><h3>6. Menu label and 7. infographic typo</h3><p>The menu said "Contact US"; now it says "Contact Us", like the other items. The general-information infographic said "Tier" for "Tire"; the site now shows a corrected copy. The designer should still fix the original file.</p></div>
   </div>
  </div>
 </section>

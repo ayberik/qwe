@@ -363,6 +363,9 @@ components:
   faq-toggle-border:
     backgroundColor: "{colors.border}"
     height: 1px
+  faq-toggle-icon:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
   slider-arrow:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
@@ -443,6 +446,9 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
     padding: 16px
+  input-placeholder:
+    backgroundColor: "{colors.input-fill}"
+    textColor: "{colors.muted}"
   social-icon:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -511,8 +517,9 @@ buttons.
   current menu item, eyebrow labels, links in running text, the active size on the size scale and
   the video play button. Hover shade: `#b81e25`.
 - **Ink `#1d1e20`:** all body text and plain headings (H2–H4 outside the hero).
-- **Muted slate `#5d6478`:** secondary text such as video channel lines, size finder labels and
-  notes under sliders.
+- **Muted slate `#5d6478`:** secondary text such as video channel lines, size finder labels,
+  notes under sliders, review meta lines and form placeholders. It is the only grey for secondary
+  text.
 - **Surfaces:** white `#ffffff` (cards, white bands), grey `#eaeaea` (`knk-grey` bands and the
   hero), light `#f4f4f4` (`knk-light` strips). Inside the size finder: tint `#f4f6fb` (mode
   buttons) and `#eef1f7` (size scale pills).
@@ -654,8 +661,7 @@ Do not stack shadows, add glows or gradients, or put a shadow on text.
 Corners are rounded but firm. Nothing is square and nothing is a pill.
 
 - **Buttons, selects, FAQ toggles and size finder modes: 10px** (`rounded.md`). All buttons use
-  10px (the contact form's Submit button is the one exception; see Known inconsistencies), so do
-  not make pill buttons or square buttons.
+  10px, the contact form's Submit button included, so do not make pill buttons or square buttons.
 - **Images, video thumbnails, embeds and the hero graphic: 12px** (`rounded.lg`). The play button
   is a 64×44px rounded rectangle with a 12px radius, not a circle.
 - **Cards, the size finder card and review cards: 14px** (`rounded.xl`, CSS `--knk-radius`).
@@ -686,7 +692,7 @@ Corners are rounded but firm. Nothing is square and nothing is a pill.
 | Variant | Look | Use |
 | --- | --- | --- |
 | Primary (`knk-btn knk-btn--red`) | red, white DM Sans 16 bold, 12×28px, 10px radius | the next step: size, buy |
-| Secondary (`knk-btn`) | navy, hover `#1b2a9e` | "Read the Snow Socks Buying Guide" and other navigation |
+| Secondary (`knk-btn`) | navy, hover `#1b2a9e` | "Read the Snow Socks Buying Guide" and other navigation; the contact form's Submit button has the same look (`.knk-form .et_pb_contact_submit`) |
 | Outline (`knk-btn--outline`) | 2px navy border, navy text | a quiet alternative next to a primary (defined, not used yet) |
 | Buy on Amazon (`knk-buy__btn--amazon`) | `#131921` + 3px orange bottom stripe, 52px high | Amazon links only |
 | Buy on Walmart (`knk-buy__btn--walmart`) | `#0071dc` + 3px yellow bottom stripe, 52px high | Walmart links only |
@@ -735,13 +741,13 @@ The most important tool on the site; the site plugin renders it wherever that pl
 
 ### Reviews
 - White review cards with ★★★★★ in `#f5a623` (20px), a Krona One 16px title, Jost 16px text cut
-  to 5 lines, and the reviewer and date in 13px.
+  to 5 lines, and the reviewer and date in 13px muted (`#5d6478`).
 - Reviews longer than 5 lines get a red underlined "Read more" / "Show less" button (DM Sans 15px
   bold).
 
 ### FAQ toggles (`knk-toggle`)
 White boxes with a 1px `#dddddd` border, 10px radius, 20px padding and 12px between them. The
-question is Krona One 16px navy; the answer is body text.
+question is Krona One 16px navy, and so is the open/close "+" icon; the answer is body text.
 
 ### Tables
 Two table styles come from `build_site.py`. Both have a navy header row with white bold text,
@@ -755,11 +761,15 @@ Two table styles come from `build_site.py`. Both have a navy header row with whi
 ### Text blocks
 - Bullet lists (`knk-bullets`): Jost 18px, 10px between items; links red and underlined.
 - Warnings (`knk-warning`): red text, for example extended-fit notes.
-- Links in running text: red. Underline them, so they do not depend on colour alone.
+- Links in running text: red and underlined, so they do not depend on colour alone. `knk.css`
+  underlines every link without a class inside a Divi text module
+  (`.et_pb_text_inner a:not([class])`); buttons and widgets carry a class and are left alone.
 
 ### Contact section
 A grey band with a centred title (Krona One 40px), the logo (at most 300px), the Divi contact form
-(fields `#f5f5f5`, 8px radius) and round navy social icons (44px) that turn red on hover. All forms
+and round navy social icons (44px) that turn red on hover. Form fields are `#f5f5f5` with an 8px
+radius and DM Sans ink text. Their muted `#5d6478` placeholders are the only field labels, so keep
+them dark enough to read. The Submit button looks like the secondary (navy) button. All forms
 deliver to info@knkcar.com. **No phone number** is shown (owner's choice).
 
 ### Footer
@@ -784,6 +794,7 @@ Privacy Policy, with links bold and underlined. It is set in Divi `custom_footer
   affiliate link. The site plugin tracks clicks by these hostnames (GA4 `click_amazon` /
   `click_walmart`), and the hidden campaign page swaps links by ASIN or item id.
 - Label every paid video "Sponsored" or "(sponsored)", and K&K's own videos "Our video".
+- Write menu labels and page titles in Title Case ("Contact Us").
 - Check every change on a phone (≤767px) and a desktop before calling it done.
 
 ### Don't
@@ -822,7 +833,7 @@ Privacy Policy, with links bold and underlined. It is set in Divi `custom_footer
 
 | Layer | Source in this repo | On the site |
 | --- | --- | --- |
-| Colour variables, type, buttons, cards, sections | `knkcar-migration/build/knk.css` | Divi Theme Options → custom CSS (`--knk-navy`, `--knk-red`, `--knk-ink`, `--knk-grey`, `--knk-light`, `--knk-radius`) |
+| Colour variables, type, buttons, cards, sections, forms | `knkcar-migration/build/knk.css` | WordPress Additional CSS (`custom_css` post 113; `--knk-navy`, `--knk-red`, `--knk-ink`, `--knk-grey`, `--knk-light`, `--knk-radius`). Divi copies it into each page's cached CSS, so after a change re-save every page (see `CLAUDE.md`) |
 | Spacing, size finder, sliders, lightbox, fixed CTA, menu tweaks, "Read more" | `knkcar-migration/server/mu-plugins/knk-site-tweaks.php` | must-use plugin |
 | Page structure and class names | `knkcar-migration/tools/build_site.py` | Divi 5 block markup per page |
 | Header, footer text, fonts | Divi Theme Options | `custom_footer_credits`, Google Fonts |
@@ -850,22 +861,23 @@ change.
 
 ## Known inconsistencies
 
-These are on the live site today. Fix them only after the owner agrees.
+None are open. The seven found on 3 Dec 2026 were fixed the same day, with the owner's OK:
 
-1. **Contact form "Submit" button** (every contact section): black `#000`, Jost 20px medium, 8px
-   radius, a leftover from the old site. Every other button is navy or red, DM Sans 16px bold, 10px
-   radius. Proposed: the secondary (navy) button style.
-2. **Two muted greys:** review meta lines use `#666`, everything else uses `#5d6478`. Proposed:
-   `#5d6478` everywhere.
-3. **Links in running text:** links in bullet lists and on legal pages are underlined; links in
-   plain paragraphs are not (for example "Snow Socks Buying Guide" under the comparison table).
-   Proposed: underline all in-text links.
-4. **FAQ toggle icon:** Divi's default light grey `#ccc` (1.6:1 on white, hard to see). Proposed:
-   navy.
-5. **Form placeholders:** `#999` on `#f5f5f5` (2.6:1). The placeholders are the only visible field
-   labels in Divi's form. Proposed: darker placeholders (muted `#5d6478`).
-6. **Menu label "Contact US":** the other items use Title Case ("Contact Us").
-7. **Infographic typo:** "Tier" for "Tire" inside the general-information infographic (designer).
+1. **Contact form "Submit" button** (every contact section): was black `#000`, Jost 20px medium,
+   8px radius, a leftover from the old site. Now the secondary (navy) button: DM Sans 16px bold,
+   10px radius, 12×28px.
+2. **Two muted greys:** review meta lines were `#666`; now `#5d6478`, like all other secondary text.
+3. **Links in running text:** links in plain paragraphs were not underlined (for example "Snow
+   Socks Buying Guide" under the comparison table). Now every in-text link is underlined.
+4. **FAQ toggle icon:** was Divi's light grey `#ccc` (1.6:1 on white). Now navy.
+5. **Form fields:** typed text was `#999` and the placeholders were the browser's default grey
+   (`#757575` in Chrome, lighter in other browsers). Now typed text is ink and placeholders are
+   muted `#5d6478`.
+6. **Menu label "Contact US":** now "Contact Us", like the other items. The page title and the
+   browser title changed with it.
+7. **Infographic typo:** "Tier" for "Tire" inside the general-information infographic. The site now
+   shows a corrected copy (media 247, 1600px). The original (media 67, 2560px) still has the typo,
+   so the designer should fix the source file.
 
 ## Known Gaps
 

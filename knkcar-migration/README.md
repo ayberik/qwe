@@ -14,7 +14,7 @@ knkcar.com (Hostinger Website Builder) sitesinin WordPress + Divi 5'e taşınmas
 | Floor Mats | `/floor-mats/` | 108 |
 | Snow Socks | `/snow-socks/` | 109 |
 | Bike Racks | `/bike-rack/` | 110 |
-| Contact US | `/contact-us/` | 111 |
+| Contact Us | `/contact-us/` | 111 |
 | Find Your Size (eski Snow Socks Winter yerine) | `/find-your-size/` | 112 |
 | Privacy Policy | `/privacy-policy/` | 3 |
 
@@ -49,13 +49,14 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
   - `structure.json`: eski sitedeki her öğenin konumu ve içeriği.
   - `media-map.json`: eski görsel URL'si → WordPress medya kimliği. 57 görselin hepsi WordPress medya kütüphanesinde.
   - `*.json`: her sayfanın Divi 5 içeriği.
-  - `knk.css`: sitenin ortak stili. Görünüm → Özelleştir → Ek CSS'te de duruyor.
+  - `knk.css`: sitenin ortak stili. Görünüm → Özelleştir → Ek CSS'te de duruyor. Değiştirince her sayfa yeniden kaydedilmeli, yoksa eski stil görünür (bkz. CLAUDE.md).
 - `tools/`
   - `d5.py`: Divi 5 blok yazıcısı (bölüm/satır/sütun/modül).
   - `build_site.py`: sayfaları üretir.
   - `wpmcp.mjs`: sitenin Hostinger AI Assistant MCP uç noktası istemcisi.
   - `create_pages.mjs`: sayfaları oluşturur ya da günceller.
   - `livecheck.mjs`: canlı sayfanın son yüklemeden sonra değişip değişmediğini söyler (ör. Divi'de elle düzenleme).
+  - `swapurl.mjs`: canlı sayfalardaki belirli metinleri (ör. bir görselin adresi) değiştirir; yalnızca değişen sayfaları kaydeder.
   - `shot.js` / `mshot.js`: masaüstü ve mobil ekran görüntüsü alır.
 - `plugin/knk-setup/`: Divi sayfa ayarlarını ve tema seçeneklerini bir kez uygulayan geçici eklenti. Çalıştırıldı ve siteden kaldırıldı.
 

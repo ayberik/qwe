@@ -3031,5 +3031,42 @@
 "url": "https://knkcar.com/wp-content/uploads/2026/11/section_bg_0.webp"
 }
 }
+},
+"247": {
+"full": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2.jpg",
+"w": 1600,
+"h": 656,
+"sizes": {
+"medium": {
+"w": 300,
+"h": 123,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2-300x123.jpg"
+},
+"large": {
+"w": 1024,
+"h": 420,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2-1024x420.jpg"
+},
+"thumbnail": {
+"w": 150,
+"h": 150,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2-150x150.jpg"
+},
+"medium_large": {
+"w": 768,
+"h": 315,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2-768x315.jpg"
+},
+"1536x1536": {
+"w": 1536,
+"h": 630,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2-1536x630.jpg"
+},
+"full": {
+"w": 1600,
+"h": 656,
+"url": "https://knkcar.com/wp-content/uploads/2026/12/knk-general-information-v2.jpg"
+}
+}
 }
 }

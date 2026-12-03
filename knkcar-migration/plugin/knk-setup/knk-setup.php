@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K Migration Setup (temporary)
  * Description: One-time setup for the knkcar.com migration to Divi. Every step runs only when config.json asks for it. Safe to delete after activation.
- * Version: 2.1.0
+ * Version: 2.2.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -105,8 +105,10 @@ function knk_setup_run() {
 		}
 	}
 
-	// 8. Clear Divi's generated CSS.
+	// 8. Clear Divi's generated CSS. The Hostinger deploy activates this plugin without loading the theme,
+	// so Divi's classes are usually missing here; then the clear runs on the next normal request (below).
 	if ( class_exists( 'ET_Core_PageResource' ) ) { ET_Core_PageResource::remove_static_resources( 'all', 'all' ); $report['cache'] = 'cleared'; }
+	else { touch( __DIR__ . '/clear-divi-cache.flag' ); $report['cache'] = 'deferred to the next page request'; }
 
 	$report['time'] = current_time( 'mysql' );
 	$up = wp_upload_dir();
@@ -114,6 +116,18 @@ function knk_setup_run() {
 	@unlink( $file );
 }
 register_activation_hook( __FILE__, 'knk_setup_run' );
+
+// Deferred step: clear Divi's generated CSS once the theme is loaded (see step 8). Without it, pages keep
+// serving the old site CSS from Divi's cache after a CSS change. Result: uploads/knk-setup-cache.json.
+add_action( 'wp_loaded', function () {
+	$flag = __DIR__ . '/clear-divi-cache.flag';
+	if ( ! file_exists( $flag ) ) return;
+	@unlink( $flag );
+	$cleared = class_exists( 'ET_Core_PageResource' );
+	if ( $cleared ) ET_Core_PageResource::remove_static_resources( 'all', 'all' );
+	$up = wp_upload_dir();
+	file_put_contents( trailingslashit( $up['basedir'] ) . 'knk-setup-cache.json', wp_json_encode( array( 'cleared' => $cleared, 'time' => current_time( 'mysql' ) ) ) );
+}, 99 );
 
 // Deferred step: some deploy paths activate this plugin without loading the other plugins,
 // so All in One SEO settings are applied on the next normal request from aioseo.json.
