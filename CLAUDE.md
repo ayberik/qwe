@@ -170,7 +170,8 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - The only missing point is the telephone, which the owner chose not to publish.
 - Merged 2026-12-01 at the owner's request: PR https://github.com/ayberik/qwe/pull/1 (`claude/compassionate-goodall-bubotn` into the default branch `claude/hostinger-plugin-install-jtsf3y`). New sessions see this runbook and the kit; later work needs a new PR.
 - **Not merged yet:** branch `claude/compassionate-goodall-bubotn` has two newer commits (2026-12-02). The hidden campaign page moved to https://knkcar.com/socks/ (/snowsocks-new/ redirects there), and the in-store size page https://knkcar.com/size/ (page 243) shows no store links.
-  - Its mu-plugin v1.15.1 is the one running on the site. Do not deploy the v1.14.0 copy from another branch; merge that branch first.
+  - Its mu-plugin v1.15.1 is the one running on the site. Do not deploy the v1.14.0 copy from another branch.
+  - The owner chose on 2026-12-03 to leave that branch and `claude/exciting-cray-umjiyf` unmerged for now; do not merge them unless asked.
 - Done 2026-12-03 (owner: "hepsını duzelt bakalım", fix them all): the 7 inconsistencies listed in DESIGN.md.
   - In `knk.css` (Additional CSS):
     - the contact form's Submit button is navy like `knk-btn`;
