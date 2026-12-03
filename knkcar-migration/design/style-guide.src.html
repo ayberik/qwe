@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>knkcar.com design system · K&amp;K Auto Accessories</title>
+<!-- Source template. Build the self-contained style-guide.html with:
+     python3 -I knkcar-migration/tools/style_guide.py
+     Values follow DESIGN.md (repository root); update both together. -->
+<style>/*@FONTS@*/</style>
+<style>
+:root{--navy:#101a6e;--navy-h:#1b2a9e;--red:#d7262e;--red-h:#b81e25;--ink:#1d1e20;--muted:#5d6478;--grey:#eaeaea;--light:#f4f4f4;--tint:#f4f6fb;--tint2:#eef1f7;--hair:#dfe3ee;--border:#dddddd;--tborder:#d9d9d9;--input:#f5f5f5;--pink:#ff8a90;--lav:#cfd5ff;--foot2:#0c1452;--star:#f5a623;--green:#20a84a;--amz:#131921;--amz2:#ff9900;--wmt:#0071dc;--wmt2:#ffc220;--card-shadow:0 4px 18px rgba(0,0,0,.06)}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 'Jost',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:'Krona One',sans-serif;font-weight:400;line-height:1.3;color:var(--ink);margin:0 0 10px}
+h2{font-size:32px}h3{font-size:24px}h4{font-size:18px}
+p{margin:0 0 14px}
+a{color:var(--red)}
+code{font:500 .86em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint2);border-radius:6px;padding:1px 6px;color:var(--navy);white-space:nowrap}
+.row{width:80%;max-width:1080px;margin:0 auto}
+.narrow{max-width:900px}
+.band{padding:32px 0;scroll-margin-top:90px}
+.grey{background:var(--grey)}
+.white{background:#fff}
+.head{text-align:center;margin:0 auto 24px;max-width:900px}
+.head h2{margin-bottom:12px}
+.head p{margin:0 auto;max-width:760px}
+.eyebrow{font:700 13px/1.6 'DM Sans',sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+.small{font-size:14px;color:var(--muted)}
+.card{background:#fff;border-radius:14px;padding:22px}
+.white .card{box-shadow:var(--card-shadow)}
+.sub-h{font:400 18px/1.3 'Krona One',sans-serif;color:var(--navy);margin:28px 0 12px}
+.sub-h:first-child{margin-top:0}
+
+/* header (same look as the site header) */
+.top{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.top .row{display:flex;align-items:center;gap:20px;min-height:80px}
+.top .logo{height:56px;width:auto}
+.top .brand{font:700 15px/1.25 'DM Sans',sans-serif;color:var(--navy)}
+.top .brand span{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.top nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font:700 15px/1.9 'Jost',sans-serif;color:var(--navy);text-decoration:none}
+.top nav a:hover{color:var(--red)}
+
+/* hero */
+.hero{text-align:center;padding:40px 0 50px}
+.hero .pre,.hero .sub{font-size:22px;line-height:1.4;margin:0}
+.hero .pre{font-weight:700;font-style:italic}
+.hero h1{font-size:36px;line-height:1.25;color:var(--navy);padding:6px 0 8px;margin:0}
+.hero .note{font:500 13px/1.5 'DM Sans',sans-serif;color:var(--muted);margin:16px auto 0;max-width:640px}
+
+/* colours */
+.sw-main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sw{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow)}
+.sw .chip{height:84px}
+.sw-main .chip{height:130px;display:flex;align-items:flex-end;padding:14px 18px;font:400 22px/1.2 'Krona One',sans-serif;color:#fff}
+.sw .chip.edge{box-shadow:inset 0 -1px 0 var(--hair)}
+.sw .info{padding:12px 14px 14px}
+.sw-main .info{padding:14px 18px 16px}
+.sw .name{font:700 15px/1.35 'DM Sans',sans-serif;margin:0}
+.sw .hex{font:500 13px/1.4 'DM Sans',sans-serif;color:var(--muted);margin:2px 0 6px}
+.sw .role{font-size:14px;line-height:1.5;margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;background:#fff}
+table.t th{background:var(--navy);color:#fff;text-align:left;font-weight:700;padding:10px 12px;border:1px solid var(--tborder)}
+table.t td{padding:10px 12px;border:1px solid var(--tborder);vertical-align:middle}
+table.t.wide{min-width:560px}
+.pair{display:inline-block;padding:4px 10px;border-radius:6px;font:700 14px/1.3 'DM Sans',sans-serif;white-space:nowrap}
+.ok:before{content:"\2713\00a0";color:var(--green);font-weight:700}
+.warn{color:var(--red);font-weight:700}
+.warn:before{content:"\2717\00a0"}
+
+/* typography */
+.fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.fcard .big{font-size:42px;line-height:1.15;margin:0 0 10px;color:var(--navy)}
+.fcard .k{font-family:'Krona One',sans-serif}
+.fcard .j{font-family:'Jost',sans-serif;font-weight:500}
+.fcard .d{font-family:'DM Sans',sans-serif;font-weight:700}
+.fcard h3{font-size:19px;margin-bottom:6px}
+.fcard p{font-size:16px;margin:0}
+.scale{background:#fff;border-radius:14px;overflow:hidden}
+.scale .r{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:14px 22px;border-top:1px solid var(--hair);align-items:center}
+.scale .r:first-child{border-top:0}
+.scale .tok{font:700 14px/1.35 'DM Sans',sans-serif;color:var(--navy)}
+.scale .spec{display:block;font:500 13px/1.45 'DM Sans',sans-serif;color:var(--muted)}
+.scale .ex{margin:0;overflow-wrap:anywhere}
+.t-display-hero{font:400 36px/1.25 'Krona One',sans-serif;color:var(--navy)}
+.t-headline-xl{font:400 38px/1.3 'Krona One',sans-serif}
+.t-headline-lg{font:400 32px/1.3 'Krona One',sans-serif}
+.t-headline-md{font:400 24px/1.3 'Krona One',sans-serif}
+.t-title-card{font:400 19px/1.3 'Krona One',sans-serif}
+.t-headline-sm{font:400 18px/1.3 'Krona One',sans-serif}
+.t-title-toggle{font:400 16px/1.3 'Krona One',sans-serif;color:var(--navy)}
+.t-size-result{font:400 32px/1.2 'Krona One',sans-serif;color:var(--navy)}
+.t-body-hero{font:italic 700 22px/1.4 'Jost',sans-serif}
+.t-body-lead{font:400 20px/1.6 'Jost',sans-serif}
+.t-body-list{font:400 18px/1.6 'Jost',sans-serif}
+.t-body-md{font:400 17px/1.6 'Jost',sans-serif}
+.t-body-sm{font:400 16px/1.6 'Jost',sans-serif}
+.t-caption{font:400 14px/1.6 'Jost',sans-serif}
+.t-meta{font:400 13px/1.6 'Jost',sans-serif;color:var(--muted)}
+.t-nav{font:700 15px/1.6 'Jost',sans-serif;color:var(--navy)}
+.t-nav b{color:var(--red)}
+.t-eyebrow{font:700 13px/1.6 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.t-button{font:700 16px/1.2 'DM Sans',sans-serif}
+.t-button-lg{font:700 18px/1.3 'DM Sans',sans-serif}
+.t-offer{font:700 18px/1.4 'DM Sans',sans-serif;letter-spacing:.03em;color:var(--red)}
+.t-ui-title{font:700 15px/1.35 'DM Sans',sans-serif}
+.t-ui-meta{font:500 13px/1.4 'DM Sans',sans-serif;color:var(--muted)}
+.rules-type{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.rules-type .card p{font-size:16px;margin:0}
+.rules-type .card b{display:block;font:700 15px/1.35 'DM Sans',sans-serif;color:var(--navy);margin-bottom:4px}
+
+/* buttons */
+.btn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.bx{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bx .lbl{font:700 15px/1.35 'DM Sans',sans-serif;color:var(--navy);margin:0}
+.bx .lbl code{font-size:12px}
+.bx .note{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:10px;border:0;font:700 16px/1.7 'DM Sans',sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center}
+.btn-red{background:var(--red)}.btn-red:hover,.btn-red.hover{background:var(--red-h)}
+.btn-navy{background:var(--navy)}.btn-navy:hover,.btn-navy.hover{background:var(--navy-h)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:10px 26px}
+.btn-legacy{background:#000;font:500 20px/1.7 'Jost',sans-serif;border-radius:8px;padding:10px 46px}
+.tag{display:inline-block;font:700 11px/1.4 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--tint2);border-radius:6px;padding:2px 8px}
+.more{background:none;border:0;padding:6px 0 0;margin:0;color:var(--red);font:700 15px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.screens{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:end;width:100%}
+.screen{position:relative;height:250px;background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.screen .fake{padding:18px 20px}
+.screen .fake span{display:block;height:11px;border-radius:6px;background:var(--grey);margin:0 0 12px}
+.screen .cap{position:absolute;left:14px;top:10px;font:700 11px/1.4 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fbuy{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:160px;min-height:50px;padding:8px 20px;border-radius:10px;background:var(--red);color:#fff;font:700 16px/1.2 'DM Sans',sans-serif;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.fbuy b{font-size:18px}
+.fbuy .s{display:block;font-size:15px;font-weight:600;line-height:1.25;margin-top:3px}
+.fbuy .s span{display:block}
+.fbuy.amz{background:var(--amz);box-shadow:inset 0 -3px 0 var(--amz2),0 6px 18px rgba(0,0,0,.28)}
+.screen.pscreen{border:8px solid #1d1e20;border-radius:28px}
+.pbar{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:rgba(255,255,255,.97);box-shadow:0 -3px 14px rgba(0,0,0,.14)}
+.pbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border-radius:10px;background:var(--red);color:#fff;font:700 16px/1.2 'DM Sans',sans-serif;text-decoration:none;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.pbar b{font-size:17px}
+.pbar .s{font-size:14px;font-weight:600;line-height:1.25;margin-top:3px}
+
+/* site CSS, copied from knk.css: store buttons */
+.knk-buy{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;width:100%}
+.knk-buy__btn{flex:1;min-width:160px;display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;color:#fff!important;font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.knk-buy__btn--amazon{background:#131921;box-shadow:inset 0 -3px 0 #ff9900}
+.knk-buy__btn--walmart{background:#0071dc;box-shadow:inset 0 -3px 0 #ffc220}
+.knk-buy__btn:hover{opacity:.9}
+
+/* site CSS, copied from knk-site-tweaks.php: size finder */
+.knk-sf{max-width:760px;margin:0 auto;text-align:left}
+.knk-sf .knk-sf__card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 8px 28px rgba(0,0,0,.18);color:#1d1e20;font-family:'DM Sans',sans-serif}
+.knk-sf .knk-sf__card p{color:#1d1e20;margin:0;padding:0}
+.knk-sf .knk-sf__modes{display:flex;gap:8px;margin-bottom:16px}
+.knk-sf .knk-sf__mode{flex:1;border:2px solid #dfe3ee;background:#f4f6fb;border-radius:10px;padding:10px 6px;font:700 15px 'DM Sans',sans-serif;color:#101a6e;cursor:pointer;line-height:1.3}
+.knk-sf .knk-sf__mode small{display:block;font-weight:500;color:#5d6478;font-size:12px}
+.knk-sf .knk-sf__mode.is-on{border-color:#101a6e;background:#101a6e;color:#fff}
+.knk-sf .knk-sf__mode.is-on small{color:#cfd5ff}
+.knk-sf .knk-sf__fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.knk-sf .knk-sf__fields label{display:flex;flex-direction:column;gap:6px;font:600 13px 'DM Sans',sans-serif;color:#5d6478}
+.knk-sf .knk-sf__fields select{height:48px;border:2px solid #dfe3ee;border-radius:10px;padding:0 10px;font:700 17px 'DM Sans',sans-serif;color:#1d1e20;background:#fff;width:100%}
+.knk-sf .knk-sf__fields select:focus{border-color:#101a6e;outline:none}
+.knk-sf .knk-sf__card p.knk-sf__tire{margin:0 0 14px;font-size:15px;color:#5d6478}
+.knk-sf .knk-sf__tire b{color:#101a6e;font-size:20px;letter-spacing:.5px}
+.knk-sf .knk-sf__go{width:100%;min-height:54px;padding:12px 16px;border:0;border-radius:10px;background:#d7262e;color:#fff;font:700 18px/1.3 'DM Sans',sans-serif;cursor:pointer}
+.knk-sf .knk-sf__go:hover{opacity:.92}
+.knk-sf .knk-sf__result{margin-top:20px;border-top:1px solid #dfe3ee;padding-top:16px}
+.knk-sf .knk-sf__card p.knk-sf__label{color:#5d6478;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.knk-sf .knk-sf__card p.knk-sf__size{margin:4px 0 12px;font:400 32px 'Krona One','DM Sans',sans-serif;color:#101a6e;line-height:1.2}
+.knk-sf .knk-sf__scale{display:flex;gap:4px;margin:0 0 14px}
+.knk-sf .knk-sf__scale span{flex:1;text-align:center;padding:6px 0;border-radius:6px;background:#eef1f7;font:700 13px 'DM Sans',sans-serif;color:#5d6478}
+.knk-sf .knk-sf__scale span.is-on{background:#d7262e;color:#fff}
+.knk-sf .knk-sf__card p.knk-sf__more{margin-top:6px;font-size:15px}
+.knk-sf .knk-sf__card a{color:#d7262e;text-decoration:underline;font-weight:600;cursor:pointer}
+.knk-sf .knk-sf__card .knk-buy a{text-decoration:none;color:#fff}
+.finder-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.finder-notes .card p{font-size:16px;margin:0}
+.finder-notes .card b{display:block;font:700 15px/1.35 'DM Sans',sans-serif;color:var(--navy);margin-bottom:4px}
+
+/* components */
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.pcard{text-align:center}
+.pcard img{border-radius:12px;margin:0 0 16px;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--grey)}
+.pcard .pc-eyebrow{font:700 14px/1.4 'DM Sans',sans-serif;color:var(--red);margin:0 0 8px}
+.pcard h3{font-size:19px;margin:0 0 16px}
+.stars{color:var(--star);font-size:20px;letter-spacing:2px;margin:0 0 6px;line-height:1.6}
+.review h4{font-size:16px;margin-bottom:8px}
+.review .rv-body{font-size:16px;line-height:1.6;margin:0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.review.open .rv-body{display:block}
+.review .rv-meta{font-size:13px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+.vc-media{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--navy)}
+.vc-media img{width:100%;height:100%;object-fit:cover}
+.vc-btn{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;background:var(--red);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vc-btn:after{content:"";position:absolute;left:26px;top:12px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.vc-title{margin:10px 0 2px;font:700 15px/1.35 'DM Sans',sans-serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc-meta{margin:0;font:500 13px/1.4 'DM Sans',sans-serif;color:var(--muted)}
+.vc-arrows{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}
+.vc-nav{width:42px;height:42px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 26px/1 'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+.vc-nav.on{background:var(--navy);color:#fff}
+.vc-nav.off{opacity:.3}
+.comp-row2{display:grid;grid-template-columns:5fr 7fr;gap:18px;margin-top:18px;align-items:start}
+.buybox{background:#fff;border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(16,26,110,.08);text-align:center}
+.buybox img{max-height:260px;width:auto;margin:0 auto 14px}
+.buybox .offer{font:700 18px/1.4 'DM Sans',sans-serif;color:var(--red);letter-spacing:.03em;margin:0 0 12px}
+.toggle{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:12px;position:relative}
+.toggle h4{font-size:16px;color:var(--navy);margin:0;padding-right:40px}
+.toggle:after{content:"+";position:absolute;right:20px;top:14px;font:400 26px/1 'DM Sans',sans-serif;color:var(--navy)}
+.toggle.open:after{content:"\2212"}
+.toggle p{font-size:17px;margin:12px 0 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35;background:#fff}
+table.cmp th{border:1px solid var(--tborder);padding:8px 6px;background:var(--navy);color:#fff;text-align:left}
+table.cmp td{border:1px solid var(--tborder);padding:8px 6px;vertical-align:top}
+.y{color:var(--green);font-weight:700}
+.n{color:var(--red);font-weight:700}
+
+/* layout */
+.lay-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.bands{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--hair)}
+.bands div{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;font:600 14px/1.35 'DM Sans',sans-serif;color:var(--ink)}
+.bands div span{font-weight:500;color:var(--muted);text-align:right}
+.bands .b-w{background:#fff;border-top:1px solid var(--hair)}
+.bands .b-g{background:var(--grey)}
+.bands .b-n{background:var(--navy);color:#fff}
+.bands .b-n span{color:var(--lav)}
+.bands .b-h{background:#fff;box-shadow:inset 0 -1px 0 rgba(0,0,0,.1)}
+.radii{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.radii div{text-align:center;font:700 13px/1.3 'DM Sans',sans-serif;color:var(--navy)}
+.radii i{display:block;height:64px;background:#fff;border:2px solid var(--navy);margin-bottom:8px}
+.radii small{display:block;font-weight:500;color:var(--muted)}
+.shadows{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shadows div{background:#fff;border-radius:14px;height:96px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:10px 12px;font:700 13px/1.3 'DM Sans',sans-serif;color:var(--navy)}
+.shadows small{display:block;font-weight:500;color:var(--muted)}
+
+/* phones */
+.phone-grid{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+.phone{width:330px;max-width:100%;border:10px solid #1d1e20;border-radius:36px;overflow:hidden;background:#fff;position:relative;height:640px}
+.phone .p-top{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 16px;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.phone .p-top img{height:40px;width:auto}
+.burger{width:22px;height:16px;position:relative;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.burger:after{content:"";position:absolute;left:0;right:0;top:3.5px;height:3px;background:var(--navy)}
+.phone .p-hero{background:var(--grey);text-align:center;padding:20px 22px 24px}
+.phone .p-hero .pre,.phone .p-hero .sub{font:italic 700 15px/1.4 'Jost',sans-serif;margin:0}
+.phone .p-hero h1{font-size:22px;line-height:1.25;color:var(--navy);margin:4px 0 6px}
+.phone .p-finder{background:var(--grey);padding:0 16px 20px}
+.phone .p-finder .knk-sf__card{padding:14px}
+.phone .p-finder .knk-sf__mode{font-size:14px}
+.phone .p-finder .knk-sf__fields{gap:6px}
+.phone .p-finder .knk-sf__fields select{font-size:15px;padding:0 6px;height:42px}
+.phone .p-finder .knk-sf__go{font-size:15px;min-height:48px}
+.phone .pbar{bottom:0}
+.phone-rules{margin:0;padding-left:1.2em}
+.phone-rules li{font-size:17px;margin-bottom:10px}
+
+/* do / don't */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dd ul{list-style:none;margin:0;padding:0}
+.dd li{position:relative;padding:0 0 0 30px;margin:0 0 12px;font-size:17px;line-height:1.5}
+.dd li:before{position:absolute;left:0;top:0;font:700 18px/1.4 'DM Sans',sans-serif}
+.dd .do li:before{content:"\2713";color:var(--green)}
+.dd .dont li:before{content:"\2717";color:var(--red)}
+.dd h3{font-size:19px;margin-bottom:14px}
+
+/* to fix */
+.fix{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fix .card{display:flex;flex-direction:column;gap:10px}
+.fix h3{font-size:16px;line-height:1.35;margin:0;color:var(--navy)}
+.fix p{font-size:16px;margin:0}
+.fix .vs{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.fix .vs > div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ph{display:block;width:210px;height:46px;border-radius:8px;background:var(--input);padding:0 14px;font:400 15px/46px 'DM Sans',sans-serif}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;width:230px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font:400 13px/1.3 'Krona One',sans-serif;color:var(--navy);background:#fff}
+.tg i{font:400 22px/1 'DM Sans',sans-serif;font-style:normal}
+
+/* footer */
+.foot{background:var(--navy);color:#fff}
+.foot .row{padding:26px 0 18px;font-size:15px}
+.foot p{margin:0 0 6px}
+.foot a{color:#fff;font-weight:700}
+.foot .bottom{background:var(--foot2)}
+.foot .bottom .row{padding:12px 0;font-size:14px}
+
+@media (max-width:980px){
+ h2{font-size:25px}h3{font-size:20px}
+ .band{padding:28px 0}
+ .hero{padding:24px 0 28px}
+ .hero h1{font-size:26px}
+ .hero .pre,.hero .sub{font-size:17px}
+ .top{position:static}
+ .top .row{flex-wrap:wrap;gap:8px 14px;min-height:0;padding:12px 0}
+ .top nav{width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:16px;padding-bottom:4px}
+ .top nav a{white-space:nowrap}
+ .sw-grid{grid-template-columns:repeat(2,1fr)}
+ .fonts,.rules-type,.finder-notes{grid-template-columns:1fr}
+ .comp-grid{grid-template-columns:1fr 1fr}
+ .comp-row2,.lay-grid,.phone-grid,.dd,.fix{grid-template-columns:1fr}
+ .t-display-hero{font-size:26px}.t-headline-xl{font-size:28px}.t-headline-lg{font-size:25px}.t-headline-md{font-size:20px}.t-body-hero{font-size:17px}
+ .shadows{grid-template-columns:repeat(2,1fr)}
+ .radii{grid-template-columns:repeat(3,1fr)}
+ .phone{margin:0 auto}
+}
+@media (max-width:767px){
+ .sw-main{grid-template-columns:1fr}
+ .scale .r{grid-template-columns:1fr;gap:4px;padding:14px 16px}
+ .btn-grid,.comp-grid{grid-template-columns:1fr}
+ .screens{grid-template-columns:1fr}
+ .sw-grid{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media (max-width:600px){
+ .knk-sf .knk-sf__go{font-size:16px}.knk-sf .knk-sf__card{padding:16px}.knk-sf .knk-sf__fields{gap:6px}.knk-sf .knk-sf__fields select{font-size:16px;padding:0 6px}.knk-sf .knk-sf__card p.knk-sf__size{font-size:26px}.knk-sf .knk-sf__scale span{font-size:11px}
+ .t-size-result{font-size:26px}
+ .vc-arrows{display:none}
+ .sw-grid{grid-template-columns:1fr}
+ .ph,.tg{width:100%}
+ /* phones: the sample shows the pair, so the contrast table drops its first column and fits */
+ table.t.wide.contrast{min-width:0;font-size:14px}
+ table.contrast th:first-child,table.contrast td:first-child{display:none}
+ table.contrast th,table.contrast td{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="row">
+  <img class="logo" src="@LOGO@" alt="K&amp;K Auto Accessories" width="67" height="56">
+  <div class="brand">Design system<span>knkcar.com</span></div>
+  <nav aria-label="Sections">
+   <a href="#colors">Colors</a><a href="#type">Type</a><a href="#buttons">Buttons</a><a href="#finder">Size finder</a><a href="#components">Components</a><a href="#layout">Layout</a><a href="#phones">Phones</a><a href="#rules">Rules</a><a href="#fix">To fix</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band grey hero">
+ <div class="row narrow">
+  <p class="pre">One page that shows how knkcar.com should look</p>
+  <h1>K&amp;K Design System</h1>
+  <p class="sub">Colors, type, buttons and parts of the page, measured on the live site.</p>
+  <p class="note">Measured on 3 December 2026 at 1440px (desktop) and 390px (phone). The written rules are in DESIGN.md in the project repository; Claude reads them before changing any page.</p>
+ </div>
+</section>
+
+<section id="colors" class="band white">
+ <div class="row">
+  <div class="head"><h2>Navy for the Brand, Red for Action</h2><p>Navy carries the brand. Red is the action color: it marks the one thing to do next. Every other color has a narrow job.</p></div>
+  <div class="sw-main">
+   <div class="sw"><div class="chip" style="background:#101a6e">K&amp;K Navy</div><div class="info"><p class="name">Navy · primary</p><p class="hex">#101a6e · hover #1b2a9e</p><p class="role">Menu, hero title, feature titles, FAQ questions, secondary buttons, table headers, footer.</p></div></div>
+   <div class="sw"><div class="chip" style="background:#d7262e">K&amp;K Red</div><div class="info"><p class="name">Red · action</p><p class="hex">#d7262e · hover #b81e25</p><p class="role">"Find My Size", "Buy Now", current menu item, eyebrows, links in text, active size.</p></div></div>
+  </div>
+  <div class="sw-grid">
+   <div class="sw"><div class="chip" style="background:#1d1e20"></div><div class="info"><p class="name">Ink</p><p class="hex">#1d1e20</p><p class="role">Body text and plain headings.</p></div></div>
+   <div class="sw"><div class="chip" style="background:#5d6478"></div><div class="info"><p class="name">Muted slate</p><p class="hex">#5d6478</p><p class="role">Labels, video channel lines, notes.</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#eaeaea"></div><div class="info"><p class="name">Grey band</p><p class="hex">#eaeaea</p><p class="role">Hero and grey sections (<code>knk-grey</code>).</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#f4f4f4"></div><div class="info"><p class="name">Light band</p><p class="hex">#f4f4f4</p><p class="role">Thin light strips (<code>knk-light</code>).</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#ffffff"></div><div class="info"><p class="name">White</p><p class="hex">#ffffff</p><p class="role">Cards and white sections.</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#dfe3ee"></div><div class="info"><p class="name">Hairline</p><p class="hex">#dfe3ee</p><p class="role">Size finder fields, dividers, phone menu lines.</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#f4f6fb"></div><div class="info"><p class="name">Tint</p><p class="hex">#f4f6fb · #eef1f7</p><p class="role">Size finder mode buttons and size pills.</p></div></div>
+   <div class="sw"><div class="chip edge" style="background:#dddddd"></div><div class="info"><p class="name">Borders</p><p class="hex">#dddddd · tables #d9d9d9</p><p class="role">FAQ boxes and table cells.</p></div></div>
+   <div class="sw"><div class="chip" style="background:#101a6e;display:flex;align-items:center;justify-content:center;gap:14px;font:700 14px 'DM Sans',sans-serif"><span style="color:#ff8a90">FITMENT TOOL</span><span style="color:#cfd5ff">205/55R16</span></div><div class="info"><p class="name">On navy</p><p class="hex">#ff8a90 · #cfd5ff</p><p class="role">Eyebrow and small notes on the navy band.</p></div></div>
+   <div class="sw"><div class="chip" style="background:linear-gradient(#101a6e 0 55%,#0c1452 55%)"></div><div class="info"><p class="name">Footer</p><p class="hex">#101a6e · bar #0c1452</p><p class="role">Navy footer with a darker bottom bar.</p></div></div>
+   <div class="sw"><div class="chip" style="background:#fff;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:inset 0 -1px 0 #dfe3ee"><span style="color:#f5a623;font-size:24px;letter-spacing:2px">★★★★★</span><span style="color:#20a84a;font:700 26px 'DM Sans',sans-serif">✓</span></div><div class="info"><p class="name">Stars and check</p><p class="hex">#f5a623 · #20a84a</p><p class="role">Review stars; ✓ marks in the comparison table only.</p></div></div>
+   <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#131921 0 50%,#0071dc 50%);box-shadow:inset 0 -6px 0 #ff9900"></div><div class="info"><p class="name">Store colors</p><p class="hex">Amazon #131921 / #ff9900 · Walmart #0071dc / #ffc220</p><p class="role">Only on Amazon and Walmart buttons.</p></div></div>
+  </div>
+
+  <h3 class="sub-h" style="margin-top:28px">Readability (contrast)</h3>
+  <div class="scroll"><table class="t wide contrast">
+   <thead><tr><th>Text on background</th><th>Sample</th><th>Ratio</th><th>Use</th></tr></thead>
+   <tbody>
+    <tr><td>Navy on white</td><td><span class="pair" style="color:#101a6e;background:#fff;box-shadow:0 0 0 1px #dfe3ee">Find Your Size</span></td><td>15.1</td><td class="ok">Any size</td></tr>
+    <tr><td>Red on white</td><td><span class="pair" style="color:#d7262e;background:#fff;box-shadow:0 0 0 1px #dfe3ee">Read more</span></td><td>5.0</td><td class="ok">Any size</td></tr>
+    <tr><td>White on red (buttons)</td><td><span class="pair" style="color:#fff;background:#d7262e">Buy Now</span></td><td>5.0</td><td class="ok">Buttons</td></tr>
+    <tr><td>Red on the grey band</td><td><span class="pair" style="color:#d7262e;background:#eaeaea">small red text</span></td><td>4.2</td><td class="warn">Large text only; put small red text on white</td></tr>
+    <tr><td>Muted slate on grey</td><td><span class="pair" style="color:#5d6478;background:#eaeaea">Width (mm)</span></td><td>4.9</td><td class="ok">Any size</td></tr>
+    <tr><td>Pink on navy</td><td><span class="pair" style="color:#ff8a90;background:#101a6e">FITMENT TOOL</span></td><td>6.7</td><td class="ok">Any size</td></tr>
+    <tr><td>White on Walmart blue</td><td><span class="pair" style="color:#fff;background:#0071dc">Buy on Walmart</span></td><td>4.8</td><td class="ok">Buttons</td></tr>
+    <tr><td>Stars on white</td><td><span class="pair" style="color:#f5a623;background:#fff;box-shadow:0 0 0 1px #dfe3ee">★★★★★</span></td><td>2.0</td><td>Decoration only</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="type" class="band grey">
+ <div class="row">
+  <div class="head"><h2>Three Typefaces, One Job Each</h2><p>Wide Krona One for headings, friendly Jost for reading, compact DM Sans for buttons and labels.</p></div>
+  <div class="fonts">
+   <div class="card fcard"><p class="big k">Aa</p><h3>Krona One</h3><p>Headings only. One weight: never bold, never italic, never body text.</p></div>
+   <div class="card fcard"><p class="big j">Aa</p><h3>Jost</h3><p>Paragraphs, lists, reviews and the menu. Bold for emphasis; italic for hero lines.</p></div>
+   <div class="card fcard"><p class="big d">Aa</p><h3>DM Sans</h3><p>Buttons, eyebrows, the size finder, video titles and the offer line.</p></div>
+  </div>
+  <div class="scale">
+   <div class="r"><div class="tok">display-hero<span class="spec">H1 in a hero · Krona One 36 · phone 26</span></div><p class="ex t-display-hero">K&amp;K Snow Socks for Tires</p></div>
+   <div class="r"><div class="tok">headline-xl<span class="spec">Page H1 · Krona One 38 · phone 28</span></div><p class="ex t-headline-xl">Find Your Size</p></div>
+   <div class="r"><div class="tok">headline-lg<span class="spec">H2 section · Krona One 32 · phone 25</span></div><p class="ex t-headline-lg">Turn Your Car into a Snow Beast</p></div>
+   <div class="r"><div class="tok">headline-md<span class="spec">H3 · Krona One 24 · phone 20</span></div><p class="ex t-headline-md">TFL: Snow Socks EXPOSED</p></div>
+   <div class="r"><div class="tok">title-card<span class="spec">Card title · Krona One 19</span></div><p class="ex t-title-card">Maximize Traction with Snow Socks for Winter Driving</p></div>
+   <div class="r"><div class="tok">title-toggle<span class="spec">FAQ question · Krona One 16 · navy</span></div><p class="ex t-title-toggle">What are K&amp;K Snow Socks?</p></div>
+   <div class="r"><div class="tok">size-result<span class="spec">Size finder result · Krona One 32 · navy</span></div><p class="ex t-size-result">Medium</p></div>
+   <div class="r"><div class="tok">body-hero<span class="spec">Hero lines · Jost 22 · phone 17</span></div><p class="ex t-body-hero">Certified &amp; Approved: Better Traction than Snow Chains</p></div>
+   <div class="r"><div class="tok">body-lead / body-list<span class="spec">Jost 20 / 18</span></div><p class="ex t-body-list">Lightweight; packs flat in a zippered bag</p></div>
+   <div class="r"><div class="tok">body-md<span class="spec">Paragraphs · Jost 17 / 1.6</span></div><p class="ex t-body-md">Snow socks must fit your tire snugly. Read your tire size on the sidewall (for example 215/55R17) and check the size charts.</p></div>
+   <div class="r"><div class="tok">body-sm · caption · meta<span class="spec">Jost 16 · 14 · 13</span></div><p class="ex"><span class="t-body-sm">Review text, cut to five lines.</span><br><span class="t-caption">Videos marked sponsored were paid for by K&amp;K Auto Accessories.</span><br><span class="t-meta">Verified Purchase · Reviewed in the United States</span></p></div>
+   <div class="r"><div class="tok">nav<span class="spec">Menu · Jost 15 bold · current page red</span></div><p class="ex t-nav">Home &nbsp; Floor Mats &nbsp; <b>Snow Socks</b> &nbsp; Bike Racks</p></div>
+   <div class="r"><div class="tok">label-eyebrow<span class="spec">DM Sans 13 bold · uppercase · +0.08em</span></div><p class="ex t-eyebrow">Fitment tool</p></div>
+   <div class="r"><div class="tok">label-button · -lg · offer<span class="spec">DM Sans 16 / 18 bold</span></div><p class="ex"><span class="t-button">Shop Snow Socks</span><br><span class="t-button-lg">Find My Size &amp; Buy on Amazon or Walmart</span><br><span class="t-offer">LIMITED TIME OFFER: $20 OFF</span></p></div>
+   <div class="r"><div class="tok">ui-title · ui-meta<span class="spec">DM Sans 15 bold · 13 medium</span></div><p class="ex"><span class="t-ui-title">Snow Socks EXPOSED! Do These Things Really Work?</span><br><span class="t-ui-meta">The Fast Lane Car · Sponsored</span></p></div>
+  </div>
+  <div class="rules-type">
+   <div class="card"><b>Tire sizes</b><p>No space before R: 205/55R16, 33x12.5R15.</p></div>
+   <div class="card"><b>Headings</b><p>Title Case: "Tire Size Compatibility List".</p></div>
+   <div class="card"><b>Sizes</b><p>XS, S, M, L, XL, XXL, 3XL, 4XL.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="buttons" class="band white">
+ <div class="row">
+  <div class="head"><h2>One Red Action per View</h2><p>Every button has 10px corners and DM Sans bold text. Red is for the size-and-buy path; navy is for everything else.</p></div>
+  <div class="btn-grid">
+   <div class="card bx"><p class="lbl">Primary · <code>knk-btn knk-btn--red</code></p><div class="btn-row"><a class="btn btn-red">View All Size Charts</a><a class="btn btn-red hover">Hover</a></div><p class="note">The next step: find a size, buy.</p></div>
+   <div class="card bx"><p class="lbl">Secondary · <code>knk-btn</code></p><div class="btn-row"><a class="btn btn-navy">Shop Snow Socks</a><a class="btn btn-navy hover">Hover</a></div><p class="note">Navigation: "Read the Snow Socks Buying Guide", "Shop Floor Mats".</p></div>
+   <div class="card bx"><p class="lbl">Store buttons · <code>knk-buy</code></p><div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon">Buy on Amazon</a><a class="knk-buy__btn knk-buy__btn--walmart">Buy on Walmart</a></div><p class="note">Only for Amazon and Walmart links. Side by side, 52px high, store color with a 3px stripe.</p></div>
+   <div class="card bx"><p class="lbl">Outline · <code>knk-btn--outline</code> &nbsp;<span class="tag">not used yet</span></p><div class="btn-row"><a class="btn btn-outline">Compare sizes</a></div><p class="note">A quiet alternative next to a primary button.</p></div>
+   <div class="card bx"><p class="lbl">Text button · "Read more"</p><button class="more" type="button">Read more</button><p class="note">Under reviews longer than five lines; turns into "Show less".</p></div>
+   <div class="card bx"><p class="lbl">Not allowed</p><div class="btn-row"><a class="btn btn-legacy">Submit</a><span class="tag">contact form today</span></div><p class="note">Black, 8px corners, Jost: the only button that breaks the rules. See "To fix".</p></div>
+  </div>
+  <h3 class="sub-h" style="margin-top:28px">The fixed "Find My Size" button</h3>
+  <div class="screens">
+   <div class="screen"><span class="cap">Desktop · bottom right, always visible</span><div class="fake" style="padding-top:38px"><span style="width:62%"></span><span style="width:88%"></span><span style="width:75%"></span><span style="width:52%"></span><span style="width:80%"></span></div><a class="fbuy"><b>Find My Size</b><span class="s"><span>&amp; Buy on</span><span>Amazon or Walmart</span></span></a></div>
+   <div class="screen pscreen"><span class="cap">Phone · full-width bar</span><div class="fake" style="padding-top:38px"><span style="width:80%"></span><span style="width:92%"></span><span style="width:70%"></span></div><div class="pbar"><a><b>Find My Size</b><span class="s">&amp; Buy on Amazon or Walmart</span></a></div></div>
+  </div>
+  <p class="small" style="margin-top:12px">Floor Mats and Bike Rack pages show a dark "Buy on Amazon" button in the same place. Nothing else may stick to the bottom of the screen.</p>
+ </div>
+</section>
+
+<section id="finder" class="band grey">
+ <div class="row">
+  <div class="head"><p class="eyebrow">Fitment tool</p><h2>The Size Finder</h2><p>The most important tool on the site. Shown here with a real result: a 205/55R16 tire needs size Medium.</p></div>
+  <div class="knk-sf"><div class="knk-sf__card">
+   <div class="knk-sf__modes"><button class="knk-sf__mode is-on" type="button">Metric<small>205/55R16</small></button><button class="knk-sf__mode" type="button">Inch<small>33x12.5R15</small></button></div>
+   <div class="knk-sf__fields"><label>Width (mm)<select aria-label="Width (mm)"><option>205</option></select></label><label>Aspect ratio<select aria-label="Aspect ratio"><option>55</option></select></label><label>Rim (inch)<select aria-label="Rim (inch)"><option>16</option></select></label></div>
+   <p class="knk-sf__tire">Your tire: <b>205/55R16</b></p>
+   <button class="knk-sf__go" type="button">Find My Size &amp; Buy on Amazon or Walmart</button>
+   <div class="knk-sf__result">
+    <p class="knk-sf__label">Your K&amp;K Snow Socks size for 205/55R16</p>
+    <p class="knk-sf__size">Medium</p>
+    <div class="knk-sf__scale" aria-hidden="true"><span>XS</span><span>S</span><span class="is-on">M</span><span>L</span><span>XL</span><span>XXL</span><span>3XL</span><span>4XL</span></div>
+    <div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon">Buy on Amazon</a><a class="knk-buy__btn knk-buy__btn--walmart">Buy on Walmart</a></div>
+    <p class="knk-sf__more"><a>See all tire sizes that fit Medium</a></p>
+   </div>
+  </div></div>
+  <div class="finder-notes">
+   <div class="card"><b>Placement</b><p>Directly under the hero on Snow Socks; on the navy band on the home page.</p></div>
+   <div class="card"><b>No example tire</b><p>The "Your tire" line appears only after all three values are chosen.</p></div>
+   <div class="card"><b>XS and S</b><p>Amazon only; every other size shows both store buttons.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="components" class="band white">
+ <div class="row">
+  <div class="head"><h2>Cards, Reviews, Videos and FAQ</h2><p>White cards with 14px corners and a soft shadow. Images and video thumbnails get 12px corners.</p></div>
+  <div class="comp-grid">
+   <div class="card pcard"><img src="@IMG_SOCKS@" alt="K&amp;K Snow Socks on a car wheel with the carry bag"><p class="pc-eyebrow">SNOW SOCKS - SMART ALTERNATIVE TO SNOW CHAINS</p><h3>Maximize Traction with Snow Socks for Winter Driving</h3><a class="btn btn-navy">Shop Snow Socks</a></div>
+   <div class="card review" id="rv"><p class="stars">★★★★★</p><h4>Worked great on my Chevy</h4><p class="rv-body">Works great on my Chevy Bolt. I am used to driving in the snow but I found myself at the bottom of a hill and the road has a base coat of ice with about two inches of snow on top of the ice. I couldn't get up the hill, the wheels would spin out on the ice. My tires are brand new, but not snow tires. I pulled out the snow socks for the very first time and was pleasantly surprised at how easy they were to install. Bonus points for the gloves. After they were installed, the car easily made it up the hill. Way, way easier than chains or cables.</p><button class="more" type="button" onclick="var r=document.getElementById('rv');r.classList.toggle('open');this.textContent=r.classList.contains('open')?'Show less':'Read more'">Read more</button><p class="rv-meta"><strong>Michael Harrington</strong><br>Verified Purchase · Reviewed in the United States on February 6, 2025 on Amazon.com</p></div>
+   <div><div class="vc-arrows"><span class="vc-nav off">&#8249;</span><span class="vc-nav">&#8250;</span></div><div class="vc-media"><img src="@IMG_VIDEO@" alt="Video thumbnail: Snow Socks EXPOSED"><span class="vc-btn"></span></div><p class="vc-title">Snow Socks EXPOSED! Do These Things Really Work? These Are the Surprising Results!</p><p class="vc-meta">The Fast Lane Car · Sponsored</p><p class="small" style="margin-top:10px">Slider arrows (42px circles) on desktop; swipe on phones. YouTube loads only after a click.</p></div>
+  </div>
+  <div class="comp-row2">
+   <div class="buybox"><img src="@IMG_MATS@" alt="K&amp;K universal fit floor mats"><p class="offer">LIMITED TIME OFFER: $20 OFF</p><a class="btn btn-red">BUY NOW</a><p class="small" style="margin:12px 0 0">Buy box, Floor Mats page today.</p></div>
+   <div>
+    <div class="toggle open"><h4>What are K&amp;K Snow Socks?</h4><p>K&amp;K Snow Socks are designed for improved traction on snowy and icy roads. It is an auxiliary winter product that performs better than Snow Chains or Snow Tires in many driving scenarios, allowing your vehicle to move safely in difficult road conditions.</p></div>
+    <div class="toggle"><h4>When should I use K&amp;K Snow Socks?</h4></div>
+    <div class="toggle"><h4>At what speed should I use Snow Socks?</h4></div>
+    <div class="scroll" style="margin-top:18px"><table class="cmp">
+     <thead><tr><th></th><th>K&amp;K Snow Socks</th><th>Snow chains</th></tr></thead>
+     <tbody>
+      <tr><td><strong>Installation</strong></td><td><span class="y">&#10003;</span> About 5 minutes: slip them over the drive tires</td><td><span class="n">&#10007;</span> Complicated and time-consuming: metal links to fit and tension</td></tr>
+      <tr><td><strong>Weight and storage</strong></td><td><span class="y">&#10003;</span> Lightweight; packs flat in a zippered bag</td><td><span class="n">&#10007;</span> Heavy and bulky</td></tr>
+      <tr><td><strong>Ride</strong></td><td><span class="y">&#10003;</span> Quiet and smooth</td><td><span class="n">&#10007;</span> Loud and vibrating</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="layout" class="band grey">
+ <div class="row">
+  <div class="head"><h2>Compact Bands, White Cards</h2><p>Pages are stacks of full-width bands. The owner asked for little empty space, on desktop and on phones.</p></div>
+  <div class="lay-grid">
+   <div>
+    <h3 class="sub-h">Snow Socks page, top to bottom</h3>
+    <div class="bands">
+     <div class="b-h">Header · white, fixed on desktop<span>80px</span></div>
+     <div class="b-g">Hero · title + comparison graphic<span>40 / 50 · phone 24 / 28</span></div>
+     <div class="b-g">Size finder · same grey, no top gap<span>knk-tight-top</span></div>
+     <div class="b-w">Videos<span>32 · phone 28</span></div>
+     <div class="b-w">Snow Socks vs. Snow Chains<span>32 · phone 28</span></div>
+     <div class="b-w">Why K&amp;K Snow Socks<span>32 · phone 28</span></div>
+     <div class="b-w">Size Charts<span>32 · phone 28</span></div>
+     <div class="b-w">Tests and reviews<span>32 · phone 28</span></div>
+     <div class="b-g">Infographics<span>grey / white from here</span></div>
+     <div class="b-w">FAQ<span>32 · phone 28</span></div>
+     <div class="b-g">Reviews<span>32 · phone 28</span></div>
+     <div class="b-w">Tire sizes<span>32 · phone 28</span></div>
+     <div class="b-g">Contact<span>32 · phone 28</span></div>
+     <div class="b-n">Footer · navy<span>address · email · links</span></div>
+    </div>
+   </div>
+   <div>
+    <h3 class="sub-h">Widths and gaps</h3>
+    <table class="t">
+     <tbody>
+      <tr><td>Row width</td><td>80% of the screen, max 1080px</td></tr>
+      <tr><td>Narrow row (text, FAQ, tables)</td><td>max 900px</td></tr>
+      <tr><td>Size finder, Snow Socks graphic</td><td>max 760px, centered</td></tr>
+      <tr><td>Section padding</td><td>32px · phone 28px</td></tr>
+      <tr><td>Gap between rows</td><td>28px · phone 24px</td></tr>
+      <tr><td>Gaps inside a row / between modules</td><td>20px / 16px</td></tr>
+      <tr><td>Card padding</td><td>22px (size finder 24px, phone 16px)</td></tr>
+      <tr><td>Menu jump offset</td><td>90px on desktop</td></tr>
+     </tbody>
+    </table>
+    <h3 class="sub-h">Corners</h3>
+    <div class="radii">
+     <div><i style="border-radius:6px"></i>6px<small>size pills</small></div>
+     <div><i style="border-radius:8px"></i>8px<small>form fields</small></div>
+     <div><i style="border-radius:10px"></i>10px<small>buttons</small></div>
+     <div><i style="border-radius:12px"></i>12px<small>images</small></div>
+     <div><i style="border-radius:14px"></i>14px<small>cards</small></div>
+     <div><i style="border-radius:50%;width:64px;margin:0 auto 8px"></i>circle<small>arrows, icons</small></div>
+    </div>
+    <h3 class="sub-h">Shadows</h3>
+    <div class="shadows">
+     <div style="box-shadow:0 4px 18px rgba(0,0,0,.06)">Card<small>soft</small></div>
+     <div style="box-shadow:0 8px 28px rgba(0,0,0,.18)">Size finder<small>strongest</small></div>
+     <div style="box-shadow:0 6px 24px rgba(16,26,110,.08)">Buy box<small>navy tint</small></div>
+     <div style="box-shadow:0 6px 18px rgba(0,0,0,.28)">Fixed button<small>floats</small></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="phones" class="band white">
+ <div class="row">
+  <div class="head"><h2>Built for Phones Too</h2><p>Every change is checked on a phone and on a desktop. On phones the layout stacks, type steps down and the red button becomes a bar.</p></div>
+  <div class="phone-grid">
+   <div class="phone" aria-label="Phone preview of the Snow Socks page">
+    <div class="p-top"><img src="@LOGO@" alt="" width="48" height="40"><span class="burger"></span></div>
+    <div class="p-hero"><p class="pre">Certified &amp; Approved: Better Traction than Snow Chains</p><h1>K&amp;K Snow Socks for Tires</h1><p class="sub">Be ready when winter hits! Sold more than 100K units in the USA</p></div>
+    <div class="p-finder knk-sf"><div class="knk-sf__card">
+     <div class="knk-sf__modes"><button class="knk-sf__mode is-on" type="button">Metric<small>205/55R16</small></button><button class="knk-sf__mode" type="button">Inch<small>33x12.5R15</small></button></div>
+     <div class="knk-sf__fields"><label>Width<select aria-label="Width"><option>205</option></select></label><label>Aspect<select aria-label="Aspect"><option>55</option></select></label><label>Rim<select aria-label="Rim"><option>16</option></select></label></div>
+     <button class="knk-sf__go" type="button">Find My Size &amp; Buy on Amazon or Walmart</button>
+    </div></div>
+    <div class="pbar"><a><b>Find My Size</b><span class="s">&amp; Buy on Amazon or Walmart</span></a></div>
+   </div>
+   <div>
+    <ul class="phone-rules">
+     <li><strong>Up to 980px:</strong> hamburger menu; headings step down (hero title 26, H2 25, H3 20); hero lines 17px; sections 28px.</li>
+     <li><strong>Up to 767px:</strong> the Snow Socks graphic switches to a tall phone version at 94% width; the red button becomes a full-width bar at the bottom.</li>
+     <li><strong>Up to 600px:</strong> sliders show one card and let the next one peek in; swipe instead of arrows; the size finder tightens.</li>
+     <li>Columns always stack on phones; nothing scrolls sideways except wide tables inside their box.</li>
+     <li>Fingers need room: fields 48px, buttons 50–54px, icons 44px.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rules" class="band grey">
+ <div class="row">
+  <div class="head"><h2>Do and Don't</h2></div>
+  <div class="dd">
+   <div class="card do"><h3>Do</h3><ul>
+    <li>Keep one red action per view: the way to the right size and the store.</li>
+    <li>Put the size finder right under the hero on product pages.</li>
+    <li>Reuse the site's existing styles before adding new ones.</li>
+    <li>Use real K&amp;K photos and the owner's graphics, with alt text.</li>
+    <li>Label paid videos "Sponsored"; K&amp;K's own videos "Our video".</li>
+    <li>Check every change on a phone and on a desktop.</li>
+   </ul></div>
+   <div class="card dont"><h3>Don't</h3><ul>
+    <li>Add new colors or fonts, black buttons, or bold Krona One.</li>
+    <li>Put small red text on the grey band.</li>
+    <li>Use pill or square buttons, or store colors outside store buttons.</li>
+    <li>Add another button or bar that sticks to the screen.</li>
+    <li>Bring back Divi's large default spacing.</li>
+    <li>Show an example tire before the visitor chooses one.</li>
+    <li>Call the sponsored videos "independent".</li>
+    <li>Copy another brand's look, logo or fonts.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="fix" class="band white">
+ <div class="row">
+  <div class="head"><p class="eyebrow">Found while measuring</p><h2>Small Inconsistencies on the Live Site</h2><p>Nothing here has been changed. Each fix waits for the owner's OK.</p></div>
+  <div class="fix">
+   <div class="card"><h3>1. Contact form "Submit" button</h3><p>Black, 8px corners, Jost 20px. Every other button is navy or red with DM Sans.</p><div class="vs"><div><span class="tag">today</span><a class="btn btn-legacy">Submit</a></div><div><span class="tag">proposed</span><a class="btn btn-navy">Submit</a></div></div></div>
+   <div class="card"><h3>2. Two different greys for small text</h3><p>Review names and dates use #666; everything else uses the muted slate.</p><div class="vs"><div><span class="tag">today</span><span style="color:#666;font-size:15px">Verified Purchase</span></div><div><span class="tag">proposed</span><span style="color:#5d6478;font-size:15px">Verified Purchase</span></div></div></div>
+   <div class="card"><h3>3. Links in text</h3><p>Links in lists are underlined, links in plain paragraphs are not.</p><div class="vs"><div><span class="tag">today</span><span style="color:#d7262e">Snow Socks Buying Guide</span></div><div><span class="tag">proposed</span><a style="color:#d7262e;text-decoration:underline">Snow Socks Buying Guide</a></div></div></div>
+   <div class="card"><h3>4. FAQ "+" icon</h3><p>Divi's light grey #ccc is hard to see on white.</p><div class="vs"><div><span class="tag">today</span><span class="tg">At what speed…<i style="color:#ccc">+</i></span></div><div><span class="tag">proposed</span><span class="tg">At what speed…<i>+</i></span></div></div></div>
+   <div class="card"><h3>5. Contact form field labels</h3><p>The light placeholders (#999 on #f5f5f5) are the only visible labels.</p><div class="vs"><div><span class="tag">today</span><span class="ph" style="color:#999">Email Address</span></div><div><span class="tag">proposed</span><span class="ph" style="color:#5d6478">Email Address</span></div></div></div>
+   <div class="card"><h3>6. Menu label and 7. infographic typo</h3><p>The menu says "Contact US" where the other items use Title Case ("Contact Us"). The general-information infographic says "Tier" for "Tire" (for the designer).</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="foot">
+ <div class="row"><p><strong>K&amp;K Auto Accessories</strong> · knkcar.com design system</p><p>The rules: DESIGN.md in the project repository · Measured on the live site on 3 December 2026</p></div>
+ <div class="bottom"><div class="row">Navy footer with a darker bottom bar, as on the site.</div></div>
+</footer>
+
+</body>
+</html>

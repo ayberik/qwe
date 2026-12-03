@@ -17,6 +17,11 @@ The company's boss may give instructions directly, by text or voice, in Turkish.
   - Fixed 2026-11-30: the first key belonged to the Elegant Themes team account, so Elegant Themes rejected it for `superwiseglobal` (`et_account_api_key_status` "invalid" while `et_account_status` was "active"). The owner entered the account's own key; the warning is gone and Divi 5.19.1 is up to date.
 - **Plugins:** hostinger, hostinger-ai-assistant (site MCP), hostinger-easy-onboarding, hostinger-reach, wp-mail-smtp.
 - **Migration kit:** `knkcar-migration/`. See its README: page builder, page JSON, CSS, media map, old-site backup.
+- **Design system:** `DESIGN.md` at the repository root (the DESIGN.md format collected in github.com/voltagent/awesome-design-md). It holds the site's colors, fonts, spacing, components and rules, measured on the live site on 2026-12-03 (1440px and 390px).
+  - Read it before building or restyling anything. When the owner changes the look, update it in the same change.
+  - Check it with `npx --yes @google/design.md@0.4.0 lint DESIGN.md` (0 errors, 0 warnings).
+  - The visual version for the owner is `knkcar-migration/design/style-guide.html`, self-contained (fonts and images inlined, opens offline). Edit `design/style-guide.src.html`, rebuild with `python3 -I knkcar-migration/tools/style_guide.py`, and keep it in step with DESIGN.md.
+  - Its "Known inconsistencies" (7 small ones on the live site) are not fixed yet; each needs the owner's OK.
 
 ## How to reach the site
 1. **Hostinger API:** `https://developers.hostinger.com/...`. The proxy injects the API token, so no key is needed.
@@ -162,5 +167,7 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
     - `G-VYQPDB84DY` is the owner's, added by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
     - Remove the old one only when the owner says so. Do not add another gtag.js load or an analytics plugin (Site Kit etc.): that would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
+  the 7 "Known inconsistencies" in DESIGN.md (contact form button and placeholders, review-meta grey, links in text,
+  FAQ "+" icon, "Contact US" menu label, infographic typo) await the owner's OK (shown to them 2026-12-03);
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.
