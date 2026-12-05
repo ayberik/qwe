@@ -53,7 +53,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.15.1) does sixteen things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.16.0) does fifteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -83,8 +83,7 @@ The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Pol
     - The click events below.
     - Amazon Attribution (TWC campaign, one ad group per size) for clicks, detail page views, carts and sales; Walmart's affiliate report for the Walmart links;
 - keeps the **in-store size page** https://knkcar.com/size/ (page 243) free of any "buy on Amazon/Walmart" (owner, 2026-12-02: "kesinlikle"): `knk_is_store_page()`. The size finder button says "Find My Size", its result shows the size only (its data carries no store links), and the fixed button says "Find My Size" and goes to `#size-finder`. The page's own Buy on Amazon/Walmart row and the Amazon link on the contact logo were removed from its content the same day;
-- sends Google Analytics (GA4 `G-92FV7FDJ3C`, Divi head code) events for store clicks on every page: `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4;
-- adds the owner's own GA4 property **G-VYQPDB84DY** (stream "knkcar.com", stream id 16454322691; created 2026-12-01 in the Google account that holds Search Console). It is a second `gtag('config')` after Divi's tag (wp_head 120), so gtag.js loads once and every event goes to both properties; if Divi's tag is removed, it loads gtag.js itself.
+- sends Google Analytics events for store clicks on every page, through the `gtag()` stub in Divi's head code. They reach GA4 `G-RZG7ZRB6JH`, the only property since 2026-12-05 (see open items): `click_amazon` / `click_walmart` with `size` (from the size finder result), `placement` (`size_finder`, `fixed_button`, `page`) and `link_url`. GA4 adds the page path. The size finder itself sends `size_finder` (`tire_size`, `sock_size`). To break reports down by `size` or `placement`, those parameters must be registered as custom dimensions in GA4. The manager's container also sends its own `retailer_buy_click` for the same click, and GA4 adds its automatic outbound `click`. Use one of them in reports.
 
 **MCP server card:** `/.well-known/mcp/server-card.json` (source: `knkcar-migration/server/well-known/`). It points to the Web2Agent MCP endpoint `https://websites-agents.hostinger.com/knkcar.com/mcp`, which is Hostinger-hosted, public, and exposes one `ask` tool. Check it with `knkcar-migration/tools/probe_mcp.mjs` and `ask_mcp.mjs`; the host must be in the network allowlist.
 
@@ -160,13 +159,15 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
 - Open: owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  Google Analytics (state seen 2026-12-05):
-    - `G-VYQPDB84DY` is the owner's property, configured once by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
-    - Between 12-02 and 12-05 someone (not this session) changed Divi's head code. The old `G-92FV7FDJ3C` snippet (from the Builder site, account the owner could not open) is gone.
-    - In its place, probably in Divi › Theme Options › Integration (head), is `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W5J98RLG">` plus a gtag stub. It is not the standard GTM snippet, but it works.
-    - Tested on /socks/ on 2026-12-05: a third property, `G-RZG7ZRB6JH`, receives `page_view`, its own `retailer_buy_click` (container GA4 event tag) and also the mu-plugin's `size_finder` / `click_amazon`. Those `gtag('event')` calls have no `send_to`, so they reach every Google tag on the page. Someone set this up on purpose to measure retailer clicks; who is unknown (owner asked 2026-12-05).
-    - `G-VYQPDB84DY` still gets `page_view`, `size_finder` and `click_amazon` once each. The mu-plugin's fallback loads gtag.js itself, because the page has no gtag.js tag.
-    - Do not add another `gtag('config','G-VYQPDB84DY')`, a GA4 tag for that id in GTM, or an analytics plugin: each would double-count.
+  Google Analytics: one property since 2026-12-05.
+    - It is **G-RZG7ZRB6JH**, created by the owner's manager. It is loaded by the Google Tag Manager container **GTM-W5J98RLG** in Divi's head code (Theme Options › Integration): `<script async src=".../gtm.js?id=GTM-W5J98RLG">` plus a gtag stub. It is not the standard GTM snippet, but it works.
+    - The owner decided ("tek koda geçiyoruz"); the owner needs access from the manager (Property access management).
+    - The owner's own `G-VYQPDB84DY` (created 2026-12-01, linked to Search Console) was removed from the mu-plugin the same day; it gets no more data.
+    - Search Console must be linked again to G-RZG7ZRB6JH. That needs Editor on that property plus Search Console ownership.
+    - The old Builder-site tag `G-92FV7FDJ3C` was removed from the head code by someone else before 12-05.
+    - Tested on /socks/, one buy click gives one each of: `page_view`, `size_finder`, `retailer_buy_click` (container tag), `click_amazon` (mu-plugin) and `click` (GA4 outbound).
+    - Each also goes to `www.google.com/g/collect` with the same `_s` hit number. That is the Google signals copy, not a double count.
+    - Do not add a second GA4 tag or config for G-RZG7ZRB6JH, or an analytics plugin: that would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.
