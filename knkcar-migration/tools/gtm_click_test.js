@@ -47,7 +47,7 @@ const STORE = /^https?:\/\/([a-z0-9-]+\.)*(amazon\.com|walmart\.com|amzn\.to)\//
     const lines = h.body.trim() ? h.body.trim().split('\n') : [''];
     for (const ln of lines) {
       const p = {...base, ...Object.fromEntries(new URLSearchParams(ln))};
-      rows.push({host: u.host + u.pathname, tid: p.tid || '-', en: p.en || '-', s: p._s || '', c: p._c || "", ep: Object.entries(p).filter(([k]) => k.startsWith('ep.') || k.startsWith('epn.')).map(([k, v]) => `${k.replace(/^epn?\./, '')}=${v.slice(0, 70)}`).join(' ')});
+      rows.push({host: u.host + u.pathname, tid: p.tid || '-', en: (p.en || '-') + (p.en === 'page_view' ? ` [${(p.dl || '').replace('https://', '').slice(0, 110)}]` : ''), s: p._s || '', c: p._c || "", ep: Object.entries(p).filter(([k]) => k.startsWith('ep.') || k.startsWith('epn.')).map(([k, v]) => `${k.replace(/^epn?\./, '')}=${v.slice(0, 70)}`).join(' ')});
     }
   }
   console.log('\nGA4 events (host | Measurement ID | event | hit no | parameters):');

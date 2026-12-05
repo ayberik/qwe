@@ -174,7 +174,16 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
       - The checklist suggested `.track-buy-amazon` / `.track-buy-walmart` selectors. Those classes do not exist on the site, so a trigger switched to them would count nothing.
       - Key events are listed in the tag settings (`gtm_container.py`), and hits for them carry `_c=1` (`gtm_click_test.js`). At first there was only `purchase`.
       - That evening the owner marked `retailer_buy_click` from Recent events, along with `click` and `click_amazon`. One Amazon button click then made three key events and a Walmart click made two; `click` also counts YouTube, social and TFL links.
-      - The owner was advised to unmark `click` and `click_amazon` and keep only `retailer_buy_click`. The counting method cannot be seen from here.
+      - On advice the owner unmarked `click` and `click_amazon` the same evening, so the key events are now `purchase` and `retailer_buy_click`. The counting method cannot be seen from here.
+    - Paid campaigns planned (owner, 2026-12-05): ChatGPT, Gemini, Claude, Google and YouTube, all landing on `/snow-socks/`.
+      - Checked: the www, http and no-slash variants 301 to `https://knkcar.com/snow-socks/` and keep UTM, gclid and wbraid. A visit with UTMs and a gclid sends page_view with the full URL, size_finder and retailer_buy_click, and sets `_gcl_aw`.
+      - Links given to the owner. Google and YouTube use auto-tagging, with final URL `https://knkcar.com/snow-socks/` and no UTMs. Other platforms use `?utm_source=<platform>&utm_medium=cpc&utm_campaign=snowsocks-winter`, plus `utm_content` per creative.
+      - Paid ChatGPT is `chatgpt`; ChatGPT's own citations arrive as `chatgpt.com`. `/socks/` stays Weather Channel only, or Amazon credits TWC.
+      - Claude carries no ads (Anthropic, 2026). As known in mid-2026, the Gemini app sells no ads; ads in Google's AI Overviews and AI Mode are bought through Google Ads.
+      - Google side, to do: link GA4 and Google Ads, import `retailer_buy_click` as the Google Ads conversion, and set data retention to 14 months.
+      - The store links on `/snow-socks/` are the same for every visitor, so Amazon Attribution and Walmart cannot split sales by campaign. Offered: swap the links by traffic source, as `/socks/` does for TWC. That needs per-channel Amazon Attribution and Walmart links from the owner.
+      - The X-Small Amazon link (`B0CTLTDJTT?th=1`) has no Attribution tag, so its sales from the site do not show in Amazon Attribution.
+      - The privacy policy (page 3) covers Google Analytics and cookies but not advertising. Google signals is on in G-RZG7ZRB6JH, and Google's advertising-features policy asks for a disclosure and an opt-out. Offered to draft an advertising section; publishing it needs the owner's "evet".
       - `https://www.knkcar.com/socks/?gtm_debug=…` 301s to `https://knkcar.com/socks/` with the parameter, so Preview connects either way.
     - `retailer_buy_click` (container v2, tag_id 9, GA4 event tag) fires on GTM "All Elements" clicks (`gtm.click`) whose Click Classes match `knk-buy__btn--(amazon|walmart)`. It sends one parameter, `link_url` = Click URL.
       - It counts the size finder result buttons and the fixed Buy on Amazon/Walmart buttons (`embed_buttons()`: find-your-size, Buying Guide).
