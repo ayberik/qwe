@@ -182,6 +182,9 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
       - Claude carries no ads (Anthropic, 2026). As known in mid-2026, the Gemini app sells no ads; ads in Google's AI Overviews and AI Mode are bought through Google Ads.
       - Google side, to do: link GA4 and Google Ads, import `retailer_buy_click` as the Google Ads conversion, and set data retention to 14 months.
       - The store links on `/snow-socks/` are the same for every visitor, so Amazon Attribution and Walmart cannot split sales by campaign. Offered: swap the links by traffic source, as `/socks/` does for TWC. That needs per-channel Amazon Attribution and Walmart links from the owner.
+        - Proposed channels: Google Ads, YouTube and ChatGPT, one Amazon Attribution campaign each with one ad group per size, plus Walmart links per channel. Visitors without an ad tag keep today's links.
+        - Google Ads visitors are recognized by gclid, gbraid or wbraid. Telling YouTube apart from Search needs a Final URL suffix on the YouTube campaigns (e.g. `knk_ch=youtube`).
+        - Waiting for the owner's links (2026-12-05). Until then: GA4 Traffic acquisition by session source / medium, with the Event count column set to click_amazon or click_walmart, shows store clicks per channel.
       - The X-Small Amazon link (`B0CTLTDJTT?th=1`) has no Attribution tag, so its sales from the site do not show in Amazon Attribution.
       - The privacy policy (page 3) covers Google Analytics and cookies but not advertising. Google signals is on in G-RZG7ZRB6JH, and Google's advertising-features policy asks for a disclosure and an opt-out. Offered to draft an advertising section; publishing it needs the owner's "evet".
       - `https://www.knkcar.com/socks/?gtm_debug=…` 301s to `https://knkcar.com/socks/` with the parameter, so Preview connects either way.
