@@ -163,8 +163,9 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   Google Analytics (state seen 2026-12-05):
     - `G-VYQPDB84DY` is the owner's property, configured once by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
     - Between 12-02 and 12-05 someone (not this session) changed Divi's head code. The old `G-92FV7FDJ3C` snippet (from the Builder site, account the owner could not open) is gone.
-    - In its place is `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W5J98RLG">` plus a gtag stub. This is incomplete: the standard GTM snippet's `dataLayer.push({'gtm.start':…, event:'gtm.js'})` is missing, so page-view triggers may not fire.
-    - That container (version 2) holds a GA4 event tag for a third property, `G-RZG7ZRB6JH` (click triggers). Its owner is unknown; the owner was asked on 2026-12-05. The mu-plugin's fallback now loads gtag.js itself, because the page has no gtag.js tag.
+    - In its place, probably in Divi › Theme Options › Integration (head), is `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W5J98RLG">` plus a gtag stub. It is not the standard GTM snippet, but it works.
+    - Tested on /socks/ on 2026-12-05: a third property, `G-RZG7ZRB6JH`, receives `page_view`, its own `retailer_buy_click` (container GA4 event tag) and also the mu-plugin's `size_finder` / `click_amazon`. Those `gtag('event')` calls have no `send_to`, so they reach every Google tag on the page. Someone set this up on purpose to measure retailer clicks; who is unknown (owner asked 2026-12-05).
+    - `G-VYQPDB84DY` still gets `page_view`, `size_finder` and `click_amazon` once each. The mu-plugin's fallback loads gtag.js itself, because the page has no gtag.js tag.
     - Do not add another `gtag('config','G-VYQPDB84DY')`, a GA4 tag for that id in GTM, or an analytics plugin: each would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
