@@ -160,10 +160,12 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
 - Open: owner to check the TFL numbers against the video;
   owner to confirm a live contact-form test reaches info@knkcar.com; decide XLarge GVWR class (bullets say
   Class 2, FAQ says Class 1); "Tier"→"Tire" typo inside the general-information infographic (designer);
-  Google Analytics: two GA4 properties get the same data.
-    - `G-92FV7FDJ3C`, in Divi's head code ("migrated from knkcar.com"), came from the old Builder site. It lives in a Google account the owner cannot open (the Search Console account has no Analytics).
-    - `G-VYQPDB84DY` is the owner's, added by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
-    - Remove the old one only when the owner says so. Do not add another gtag.js load or an analytics plugin (Site Kit etc.): that would double-count.
+  Google Analytics (state seen 2026-12-05):
+    - `G-VYQPDB84DY` is the owner's property, configured once by the mu-plugin. Linked to Search Console by the owner on 2026-12-01 (Admin › Product links).
+    - Between 12-02 and 12-05 someone (not this session) changed Divi's head code. The old `G-92FV7FDJ3C` snippet (from the Builder site, account the owner could not open) is gone.
+    - In its place is `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W5J98RLG">` plus a gtag stub. This is incomplete: the standard GTM snippet's `dataLayer.push({'gtm.start':…, event:'gtm.js'})` is missing, so page-view triggers may not fire.
+    - That container (version 2) holds a GA4 event tag for a third property, `G-RZG7ZRB6JH` (click triggers). Its owner is unknown; the owner was asked on 2026-12-05. The mu-plugin's fallback now loads gtag.js itself, because the page has no gtag.js tag.
+    - Do not add another `gtag('config','G-VYQPDB84DY')`, a GA4 tag for that id in GTM, or an analytics plugin: each would double-count.
   hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.
