@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.17.1
+ * Version: 1.18.0
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -235,7 +235,11 @@ add_action( 'wp_footer', function () {
 }, 99 );
 
 /* 5. Tire size finder (replaces the knksnowsocks.com iframe). A page shows it wherever its content has <div class="knk-sf"></div>.
-      Same rule as knksnowsocks.com: the tire's circumference in mm decides the size (checked against it on 2026-11-30). */
+      Same rule as knksnowsocks.com: the tire's circumference in mm decides the size (checked against it on 2026-11-30).
+      "See all tire sizes that fit <size>" (owner, 2026-12-05: no new tab) scrolls down to that size's chart on the page: the
+      size charts slider turns to it (Snow Socks), or the chart grid scrolls to it (Find Your Size, /size/; on computers and
+      tablets, where the grid shows the charts three across, it also opens the chart large over the page). A page without
+      the charts (home) shows the chart over the page. The charts are the owner's Amazon size charts (media 251-256). */
 /* The in-store size page (owner, 2026-12-02): https://knkcar.com/size/ (page 243, "Find Your Size (Store)", the owner's copy
    of find-your-size for shop customers). It must not mention buying on Amazon or Walmart: the size finder shows the size only
    (no store links in its data either) and the fixed button just says "Find My Size". */
@@ -252,12 +256,12 @@ function knk_sf_data() {
 		'sizes' => array(
 			array( 'code' => 'XS', 'name' => 'X-Small', 'min' => 1619.3, 'amazon' => 'https://www.amazon.com/dp/B0CTLTDJTT?th=1', 'walmart' => '', 'chart' => '' ),
 			array( 'code' => 'S', 'name' => 'Small', 'min' => 1719.85, 'amazon' => 'https://www.amazon.com/dp/B0CTLPWDVT?maas=maas_adg_ECBFFF96A99FB27116B49D1D793F3CCB_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => '', 'chart' => '' ),
-			array( 'code' => 'M', 'name' => 'Medium', 'min' => 1880.1, 'amazon' => 'https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0', 'chart' => '/wp-content/uploads/2026/11/knk-m-web-red-scaled.jpg' ),
-			array( 'code' => 'L', 'name' => 'Large', 'min' => 2019.85, 'amazon' => 'https://www.amazon.com/dp/B0BH8CKBZS?maas=maas_adg_4B2D88173D860C0B4A7631B30790EA1B_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_zsyu4_u0vc9gi_DF8373C1DFDC4791A01A9766EC195F84&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F1144748728%3FselectedSellerId%3D101114559%26selectedOfferId%3DDF8373C1DFDC4791A01A9766EC195F84', 'chart' => '/wp-content/uploads/2026/11/knk-l-web-red-scaled.jpg' ),
-			array( 'code' => 'XL', 'name' => 'X-Large', 'min' => 2169.9, 'amazon' => 'https://www.amazon.com/dp/B0BH87DFPJ?maas=maas_adg_B1E95DB59B465A8BB1CFE435BB0669C2_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_9tkk8_dvbvz1z_5BF0CBE273594021A028D2BBB99A6358&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2065134182%3FselectedSellerId%3D101114559%26selectedOfferId%3D5BF0CBE273594021A028D2BBB99A6358', 'chart' => '/wp-content/uploads/2026/11/knk-xl-web-red-scaled.jpg' ),
-			array( 'code' => 'XXL', 'name' => 'XX-Large', 'min' => 2322.45, 'amazon' => 'https://www.amazon.com/dp/B0BH8Q2BJ2?maas=maas_adg_D9933EDAFA35D3E0E8AAC26E22CF2043_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_3bud7_1zif9l7_B2AE915B4E60496280F8211D82EA8A30&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2400084369%3FselectedSellerId%3D101114559%26selectedOfferId%3DB2AE915B4E60496280F8211D82EA8A30', 'chart' => '/wp-content/uploads/2026/11/knk-xxl-web-red-scaled.jpg' ),
-			array( 'code' => '3XL', 'name' => '3X-Large', 'min' => 2460.05, 'amazon' => 'https://www.amazon.com/dp/B0CJ9W89GC?maas=maas_adg_F145A75C0D56C342C59D91EFAAB98666_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_e0txz_l9elmp9_A95285AFF0643C35B1C4A2BF91DC7FEC&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5116640957%3FselectedSellerId%3D101114559%26selectedOfferId%3DA95285AFF0643C35B1C4A2BF91DC7FEC', 'chart' => '/wp-content/uploads/2026/11/knk-3xl-web-red-scaled.jpg' ),
-			array( 'code' => '4XL', 'name' => '4X-Large', 'min' => 2669.9, 'amazon' => 'https://www.amazon.com/dp/B0DGTJJXS8?maas=maas_adg_F49E62853E14F47A61AE7BEA08195856_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_28mig_kjheud0_D651161AB9DB37709507700819A82ACF&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F11804120854%3FselectedSellerId%3D101114559%26selectedOfferId%3DD651161AB9DB37709507700819A82ACF', 'chart' => '/wp-content/uploads/2026/11/knk-4xl-web-red-scaled.jpg' ),
+			array( 'code' => 'M', 'name' => 'Medium', 'min' => 1880.1, 'amazon' => 'https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0', 'chart' => '/wp-content/uploads/2026/12/KandK_M_Amazon_Size_Chart.png' ),
+			array( 'code' => 'L', 'name' => 'Large', 'min' => 2019.85, 'amazon' => 'https://www.amazon.com/dp/B0BH8CKBZS?maas=maas_adg_4B2D88173D860C0B4A7631B30790EA1B_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_zsyu4_u0vc9gi_DF8373C1DFDC4791A01A9766EC195F84&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F1144748728%3FselectedSellerId%3D101114559%26selectedOfferId%3DDF8373C1DFDC4791A01A9766EC195F84', 'chart' => '/wp-content/uploads/2026/12/KandK_L_Amazon_Size_Chart.png' ),
+			array( 'code' => 'XL', 'name' => 'X-Large', 'min' => 2169.9, 'amazon' => 'https://www.amazon.com/dp/B0BH87DFPJ?maas=maas_adg_B1E95DB59B465A8BB1CFE435BB0669C2_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_9tkk8_dvbvz1z_5BF0CBE273594021A028D2BBB99A6358&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2065134182%3FselectedSellerId%3D101114559%26selectedOfferId%3D5BF0CBE273594021A028D2BBB99A6358', 'chart' => '/wp-content/uploads/2026/12/KandK_XL_Amazon_Size_Chart.png' ),
+			array( 'code' => 'XXL', 'name' => 'XX-Large', 'min' => 2322.45, 'amazon' => 'https://www.amazon.com/dp/B0BH8Q2BJ2?maas=maas_adg_D9933EDAFA35D3E0E8AAC26E22CF2043_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_3bud7_1zif9l7_B2AE915B4E60496280F8211D82EA8A30&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2400084369%3FselectedSellerId%3D101114559%26selectedOfferId%3DB2AE915B4E60496280F8211D82EA8A30', 'chart' => '/wp-content/uploads/2026/12/KandK_XXL_Amazon_Size_Chart.png' ),
+			array( 'code' => '3XL', 'name' => '3X-Large', 'min' => 2460.05, 'amazon' => 'https://www.amazon.com/dp/B0CJ9W89GC?maas=maas_adg_F145A75C0D56C342C59D91EFAAB98666_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_e0txz_l9elmp9_A95285AFF0643C35B1C4A2BF91DC7FEC&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F5116640957%3FselectedSellerId%3D101114559%26selectedOfferId%3DA95285AFF0643C35B1C4A2BF91DC7FEC', 'chart' => '/wp-content/uploads/2026/12/KandK_3XL_Amazon_Size_Chart.png' ),
+			array( 'code' => '4XL', 'name' => '4X-Large', 'min' => 2669.9, 'amazon' => 'https://www.amazon.com/dp/B0DGTJJXS8?maas=maas_adg_F49E62853E14F47A61AE7BEA08195856_afap_abs&ref_=aa_maas&tag=maas', 'walmart' => 'https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_28mig_kjheud0_D651161AB9DB37709507700819A82ACF&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F11804120854%3FselectedSellerId%3D101114559%26selectedOfferId%3DD651161AB9DB37709507700819A82ACF', 'chart' => '/wp-content/uploads/2026/12/KandK_4XL_Amazon_Size_Chart.png' ),
 		),
 	);
 	if ( knk_is_store_page() ) {
@@ -293,6 +297,11 @@ add_action( 'wp_footer', function () {
 .knk-sf .knk-sf__card p.knk-sf__msg{color:#d7262e;font-weight:600;margin-top:8px}
 .knk-sf .knk-sf__result{margin-top:20px;border-top:1px solid #dfe3ee;padding-top:16px}
 .knk-sf .knk-sf__result:empty{display:none}
+@keyframes knkFlash{0%,45%{box-shadow:0 0 0 4px #d7262e}100%{box-shadow:0 0 0 4px rgba(215,38,46,0)}}
+.knk-flash{animation:knkFlash 2.4s ease-out 1}
+.knk-sf-lb{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(10,14,40,.92);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.knk-sf-lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff}
+.knk-sf-lb button{position:absolute;top:10px;right:16px;font:400 40px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 .knk-sf .knk-sf__card p.knk-sf__label{color:#5d6478;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .knk-sf .knk-sf__card p.knk-sf__size{margin:4px 0 12px;font:400 32px 'Krona One','DM Sans',sans-serif;color:#101a6e;line-height:1.2}
 .knk-sf .knk-sf__card p.knk-sf__size--none{font-size:20px}
@@ -328,7 +337,7 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 			'<div class="knk-sf__scale" aria-hidden="true">' + scale + '</div>' +
 			(s.amazon ? '<div class="knk-buy"><a class="knk-buy__btn knk-buy__btn--amazon" href="' + esc(s.amazon) + '" target="_blank" rel="noopener sponsored">Buy on Amazon</a>' +
 			(s.walmart ? '<a class="knk-buy__btn knk-buy__btn--walmart" href="' + esc(s.walmart) + '" target="_blank" rel="noopener sponsored">Buy on Walmart</a>' : '') + '</div>' : '') +
-			(s.chart ? '<p class="knk-sf__more"><a href="' + esc(s.chart) + '" target="_blank" rel="noopener">See all tire sizes that fit ' + esc(s.name) + '</a></p>'
+			(s.chart ? '<p class="knk-sf__more"><a class="knk-sf__chart" href="#size-charts" data-chart="' + esc(s.chart) + '">See all tire sizes that fit ' + esc(s.name) + '</a></p>'
 				: (s.amazon ? '<p class="knk-sf__more">' + esc(s.name) + ' is sold on Amazon.</p>' : ''));
 	}
 	function noneHtml(t) {
@@ -373,6 +382,61 @@ window.KNK_SF = <?php echo wp_json_encode( knk_sf_data(), JSON_UNESCAPED_SLASHES
 			if (r.top > window.innerHeight - 140 && out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		});
 	}
+	/* "See all tire sizes that fit ...": find that chart on the page by its file name (slider or grid image). */
+	function chartOnPage(url) {
+		var f = String(url || '').split('/').pop().replace(/\.[a-z0-9]+$/i, ''), imgs = document.querySelectorAll('.et_pb_section img');
+		if (!f) return null;
+		for (var i = 0; i < imgs.length; i++) if (((imgs[i].getAttribute('src') || '') + ' ' + (imgs[i].getAttribute('srcset') || '')).indexOf(f) !== -1) return imgs[i];
+		return null;
+	}
+	function overlay(url, alt, back, done) {
+		var o = document.createElement('div');
+		o.className = 'knk-sf-lb'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+		o.innerHTML = '<img alt=""><button type="button" aria-label="Close">&times;</button>';
+		o.querySelector('img').src = url; o.querySelector('img').alt = alt;
+		function key(ev) { if (ev.key === 'Escape') close(); }
+		function close() {
+			if (!o.parentNode) return;
+			o.parentNode.removeChild(o); document.removeEventListener('keydown', key);
+			try { back.focus({ preventScroll: true }); } catch (err) { back.focus(); }
+			if (done) done();
+		}
+		o.addEventListener('click', close); document.addEventListener('keydown', key);
+		document.body.appendChild(o); o.querySelector('button').focus();
+	}
+	function flash(el) { el.classList.remove('knk-flash'); void el.offsetWidth; el.classList.add('knk-flash'); }
+	function headerBottom() {
+		var h = document.getElementById('main-header');
+		return h && window.getComputedStyle(h).position === 'fixed' ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target && e.target.closest ? e.target.closest('a.knk-sf__chart') : null;
+		if (!a) return;
+		e.preventDefault();
+		var url = a.getAttribute('data-chart'), img = chartOnPage(url);
+		if (!img) { overlay(url, a.textContent, a); return; }
+		var item = img.closest('.knk-vc__item'), box = img.closest('.knk-zoom') || img.closest('.et_pb_image_wrap') || img;
+		if (item) {
+			/* Size charts slider (Snow Socks): turn it to this chart, then scroll to the section, or to the slider itself
+			   when the section heading and the whole chart do not fit on the screen together (tall charts on computers). */
+			var track = item.closest('.knk-vc__track'), vc = item.closest('.knk-vc') || item, sec = item.closest('.et_pb_section') || vc;
+			track.scrollLeft += item.getBoundingClientRect().left - track.getBoundingClientRect().left - (parseFloat(window.getComputedStyle(track).paddingLeft) || 0);
+			var gap = headerBottom() + 12, sr = sec.getBoundingClientRect(), vr = vc.getBoundingClientRect();
+			var y = vr.bottom - sr.top + gap <= window.innerHeight ? sr.top : vr.top;
+			window.scrollTo({ top: window.pageYOffset + y - gap, behavior: 'smooth' });
+			setTimeout(function () { flash(box); }, 450);
+			return;
+		}
+		/* Chart grid (Find Your Size, /size/): scroll to the chart. Where the grid shows it small (three across on computers and
+		   tablets) it also opens large over the page; closing it leaves the visitor at that chart. */
+		if (img.getBoundingClientRect().width < Math.min(window.innerWidth - 48, 1254) * 0.6) {
+			img.scrollIntoView({ block: 'center' });
+			overlay(url, img.alt || a.textContent, img.closest('a') || a, function () { flash(box); });
+			return;
+		}
+		img.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		setTimeout(function () { flash(box); }, 450);
+	});
 	var roots = document.querySelectorAll('.knk-sf');
 	for (var i = 0; i < roots.length; i++) build(roots[i], i);
 })();

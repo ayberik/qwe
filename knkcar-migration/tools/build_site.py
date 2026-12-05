@@ -38,6 +38,9 @@ COPY_FIXES = [
      "We are committed to helping our customers travel with confidence, and we prioritize"),
     ("that tend rust over time", "that tend to rust over time"),
     ("25mp/h", "25 mph"),
+    # GVWR (owner, 2026-12-05): XLarge is Class 2, as in the owner's "Why K&K" bullets (the old FAQ answer said Class 1).
+    ("Our sizes between Medium and XLarge are <strong>GVWR-rated Class 1</strong>, for loads up to 6000 lbs, and XXLarge is <strong>GVWR-rated Class 2</strong>",
+     "Our Medium and Large sizes are <strong>GVWR-rated Class 1</strong>, for loads up to 6000 lbs, and XLarge and XXLarge are <strong>GVWR-rated Class 2</strong>"),
 ]
 
 def fix_copy(h):
@@ -110,7 +113,10 @@ SIZE_FINDER = ('<div class="knk-sf"><noscript><p>Please turn on JavaScript to us
 SIZE_INTRO = "<p>Check your tire sidewall (e.g. 215/55R17) and select it below, or consult our complete size charts for instant compatibility.</p>"
 AMAZON_SS_AFF = "https://www.amazon.com/dp/B0BH7KFYBG?maas=maas_adg_E308CDE15B95A00B53C1C62EBD35EA41_afap_abs&ref_=aa_maas&tag=maas"
 WALMART_SS_AFF = "https://goto.walmart.com/c/5610446/3914905/52554?veh=aff&sharedid=mp_101114559_327768740_g92ue_dd3cn71_4E073520639443659208E76FFBA695A0&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F2207145545%3FselectedSellerId%3D101114559%26selectedOfferId%3D4E073520639443659208E76FFBA695A0"
-SIZES = [("m-web-red", "Medium"), ("l-web-red", "Large"), ("xl-web-red", "XLarge"), ("xxl-web-red", "XXLarge"), ("3xl-web-red", "3XLarge"), ("4xl-web-red", "4XLarge")]
+# Size charts: the owner's Amazon size charts since 2026-12-05 (media 251-256; the old knk-*-web-red charts are unused).
+CHARTS = ["KandK_M_Amazon_Size_Chart", "KandK_L_Amazon_Size_Chart", "KandK_XL_Amazon_Size_Chart",
+          "KandK_XXL_Amazon_Size_Chart", "KandK_3XL_Amazon_Size_Chart", "KandK_4XL_Amazon_Size_Chart"]
+SIZES = list(zip(CHARTS, ["Medium", "Large", "XLarge", "XXLarge", "3XLarge", "4XLarge"]))
 
 # The old site's text list put these under Medium; the size finder and the Medium chart image say Large (owner, 2026-11-30).
 MEDIUM_TO_LARGE = ["165/80R15", "175/75R15", "235/45R17", "265/40R17", "235/40R18"]
@@ -276,7 +282,7 @@ def build_snow_socks():
     P = "snow-socks"
     hero_txt = el(P, "zemdtw", 0)["html"]
     best = sec(P, "snowsock")["els"]
-    sizes = ["m-web-red", "l-web-red", "xl-web-red", "xxl-web-red", "3xl-web-red", "4xl-web-red"]
+    sizes = CHARTS
     size_names = ["Medium", "Large", "XLarge", "XXLarge", "3XLarge", "4XLarge"]
     gallery = [("revizyon-1b", "K&K Snow Socks vs other snow socks: 2X thicker, 4X stronger, reusable"),
                ("warnings", "K&K Snow Socks usage warnings"),
@@ -285,7 +291,7 @@ def build_snow_socks():
                ("rwd-information", "Installing snow socks on a rear-wheel drive vehicle"),
                ("intallation", "K&K Snow Socks installation instructions"),
                ("information-mnl6", "K&K Snow Socks key features"),
-               ("general-information", "K&K Snow Socks: ready for snow in 5 minutes"),
+               ("knk-general-information-v2", "K&K Snow Socks: ready for snow in 5 minutes"),  # v2 (media 247, 2026-12-03): "Tier" typo fixed
                ("fwd-information", "Installing snow socks on a front-wheel drive vehicle"),
                ("box-content", "K&K Snow Socks box contents"),
                ("4wd-information", "Installing snow socks on a 4WD or AWD vehicle"),
@@ -342,7 +348,7 @@ def build_find_your_size():
                  row([col([embed_buttons(AMAZON_SS_AFF, WALMART_SS_AFF)])], cls="knk-narrow")],
                 cls="knk-grey knk-hero", anchor="size-finder", label="Size finder"),
         section([row([col([heading("Snow Socks Size Charts", "h2", cls="knk-center")])])]
-                + cols([[heading(nm, "h4", cls="knk-center"), image(M(sz, "large"), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in SIZES], 3, colcls="knk-card"),
+                + cols([[heading(nm, "h4", cls="knk-center"), image(M(sz, None), f"K&K Snow Socks size chart - {nm}", lightbox=True)] for sz, nm in SIZES], 3, colcls="knk-card"),
                 anchor="size-charts", label="Size charts"),
         section([row([col([heading("Tire Size Compatibility List", "h2", cls="knk-center")] + tire_size_toggles())], cls="knk-narrow")],
                 cls="knk-grey", anchor="tire-sizes", label="Tire sizes"),
@@ -483,15 +489,20 @@ def _strip(label, items_html, mod=""):
             f'<div class="knk-vc__track">{items_html}</div></div>')
 
 def charts_slider_html(parts, names):
-    """The size charts, one per view (owner, 2026-12-01). They keep their wide shape; a click opens the full size."""
+    """The size charts, one per view (owner, 2026-12-01). They keep their own shape; a click opens the full size.
+    Since 2026-12-05 they are the owner's Amazon size charts: PNGs 1254 px wide, each with its own height."""
     items = ""
     for part, nm in zip(parts, names):
-        sizes = [(M(part, s), w) for s, w in (("medium_large", 768), ("large", 1024), ("1536x1536", 1536), ("2048x2048", 2048))]
-        assert all(m["src"] != M(part, None)["src"] for m, w in sizes), part
-        srcset = ", ".join(f'{m["src"]} {w}w' for m, w in sizes)
-        items += (f'<div class="knk-vc__item"><a class="knk-zoom" href="{M(part, None)["src"]}">'
-                  f'<img src="{M(part, "large")["src"]}" srcset="{srcset}" sizes="(min-width: 981px) 1080px, 92vw" '
-                  f'width="1024" height="420" alt="K&amp;K Snow Socks size chart - {nm}" loading="lazy"></a></div>')
+        full = M(part, None)
+        db = SIZES_DB[str(full["id"])]
+        lg = db["sizes"]["large"]
+        sizes = [(db["sizes"][s]["url"], db["sizes"][s]["w"]) for s in ("et-pb-image--responsive--phone", "medium_large", "large")]
+        sizes.append((full["src"], db["w"]))
+        assert len({u for u, w in sizes}) == 4 and [w for u, w in sizes] == [480, 768, 1024, 1254], part
+        srcset = ", ".join(f"{u} {w}w" for u, w in sizes)
+        items += (f'<div class="knk-vc__item"><a class="knk-zoom" href="{full["src"]}">'
+                  f'<img src="{lg["url"]}" srcset="{srcset}" sizes="(min-width: 981px) 1080px, 92vw" '
+                  f'width="{lg["w"]}" height="{lg["h"]}" alt="K&amp;K Snow Socks size chart - {nm}" loading="lazy"></a></div>')
     return _strip("K&amp;K Snow Socks size charts", items, "knk-vc--1 knk-vc--charts")
 
 def gallery_slider_html(gallery):
@@ -639,7 +650,7 @@ def build_buying_guide():
          'K&amp;K Snow Socks come in six sizes, from Medium to 4XLarge. <a href="/find-your-size/">Find your size</a>.</p>'),
         ("Your vehicle type and load rating",
          "<p>K&amp;K Snow Socks are made for passenger cars, SUVs, vans, minivans, pickup trucks, light commercial vehicles and 4x4s. "
-         "The Medium and Large sizes are GVWR-rated Class 1 (loads up to 6,000 lbs), XXLarge is Class 2 (up to 10,000 lbs) and "
+         "The Medium and Large sizes are GVWR-rated Class 1 (loads up to 6,000 lbs), XLarge and XXLarge are Class 2 (up to 10,000 lbs) and "
          "3XLarge and 4XLarge are Class 4 (up to 16,000 lbs).</p>"),
         ("Low wheel-well clearance",
          "<p>Many modern cars, such as some Subaru and Tesla models and performance vehicles, leave little room between the tire and the "

@@ -47,7 +47,7 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
 - `source-site/`: eski Builder sitesinin yedeği: sayfaların HTML'i, çıkarılan metinler (`page-*.txt`) ve ekran görüntüleri.
 - `build/`
   - `structure.json`: eski sitedeki her öğenin konumu ve içeriği.
-  - `media-map.json`: eski görsel URL'si → WordPress medya kimliği. 57 görselin hepsi WordPress medya kütüphanesinde.
+  - `media-map.json`: eski görsel URL'si → WordPress medya kimliği. 57 görselin hepsi WordPress medya kütüphanesinde; sonradan yüklenenler (beden tabloları 251–256, düzeltilmiş bilgi görseli 247) kendi adresleriyle eklendi.
   - `*.json`: her sayfanın Divi 5 içeriği.
   - `knk.css`: sitenin ortak stili. Görünüm → Özelleştir → Ek CSS'te de duruyor.
 - `tools/`
@@ -57,6 +57,7 @@ Adresler eski siteyle birebir aynı, alan adı geçişinde linkler ve Google sı
   - `create_pages.mjs`: sayfaları oluşturur ya da günceller.
   - `livecheck.mjs`: canlı sayfanın son yüklemeden sonra değişip değişmediğini söyler (ör. Divi'de elle düzenleme).
   - `shot.js` / `mshot.js`: masaüstü ve mobil ekran görüntüsü alır.
+  - `chart_ocr.py` / `chart_compare.py`: beden tablosu görsellerindeki lastik ölçülerini okur (tesseract) ve beden bulucu ile sitedeki lastik listeleriyle karşılaştırır. Son sonuç: `build/charts-ocr.json` (2026-12-05).
 - `plugin/knk-setup/`: Divi sayfa ayarlarını ve tema seçeneklerini bir kez uygulayan geçici eklenti. Çalıştırıldı ve siteden kaldırıldı.
 
 ## Sayfaları yeniden üretmek
