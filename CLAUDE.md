@@ -168,6 +168,10 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
     - Tested on /socks/, one buy click gives one each of: `page_view`, `size_finder`, `retailer_buy_click` (container tag), `click_amazon` (mu-plugin) and `click` (GA4 outbound).
     - Each also goes to `www.google.com/g/collect` with the same `_s` hit number. That is the Google signals copy, not a double count.
     - Do not add a second GA4 tag or config for G-RZG7ZRB6JH, or an analytics plugin: that would double-count.
+    - `retailer_buy_click` (container v2, tag 17, GA4 event tag) fires on GTM "All Elements" clicks (`gtm.click`) whose Click Classes match `knk-buy__btn--(amazon|walmart)`. It sends one parameter, `link_url` = Click URL.
+      - It counts the size finder result buttons and the fixed Buy on Amazon/Walmart buttons (`embed_buttons()`: find-your-size, Buying Guide).
+      - It does not count text links, images linking to Amazon, or the fixed `knk-fbuy__btn--amazon` button on floor mats/bike rack.
+      - **Do not rename the `knk-buy__btn--amazon` / `--walmart` classes**, and do not put child elements inside those links: the manager's trigger reads the clicked element's classes.
     - Separating traffic (owner, 2026-12-05): the Weather Channel page is told apart by page path (`/socks/`, public product page `/snow-socks/`) or by the utm campaign.
       - The owner chose a "Weather Channel" content group. A page-level `gtag('set',{content_group})` (before or after the head code) is ignored by the GTM-deployed Google tag; tested and reverted.
       - The label has to be set inside GTM by the manager: a Lookup Table variable on Page Path (`/socks/` → "Weather Channel", default "Website") as the Google tag's `content_group` parameter.
