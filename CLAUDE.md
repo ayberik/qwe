@@ -53,7 +53,7 @@ About Us is linked from the footer, not the menu. All contact forms deliver to `
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
-**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.16.0) does fifteen things:
+**Must-use plugin** `wp-content/mu-plugins/knk-site-tweaks.php` (source: `knkcar-migration/server/mu-plugins/`, v1.17.1) does fifteen things:
 - when a page with Divi 5 markup is saved, sets Divi's builder meta, so pages created through the API need no setup plugin;
 - adds Product schema (only facts published on the site) to pages 109 (snow socks), 108 (floor mats) and 110 (bike rack);
 - adds the postal address, email, a customer-service ContactPoint and the official social profiles (`sameAs`: Facebook, X, Instagram, YouTube `@knkautoaccessories`) to the AIOSEO Organization schema;
@@ -168,6 +168,9 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
     - Tested on /socks/, one buy click gives one each of: `page_view`, `size_finder`, `retailer_buy_click` (container tag), `click_amazon` (mu-plugin) and `click` (GA4 outbound).
     - Each also goes to `www.google.com/g/collect` with the same `_s` hit number. That is the Google signals copy, not a double count.
     - Do not add a second GA4 tag or config for G-RZG7ZRB6JH, or an analytics plugin: that would double-count.
+    - Separating traffic (owner, 2026-12-05): the Weather Channel page is told apart by page path (`/socks/`, public product page `/snow-socks/`) or by the utm campaign.
+      - The owner chose a "Weather Channel" content group. A page-level `gtag('set',{content_group})` (before or after the head code) is ignored by the GTM-deployed Google tag; tested and reverted.
+      - The label has to be set inside GTM by the manager: a Lookup Table variable on Page Path (`/socks/` → "Weather Channel", default "Website") as the Google tag's `content_group` parameter.
   hPanel LLMs.txt "Check validity" + Web2Agent;
   old Builder site: the owner chose to keep it for now (2026-11-30). Hostinger has no "unpublish" for Builder sites; the API's
   `DELETE /api/hosting/v1/websites/{domain}` deletes it permanently, so ask again before using it, and diff the knkcar.com DNS around it.

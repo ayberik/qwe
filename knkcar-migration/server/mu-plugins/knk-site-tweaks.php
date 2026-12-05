@@ -2,7 +2,7 @@
 /**
  * Plugin Name: K&K site tweaks
  * Description: Organization schema address/contact, robots.txt Content-Signal, Markdown versions of pages for AI agents (Accept: text/markdown) and WebMCP labels on the contact forms, the tire size finder, the sliders, and the fixed "Find My Size & Buy" button. Source: knkcar-migration kit (GitHub ayberik/qwe).
- * Version: 1.16.0
+ * Version: 1.17.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -639,7 +639,8 @@ add_action( 'template_redirect', function () {
 	ob_start( 'knk_twc_swap_links' );
 }, 0 );
 add_action( 'wp_head', function () {
-	if ( knk_is_twc() ) echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+	if ( ! knk_is_twc() ) return;
+	echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 }, 0 );
 function knk_twc_swap_links( $html ) {
 	$t = knk_twc_links();
