@@ -166,9 +166,15 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
     - Search Console must be linked again to G-RZG7ZRB6JH. That needs Editor on that property plus Search Console ownership.
     - The old Builder-site tag `G-92FV7FDJ3C` was removed from the head code by someone else before 12-05.
     - Tested on /socks/, one buy click gives one each of: `page_view`, `size_finder`, `retailer_buy_click` (container tag), `click_amazon` (mu-plugin) and `click` (GA4 outbound).
-    - Each also goes to `www.google.com/g/collect` with the same `_s` hit number. That is the Google signals copy, not a double count.
+    - Google signals also sends copies to `www.google.com/g/collect` (same `_s` hit number) or `stats.g.doubleclick.net/g/collect`. They are not double counts.
     - Do not add a second GA4 tag or config for G-RZG7ZRB6JH, or an analytics plugin: that would double-count.
-    - `retailer_buy_click` (container v2, tag 17, GA4 event tag) fires on GTM "All Elements" clicks (`gtm.click`) whose Click Classes match `knk-buy__btn--(amazon|walmart)`. It sends one parameter, `link_url` = Click URL.
+    - Checked 2026-12-05 against a GTM checklist the owner brought. Tools: `tools/gtm_container.py` reads the published container; `tools/gtm_click_test.js` repeats the Preview steps in Chromium. It answers Google hits locally and blocks the stores, so no test data reaches GA4, Amazon Attribution or Walmart.
+      - Published container v2 holds only G-RZG7ZRB6JH. The Google tag fires on Initialization (`gtm.init`), so Tag Assistant lists it there, not under "Container Loaded". Unpublished workspace drafts cannot be seen from here.
+      - There is no Conversion Linker and no Google Ads or Floodlight tag. The Google tag already stores a Google Ads click id in `_gcl_aw` (tested with a fake gclid that never left the browser). If a Google Ads conversion tag is added in GTM, add a Conversion Linker on All Pages with it.
+      - The checklist suggested `.track-buy-amazon` / `.track-buy-walmart` selectors. Those classes do not exist on the site, so a trigger switched to them would count nothing.
+      - Key events in the GA4 tag settings: only `purchase`. `retailer_buy_click` is not a key event yet.
+      - `https://www.knkcar.com/socks/?gtm_debug=…` 301s to `https://knkcar.com/socks/` with the parameter, so Preview connects either way.
+    - `retailer_buy_click` (container v2, tag_id 9, GA4 event tag) fires on GTM "All Elements" clicks (`gtm.click`) whose Click Classes match `knk-buy__btn--(amazon|walmart)`. It sends one parameter, `link_url` = Click URL.
       - It counts the size finder result buttons and the fixed Buy on Amazon/Walmart buttons (`embed_buttons()`: find-your-size, Buying Guide).
       - It does not count text links, images linking to Amazon, or the fixed `knk-fbuy__btn--amazon` button on floor mats/bike rack.
       - **Do not rename the `knk-buy__btn--amazon` / `--walmart` classes**, and do not put child elements inside those links: the manager's trigger reads the clicked element's classes.
