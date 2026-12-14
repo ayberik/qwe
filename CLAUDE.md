@@ -49,7 +49,9 @@ Menu id 5 is assigned to `primary-menu`. "Snow Socks" (item 117) links to the pr
 - "Snow Socks Buying Guide" (173) stays last; the owner did not list it, so it was kept and they were told it can be removed. The old "K&K Snow Socks" item (189) was deleted.
 - Top-level order: Home 1, Floor Mats 2, Snow Socks 3 (children 4–10), Bike Racks 11, Contact US 12, Find Your Size 13.
 
-About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com`.
+About Us is linked from the footer, not the menu. All contact forms deliver to `info@knkcar.com` (2026-12-14: a labelled test from each of the 9 pages with a form arrived; the owner confirmed).
+
+Site Kit by Google was installed by someone else before 2026-12-14 and adds a second Google tag `GT-TB788G6` next to GTM. The owner was asked who installed it; if it also sends to G-RZG7ZRB6JH, visits are counted twice.
 
 The footer reads: address · info@knkcar.com (mailto) · About Us · Privacy Policy. It lives in Divi `custom_footer_credits`.
 
@@ -167,7 +169,6 @@ Under the size finder, a "Turn Your Car into a Snow Beast" section holds a swipe
   - The only missing point is the telephone, which the owner chose not to publish.
 - Merged 2026-12-01 at the owner's request: PR https://github.com/ayberik/qwe/pull/1 (`claude/compassionate-goodall-bubotn` into the default branch `claude/hostinger-plugin-install-jtsf3y`). New sessions see this runbook and the kit; later work needs a new PR.
 - Open: owner to check the TFL numbers against the video;
-  owner to confirm a live contact-form test reaches info@knkcar.com;
   the size charts vs the size finder and the tire lists (see "Size charts"), and the site-wide inconsistency list sent to the owner on 2026-12-05 (years as best seller 4 vs 5, "never paid" next to sponsored videos, "all vehicles … ATVs", review speeds vs the 25 mph rule, Amazon/Walmart for floor mats and bike rack, privacy policy calling the size finder embedded content, typos); waiting for the owner's decisions, and their "evet" before any claim changes;
   done: XLarge GVWR is Class 2 (owner, 2026-12-05; FAQ on 109 and Buying Guide changed to match the bullets), and the "Tier"→"Tire" infographic typo was fixed with media 247 (`knk-general-information-v2.jpg`, on 109 since 2026-12-03; carried into the build 2026-12-05);
   Google Analytics: one property since 2026-12-05.
